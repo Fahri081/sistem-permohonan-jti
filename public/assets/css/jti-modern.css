@@ -1,0 +1,414 @@
+/* ==========================================================================
+   JTI SIGNATURE — ELEGANT GLASSMORPHISM DESIGN SYSTEM
+   Palette preserved:
+     Navy:       #142E52 / #0D2038
+     Royal Blue: #2563EB / #1D4ED8
+     Indigo:     #4F46E5
+     Canvas:     #EEF3FB / #F4F7FC
+   ========================================================================== */
+
+:root {
+    --glass-navy: #142e52;
+    --glass-navy-deep: #0d2038;
+    --glass-royal: #2563eb;
+    --glass-royal-dark: #1d4ed8;
+    --glass-indigo: #4f46e5;
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-bg-strong: rgba(255, 255, 255, 0.86);
+    --glass-bg-soft: rgba(248, 250, 255, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.78);
+    --glass-border-subtle: rgba(20, 46, 82, 0.08);
+    --glass-shadow: 0 12px 32px rgba(20, 46, 82, 0.065), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    --glass-shadow-hover: 0 18px 40px rgba(20, 46, 82, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --glass-blur: blur(18px) saturate(165%);
+}
+
+/* ==========================================================================
+   1. AMBIENT MESH CANVAS (gives frosted glass real depth)
+   ========================================================================== */
+body {
+    background:
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.13) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(79, 70, 229, 0.12) 0%, transparent 36%),
+        radial-gradient(circle at 82% 86%, rgba(56, 189, 248, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 18% 85%, rgba(20, 46, 82, 0.08) 0%, transparent 42%),
+        linear-gradient(145deg, #eef3fb 0%, #f4f7fc 55%, #eaf0fb 100%) !important;
+    background-attachment: fixed !important;
+}
+
+/* ==========================================================================
+   2. FROSTED SIDEBAR (Admin & Mahasiswa)
+   ========================================================================== */
+.admin-sidebar,
+.sidebar {
+    background:
+        radial-gradient(circle at 92% 6%, rgba(79, 70, 229, 0.34), transparent 34%),
+        radial-gradient(circle at 12% 92%, rgba(37, 99, 235, 0.24), transparent 36%),
+        linear-gradient(180deg, rgba(20, 46, 82, 0.94) 0%, rgba(13, 32, 56, 0.97) 100%) !important;
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 12px 0 38px rgba(13, 32, 56, 0.14) !important;
+}
+
+.admin-brand-logo,
+.brand-mark {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(234, 241, 255, 0.9) 100%) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 #ffffff !important;
+}
+
+.admin-nav-item,
+.nav-item {
+    border: 1px solid transparent;
+    border-radius: 13px !important;
+    transition: all 0.2s ease !important;
+}
+
+.admin-nav-item:hover,
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+}
+
+.admin-nav-item.active,
+.nav-item.active {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.88), rgba(79, 70, 229, 0.85)) !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+.sidebar-help {
+    display: none !important;
+}
+
+/* ==========================================================================
+   3. FROSTED TOPBAR & FOOTER
+   ========================================================================== */
+.admin-topbar,
+.topbar {
+    background: rgba(255, 255, 255, 0.68) !important;
+    backdrop-filter: blur(20px) saturate(170%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(170%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.78) !important;
+    box-shadow: 0 4px 24px rgba(20, 46, 82, 0.045) !important;
+}
+
+.topbar-icon-button,
+.icon-btn,
+.mobile-sidebar-toggle,
+.mobile-menu-btn {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border: 1px solid rgba(20, 46, 82, 0.09) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(20, 46, 82, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.topbar-icon-button:hover,
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-color: rgba(37, 99, 235, 0.28) !important;
+}
+
+.notification-popup,
+#notificationPanel {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow: 0 24px 54px rgba(20, 46, 82, 0.16) !important;
+    border-radius: 18px !important;
+}
+
+.admin-footer,
+.footer {
+    background: rgba(255, 255, 255, 0.55) !important;
+    backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255, 255, 255, 0.7) !important;
+}
+.dashboard-hero,
+.admin-requests-hero,
+.klas-hero,
+.report-hero,
+.dash-hero,
+.requests-hero,
+.apply-hero {
+    background:
+        radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.16), transparent 36%),
+        radial-gradient(circle at 14% 88%, rgba(79, 70, 229, 0.32), transparent 44%),
+        linear-gradient(135deg, #142e52 0%, #2563eb 58%, #4f46e5 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    box-shadow:
+        0 18px 40px rgba(20, 46, 82, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+    border-radius: 22px !important;
+}
+
+.admin-detail-header {
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow) !important;
+    border-radius: 20px !important;
+    padding: 20px 24px !important;
+    margin-bottom: 20px !important;
+}
+.hero-btn-primary,
+.dash-btn-primary,
+.btn-create-request {
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: var(--glass-navy) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 10px 24px rgba(13, 32, 56, 0.18) !important;
+}
+
+.hero-btn-secondary,
+.dash-btn-secondary {
+    background: rgba(255, 255, 255, 0.14) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   5. FROSTED GLASS CARDS, STATS, PANELS & MODALS
+   ========================================================================== */
+.stat-card,
+.panel,
+.request-stat,
+.request-panel,
+.klas-stat,
+.klas-card,
+.hist-card,
+.admin-card,
+.profile-card,
+.info-card,
+.edit-card,
+.user-stat-card,
+.users-card,
+.filter-card,
+.chart-card,
+.report-card,
+.dash-stat,
+.dash-section,
+.summary-card,
+.requests-card,
+.detail-card,
+.status-timeline-card,
+.side-card,
+.card,
+.setting-card,
+.notification-card,
+.notifications-empty,
+.jti-extra-card,
+.jti-push-toast {
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow) !important;
+    border-radius: 20px !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.stat-card:hover,
+.request-stat:hover,
+.klas-stat:hover,
+.user-stat-card:hover,
+.dash-stat:hover,
+.summary-card:hover,
+.notification-card:hover {
+    background: var(--glass-bg-strong) !important;
+    box-shadow: var(--glass-shadow-hover) !important;
+    transform: translateY(-2px);
+}
+
+.hist-box,
+.info-box,
+.detail-box,
+.jti-comment-item,
+.timeline-item,
+.summary-item,
+.notice {
+    background: var(--glass-bg-soft) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border-subtle) !important;
+    border-radius: 14px !important;
+}
+
+.klas-modal,
+.modal-backdrop {
+    background: rgba(13, 32, 56, 0.45) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+.preview-modal-backdrop {
+    background: rgba(13, 32, 56, 0.35) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.preview-modal-content {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(22px) saturate(170%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 24px 60px rgba(13, 32, 56, 0.22) !important;
+}
+.klas-modal-box,
+.modal-card,
+.modal-box {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 28px 64px rgba(13, 32, 56, 0.22) !important;
+    border-radius: 22px !important;
+}
+
+/* ==========================================================================
+   6. FROSTED TABLES
+   ========================================================================== */
+table thead th,
+.request-table th,
+.klas-table th,
+.hist-table th,
+.jti-hist-table th,
+.data-table th,
+.users-table th {
+    background: rgba(241, 245, 253, 0.72) !important;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(20, 46, 82, 0.08) !important;
+    color: #475569 !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+}
+
+table tbody td,
+.request-table td,
+.klas-table td,
+.hist-table td,
+.jti-hist-table td,
+.data-table td,
+.users-table td {
+    border-bottom: 1px solid rgba(20, 46, 82, 0.055) !important;
+}
+
+table tbody tr:hover,
+.request-table tbody tr:hover,
+.klas-table tbody tr:hover,
+.data-table tbody tr:hover,
+.users-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.62) !important;
+}
+
+/* ==========================================================================
+   7. GLASS INPUTS, BUTTONS & PAGINATION
+   ========================================================================== */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="date"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea,
+.request-input,
+.request-select {
+    background: rgba(255, 255, 255, 0.74) !important;
+    border: 1px solid rgba(20, 46, 82, 0.12) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.request-input:focus,
+.request-select:focus {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(37, 99, 235, 0.52) !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.11) !important;
+}
+
+.btn-filter,
+.klas-btn,
+.btn-primary,
+.jti-comment-submit {
+    background: linear-gradient(135deg, var(--glass-royal) 0%, var(--glass-indigo) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22) !important;
+    transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+.btn-filter:hover,
+.klas-btn:hover,
+.btn-primary:hover,
+.jti-comment-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.28) !important;
+}
+
+.btn-reset,
+.pagination-btn,
+.notifications-mark-all {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border: 1px solid rgba(20, 46, 82, 0.1) !important;
+    backdrop-filter: blur(8px);
+    border-radius: 11px !important;
+}
+
+.pagination-btn.active {
+    background: linear-gradient(135deg, var(--glass-royal), var(--glass-indigo)) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.24);
+}
+
+/* ==========================================================================
+   8. TRANSLUCENT ICON ACTION & STATUS BADGES
+   ========================================================================== */
+.action-link,
+.klas-icon-btn {
+    background: rgba(238, 246, 255, 0.82) !important;
+    border: 1px solid rgba(37, 99, 235, 0.18) !important;
+    backdrop-filter: blur(8px);
+    border-radius: 11px !important;
+    transition: all 0.16s ease !important;
+}
+
+.action-link:hover,
+.klas-icon-btn:hover {
+    background: rgba(219, 234, 254, 0.95) !important;
+    transform: translateY(-1px);
+}
+
+.status-badge,
+.jti-st-icon,
+.klas-badge {
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+}
+
+.stat-card.dark,
+.stat-card.dark:hover {
+    background:
+        radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.14), transparent 38%),
+        linear-gradient(135deg, #142e52 0%, #1d4ed8 65%, #4f46e5 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow: 0 16px 36px rgba(20, 46, 82, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+    color: #ffffff !important;
+}
+
+.stat-card.dark .stat-label,
+.stat-card.dark .stat-value {
+    color: #ffffff !important;
+}
+
+.stat-card.dark .stat-helper {
+    color: rgba(255, 255, 255, 0.78) !important;
+}
