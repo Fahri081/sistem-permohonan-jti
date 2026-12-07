@@ -2,16 +2,30 @@
 
 namespace App\Controllers;
 
+use App\Libraries\EmailNotificationService;
 use App\Libraries\NotificationService;
+use App\Libraries\TransaksiService;
 use App\Models\BerkasPermohonanModel;
 use App\Models\BuktiFisikPermohonanModel;
 use App\Models\BuktiPengambilanPermohonanModel;
+use App\Models\KlasifikasiModel;
+use App\Models\KomentarPermohonanModel;
 use App\Models\PermohonanModel;
+use App\Models\RiwayatLaporanModel;
+use App\Models\TransaksiPermohonanModel;
 use App\Models\UserModel;
 use CodeIgniter\Controller;
 
 class Admin extends Controller
 {
+private function isReadOnlyViewer(): bool
+{
+    return in_array(
+        (string) (session('role') ?? ''),
+        ['sekjur', 'kajur', 'kps'],
+        true
+    );
+}
 /**
  * =====================================================
  * DASHBOARD ADMIN
@@ -32,6 +46,7 @@ public function index()
              users.nama_lengkap,
              users.nim,
              tujuan.nama_tujuan,
+             klasifikasi.nama_klasifikasi,
              status.nama_status'
         )
         ->join(
@@ -41,6 +56,11 @@ public function index()
         ->join(
             'tujuan',
             'tujuan.id_tujuan = permohonan.id_tujuan'
+        )
+        ->join(
+            'klasifikasi',
+            'klasifikasi.id_klasifikasi = permohonan.id_klasifikasi',
+            'left'
         )
         ->join(
             'status',
@@ -189,6 +209,7 @@ $data['perluPerhatian'] = array_slice(
     0,
     5
 );
+$data['isReadOnly'] = $this->isReadOnlyViewer();
 
     return view(
         'admin/dashboard',
@@ -215,6 +236,10 @@ $data['perluPerhatian'] = array_slice(
 
     $statusFilter = trim(
         (string) $this->request->getGet('status')
+    );
+
+    $klasifikasiFilter = trim(
+        (string) $this->request->getGet('klasifikasi')
     );
 
 
@@ -297,6 +322,7 @@ $data['perluPerhatian'] = array_slice(
              users.nama_lengkap,
              users.nim,
              tujuan.nama_tujuan,
+             klasifikasi.nama_klasifikasi,
              status.nama_status'
         )
         ->join(
@@ -306,6 +332,11 @@ $data['perluPerhatian'] = array_slice(
         ->join(
             'tujuan',
             'tujuan.id_tujuan = permohonan.id_tujuan'
+        )
+        ->join(
+            'klasifikasi',
+            'klasifikasi.id_klasifikasi = permohonan.id_klasifikasi',
+            'left'
         )
         ->join(
             'status',
@@ -340,6 +371,11 @@ $data['perluPerhatian'] = array_slice(
 
             ->orLike(
                 'tujuan.nama_tujuan',
+                $keyword
+            )
+
+            ->orLike(
+                'klasifikasi.nama_klasifikasi',
                 $keyword
             )
 
@@ -385,6 +421,13 @@ $data['perluPerhatian'] = array_slice(
         );
     }
 
+    if ($klasifikasiFilter !== '' && ctype_digit($klasifikasiFilter)) {
+        $builder->where(
+            'permohonan.id_klasifikasi',
+            (int) $klasifikasiFilter
+        );
+    }
+
 
     /*
      * =====================================================
@@ -406,8 +449,11 @@ $data['perluPerhatian'] = array_slice(
      */
     $data['keyword'] = $keyword;
     $data['statusFilter'] = $statusFilter;
+    $data['klasifikasiFilter'] = $klasifikasiFilter;
+    $data['klasifikasiList'] = (new KlasifikasiModel())->orderBy('nama_klasifikasi', 'ASC')->findAll();
     $data['statistik'] = $statistik;
     $data['pendingPickupStatusId'] = $pendingPickupStatusId;
+    $data['isReadOnly'] = $this->isReadOnlyViewer();
 
     return view(
         'admin/permohonan',
@@ -436,6 +482,8 @@ $data['perluPerhatian'] = array_slice(
              users.email,
              users.no_hp,
              tujuan.nama_tujuan,
+             klasifikasi.nama_klasifikasi,
+             klasifikasi.kode_klasifikasi,
              status.nama_status'
         )
         ->join(
@@ -445,6 +493,11 @@ $data['perluPerhatian'] = array_slice(
         ->join(
             'tujuan',
             'tujuan.id_tujuan = permohonan.id_tujuan'
+        )
+        ->join(
+            'klasifikasi',
+            'klasifikasi.id_klasifikasi = permohonan.id_klasifikasi',
+            'left'
         )
         ->join(
             'status',
@@ -495,13 +548,29 @@ $data['perluPerhatian'] = array_slice(
         ->orderBy('id_bukti_pengambilan', 'ASC')
         ->findAll();
 
+    $transaksiService = new TransaksiService();
+    $transaksiHistory = $transaksiService->getHistory($id);
+    $transaksiLoops = $transaksiService->getLoops($id);
+
+    $komentarList = (new KomentarPermohonanModel())
+        ->select('komentar_permohonan.*, users.nama_lengkap, users.role')
+        ->join('users', 'users.id_user = komentar_permohonan.id_user', 'left')
+        ->where('komentar_permohonan.id_permohonan', $id)
+        ->orderBy('komentar_permohonan.id_komentar', 'ASC')
+        ->findAll();
+
     return view(
         'admin/show',
         [
-            'permohonan' => $row,
-            'berkas' => [],
-            'buktiFisik' => $buktiFisik,
+            'permohonan'       => $row,
+            'berkas'           => [],
+            'buktiFisik'       => $buktiFisik,
             'buktiPengambilan' => $buktiPengambilan,
+            'transaksiHistory' => $transaksiHistory,
+            'transaksiLoops'   => $transaksiLoops,
+            'komentarList'     => $komentarList,
+            'canExecute'       => ! $this->isReadOnlyViewer(),
+            'canComment'       => true,
         ]
     );
 }
@@ -514,13 +583,22 @@ $data['perluPerhatian'] = array_slice(
      */
     public function updateStatus(int $id)
     {
+        if ($this->isReadOnlyViewer()) {
+            return redirect()
+                ->back()
+                ->with('error', 'Akun pimpinan hanya memiliki akses melihat dan berkomentar.');
+        }
+
         $permohonanModel = new PermohonanModel();
         $notification = new NotificationService();
+        $transaksiService = new TransaksiService();
+        $emailService = new EmailNotificationService();
 
         $permohonan = $permohonanModel
             ->select(
                 'permohonan.*,
                  users.nama_lengkap,
+                 users.email AS student_email,
                  tujuan.nama_tujuan,
                  status.nama_status'
             )
@@ -536,6 +614,7 @@ $data['perluPerhatian'] = array_slice(
         }
 
         $statusLama = (int) $permohonan['id_status'];
+        $currentLoop = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 
         $statusName = strtoupper(
             trim(
@@ -547,6 +626,10 @@ $data['perluPerhatian'] = array_slice(
             (string) $this->request->getPost('keterangan_penolakan')
         );
 
+        $catatanStatus = trim(
+            (string) $this->request->getPost('catatan_status')
+        );
+
         /*
          * Mapping sesuai database:
          *
@@ -555,9 +638,6 @@ $data['perluPerhatian'] = array_slice(
          * 3 = Ditolak
          * 4 = Selesai
          * 5 = Diambil
-         *
-         * Status "Menunggu Verifikasi Pengambilan" mempunyai
-         * ID sendiri dan tidak boleh diubah melalui form status umum.
          */
         $map = [
             'DIAJUKAN' => 1,
@@ -575,10 +655,6 @@ $data['perluPerhatian'] = array_slice(
                 );
         }
 
-        /*
-         * Jangan biarkan status "Menunggu Verifikasi Pengambilan"
-         * diubah melalui form status umum.
-         */
         $pendingPickupStatus = db_connect()
             ->table('status')
             ->where(
@@ -588,17 +664,9 @@ $data['perluPerhatian'] = array_slice(
             ->get()
             ->getRowArray();
 
-        if (
-            $pendingPickupStatus &&
-            $statusLama === (int) $pendingPickupStatus['id_status']
-        ) {
-            return redirect()
-                ->back()
-                ->with(
-                    'error',
-                    'Permohonan sedang menunggu verifikasi pengambilan. Gunakan menu verifikasi pengambilan.'
-                );
-        }
+        $pendingPickupStatusId = $pendingPickupStatus
+            ? (int) $pendingPickupStatus['id_status']
+            : 0;
 
         $statusId = $map[$statusName] ?? null;
 
@@ -613,30 +681,26 @@ $data['perluPerhatian'] = array_slice(
         }
 
         /*
-         * Status yang sama boleh disimpan kembali.
-         * Yang dibatasi adalah perpindahan ke status lain.
+         * Alur status fleksibel (status bisa kembali ke tahap sebelumnya / revisi):
+         * - 1 (Diajukan)  -> 2 (Diproses), 3 (Ditolak)
+         * - 2 (Diproses)  -> 1 (Diajukan), 3 (Ditolak), 4 (Selesai)
+         * - 3 (Ditolak)   -> 1 (Diajukan), 2 (Diproses)
+         * - 4 (Selesai)   -> 2 (Diproses), 3 (Ditolak)
+         * - 5 (Diambil)   -> 4 (Selesai), 2 (Diproses)
+         * - PendingVerif  -> 2 (Diproses), 4 (Selesai)
          */
         if ($statusLama !== $statusId) {
             $allowedTransitions = [
-                // Diajukan -> Diproses / Ditolak
                 1 => [2, 3],
-
-                // Diproses -> Ditolak / Selesai
-                2 => [3, 4],
-
-                // Ditolak -> Diproses
-                // Biasanya perubahan ini dilakukan otomatis ketika
-                // mahasiswa memperbaiki bukti fisik.
-                3 => [2],
-
-                // Selesai adalah tahap sebelum mahasiswa mengambil
-                // dokumen. Perubahan status dilakukan melalui alur
-                // pengambilan, bukan form status umum.
-                4 => [],
-
-                // Diambil adalah status akhir.
-                5 => [],
+                2 => [1, 3, 4],
+                3 => [1, 2],
+                4 => [2, 3],
+                5 => [2, 4],
             ];
+
+            if ($pendingPickupStatusId > 0) {
+                $allowedTransitions[$pendingPickupStatusId] = [2, 4];
+            }
 
             $allowed = $allowedTransitions[$statusLama] ?? [];
 
@@ -667,25 +731,37 @@ $data['perluPerhatian'] = array_slice(
         }
 
         /*
-         * Jika status bukan Ditolak, bersihkan alasan penolakan
-         * agar catatan lama tidak tertinggal pada permohonan
-         * yang sudah kembali diproses/selesai.
+         * Hitung apakah perubahan status merupakan pengembalian / putaran baru (loop)
          */
+        $isBackwardOrReopen = (
+            ($statusLama === 2 && $statusId === 1)
+            || ($statusLama === 3 && in_array($statusId, [1, 2], true))
+            || ($statusLama === 4 && in_array($statusId, [2, 3], true))
+            || ($statusLama === 5 && in_array($statusId, [2, 4], true))
+            || ($pendingPickupStatusId > 0 && $statusLama === $pendingPickupStatusId && in_array($statusId, [2, 4], true))
+        );
+
+        $newLoop = $isBackwardOrReopen ? ($currentLoop + 1) : $currentLoop;
+
         $data = [
             'id_status' => $statusId,
+            'loop_ke'   => $newLoop,
         ];
 
         if ($statusName === 'DITOLAK') {
             $data['keterangan_penolakan'] = $keteranganPenolakan;
-        } elseif ($statusLama === 3) {
+            $data['tanggal_selesai'] = null;
+            $data['tanggal_diambil'] = null;
+        } elseif ($statusLama === 3 || $isBackwardOrReopen) {
             $data['keterangan_penolakan'] = null;
         }
 
-        if (
-            $statusName === 'SELESAI' &&
-            $statusLama !== $statusId
-        ) {
+        if ($statusName === 'SELESAI' && $statusLama !== $statusId) {
             $data['tanggal_selesai'] = date('Y-m-d H:i:s');
+            $data['tanggal_diambil'] = null;
+        } elseif (in_array($statusId, [1, 2], true)) {
+            $data['tanggal_selesai'] = null;
+            $data['tanggal_diambil'] = null;
         }
 
         /*
@@ -701,22 +777,68 @@ $data['perluPerhatian'] = array_slice(
         }
 
         /*
-         * Kirim notifikasi hanya ketika status benar-benar berubah.
+         * Catat transaksi ke history + kirim notifikasi & email ketika status berubah.
          */
         if ($statusLama !== $statusId) {
+            $tahap = $isBackwardOrReopen
+                ? 'Pengembalian Status'
+                : match ($statusName) {
+                    'DIPROSES' => 'Pemeriksaan Admin',
+                    'DITOLAK'  => 'Penolakan Admin',
+                    'SELESAI'  => 'Dokumen Selesai',
+                    default    => 'Perubahan Status',
+                };
+
+            $aksi = $isBackwardOrReopen
+                ? 'KEMBALIKAN_STATUS'
+                : 'UBAH_STATUS_' . $statusName;
+
+            $noteTransaksi = $statusName === 'DITOLAK'
+                ? $keteranganPenolakan
+                : ($catatanStatus !== '' ? $catatanStatus : ($isBackwardOrReopen ? 'Status dikembalikan ke ' . ucfirst(strtolower($statusName)) . '.' : null));
+
+            $transaksiService->record([
+                'id_permohonan'          => $id,
+                'id_user'                => (int) session('id_user'),
+                'peran_aktor'            => (string) session('role'),
+                'nama_aktor'             => (string) (session('nama_lengkap') ?? 'Admin'),
+                'loop_ke'                => $newLoop,
+                'id_status_sebelumnya'   => $statusLama,
+                'id_status_sesudahnya'   => $statusId,
+                'nama_status_sebelumnya' => (string) ($permohonan['nama_status'] ?? ''),
+                'nama_status_sesudahnya' => $statusName,
+                'tahap'                  => $tahap,
+                'aksi'                   => $aksi,
+                'catatan'                => $noteTransaksi,
+            ]);
+
             $pesan = match ($statusName) {
-                'DIAJUKAN' => 'Permohonan #' . $id . ' berstatus Diajukan.',
-                'DIPROSES' => 'Permohonan #' . $id . ' sedang diproses oleh admin.',
+                'DIAJUKAN' => 'Permohonan #' . $id . ' dikembalikan ke status Diajukan.',
+                'DIPROSES' => $isBackwardOrReopen
+                    ? 'Permohonan #' . $id . ' dikembalikan untuk diproses ulang oleh admin.'
+                    : 'Permohonan #' . $id . ' sedang diproses oleh admin.',
                 'DITOLAK'  => 'Permohonan #' . $id . ' ditolak. Alasan: ' . $keteranganPenolakan,
                 'SELESAI'  => 'Permohonan #' . $id . ' telah selesai dan siap diambil.',
                 default    => 'Status permohonan #' . $id . ' telah diperbarui.',
             };
+
+            if ($catatanStatus !== '' && $statusName !== 'DITOLAK') {
+                $pesan .= ' Catatan: ' . $catatanStatus;
+            }
 
             $notification->create(
                 (int) $permohonan['id_user'],
                 'Status Permohonan Diperbarui',
                 $pesan,
                 'mahasiswa/permohonan/' . $id
+            );
+
+            $emailService->notifyStudent(
+                (string) ($permohonan['student_email'] ?? ''),
+                (string) ($permohonan['nama_lengkap'] ?? 'Mahasiswa'),
+                $id,
+                'Status Permohonan Diperbarui (' . ucfirst(strtolower($statusName)) . ')',
+                $pesan
             );
         }
 
@@ -747,6 +869,12 @@ $data['perluPerhatian'] = array_slice(
      */
 public function verifikasiPengambilan(int $id)
 {
+    if ($this->isReadOnlyViewer()) {
+        return redirect()
+            ->back()
+            ->with('error', 'Akun pimpinan hanya memiliki akses melihat dan berkomentar.');
+    }
+
     $decision = strtoupper(
         trim(
             (string) $this->request->getPost('keputusan')
@@ -774,6 +902,7 @@ public function verifikasiPengambilan(int $id)
         ->select(
             'permohonan.*,
              users.nama_lengkap,
+             users.email AS student_email,
              status.nama_status'
         )
         ->join(
@@ -794,7 +923,6 @@ public function verifikasiPengambilan(int $id)
                 'Permohonan tidak ditemukan.'
             );
     }
-    
 
     /*
      * =====================================================
@@ -854,6 +982,9 @@ public function verifikasiPengambilan(int $id)
             );
     }
 
+    $currentLoop = max(1, (int) ($permohonan['loop_ke'] ?? 1));
+    $statusLama = (int) $permohonan['id_status'];
+
     /*
      * =====================================================
      * SIAPKAN HASIL VERIFIKASI
@@ -867,7 +998,13 @@ public function verifikasiPengambilan(int $id)
             : null;
 
         $statusPermohonan = 5;
+        $newLoop = $currentLoop;
+        $tanggalSelesai = $permohonan['tanggal_selesai'] ?? date('Y-m-d H:i:s');
         $tanggalDiambil = date('Y-m-d H:i:s');
+        $keteranganPenolakan = null;
+        $tahap = 'Tahap 4 - Verifikasi Pengambilan';
+        $aksi = 'VERIFIKASI_PENGAMBILAN_DITERIMA';
+        $statusSesudahNama = 'DIAMBIL';
 
         $title = 'Pengambilan Diverifikasi';
 
@@ -885,43 +1022,42 @@ public function verifikasiPengambilan(int $id)
 
         $keterangan = $catatan !== ''
             ? $catatan
-            : 'Bukti pengambilan belum dapat diverifikasi. '
-              . 'Silakan unggah ulang foto yang sesuai.';
+            : 'Bukti pengambilan di tahap 4 ditolak dan permohonan dikembalikan ke Admin (Diproses).';
 
         /*
-         * Jika ditolak, permohonan kembali ke Selesai
-         * agar mahasiswa dapat mengunggah ulang.
+         * Revisi 4: Jika di tahap 4 ditolak, permohonan kembali ke Admin (2 = Diproses)
+         * dan loop transaksi bertambah.
          */
-        $statusPermohonan = 4;
+        $statusPermohonan = 2;
+        $newLoop = $currentLoop + 1;
+        $tanggalSelesai = null;
         $tanggalDiambil = null;
+        $keteranganPenolakan = $keterangan;
+        $tahap = 'Tahap 4 - Ditolak (Kembali ke Admin)';
+        $aksi = 'TOLAK_TAHAP_4_KEMBALI_ADMIN';
+        $statusSesudahNama = 'DIPROSES';
 
-        $title = 'Bukti Pengambilan Ditolak';
+        $title = 'Tahap 4 Ditolak - Kembali ke Admin';
 
         $message =
-            'Bukti pengambilan permohonan #'
+            'Bukti pengambilan tahap 4 pada permohonan #'
             . $id
-            . ' belum dapat diverifikasi. '
+            . ' ditolak dan dikembalikan ke proses Admin. Catatan: '
             . $keterangan;
 
         $successMessage =
-            'Semua foto bukti pengambilan ditolak dan mahasiswa dapat mengunggah ulang.';
+            'Bukti pengambilan tahap 4 ditolak. Permohonan dikembalikan ke Admin (status Diproses, Loop #' . $newLoop . ').';
     }
 
     /*
      * =====================================================
      * TRANSACTION
      * =====================================================
-     *
-     * Foto bukti + status permohonan harus berhasil
-     * bersama-sama.
      */
     $db->transBegin();
 
     try {
 
-        /*
-         * Update semua foto bukti pengambilan
-         */
         foreach ($buktiMenunggu as $bukti) {
 
             $updated = $buktiModel->update(
@@ -939,14 +1075,14 @@ public function verifikasiPengambilan(int $id)
             }
         }
 
-        /*
-         * Update status permohonan
-         */
         $updatedPermohonan = $permohonanModel->update(
             $id,
             [
-                'id_status'       => $statusPermohonan,
-                'tanggal_diambil' => $tanggalDiambil,
+                'id_status'            => $statusPermohonan,
+                'loop_ke'              => $newLoop,
+                'tanggal_selesai'      => $tanggalSelesai,
+                'tanggal_diambil'      => $tanggalDiambil,
+                'keterangan_penolakan' => $keteranganPenolakan,
             ]
         );
 
@@ -956,9 +1092,6 @@ public function verifikasiPengambilan(int $id)
             );
         }
 
-        /*
-         * Cek transaction
-         */
         if (! $db->transStatus()) {
             throw new \RuntimeException(
                 'Transaction database gagal.'
@@ -988,9 +1121,24 @@ public function verifikasiPengambilan(int $id)
             );
     }
 
+    (new TransaksiService())->record([
+        'id_permohonan'          => $id,
+        'id_user'                => (int) session('id_user'),
+        'peran_aktor'            => (string) session('role'),
+        'nama_aktor'             => (string) (session('nama_lengkap') ?? 'Admin'),
+        'loop_ke'                => $newLoop,
+        'id_status_sebelumnya'   => $statusLama,
+        'id_status_sesudahnya'   => $statusPermohonan,
+        'nama_status_sebelumnya' => (string) ($permohonan['nama_status'] ?? 'MENUNGGU VERIFIKASI PENGAMBILAN'),
+        'nama_status_sesudahnya' => $statusSesudahNama,
+        'tahap'                  => $tahap,
+        'aksi'                   => $aksi,
+        'catatan'                => $keterangan,
+    ]);
+
     /*
      * =====================================================
-     * KIRIM NOTIFIKASI
+     * KIRIM NOTIFIKASI & EMAIL KE MAHASISWA
      * =====================================================
      */
     (new NotificationService())->create(
@@ -1000,11 +1148,289 @@ public function verifikasiPengambilan(int $id)
         'mahasiswa/permohonan/' . $id
     );
 
+    (new EmailNotificationService())->notifyStudent(
+        (string) ($permohonan['student_email'] ?? ''),
+        (string) ($permohonan['nama_lengkap'] ?? 'Mahasiswa'),
+        $id,
+        $title,
+        $message
+    );
+
     return redirect()
         ->back()
         ->with(
             'success',
             $successMessage
+        );
+}
+
+/**
+ * =====================================================
+ * KOMENTAR PERMOHONAN (ADMIN, SUPER ADMIN, SEKJUR, KAJUR, KPS)
+ * =====================================================
+ */
+public function postKomentar(int $id)
+{
+    $komentarText = trim((string) $this->request->getPost('komentar'));
+
+    if ($komentarText === '') {
+        return redirect()
+            ->back()
+            ->withInput()
+            ->with('error', 'Komentar tidak boleh kosong.');
+    }
+
+    $permohonan = (new PermohonanModel())
+        ->select('permohonan.*, users.nama_lengkap, users.email AS student_email, status.nama_status')
+        ->join('users', 'users.id_user = permohonan.id_user')
+        ->join('status', 'status.id_status = permohonan.id_status')
+        ->find($id);
+
+    if (! $permohonan) {
+        return redirect()
+            ->back()
+            ->with('error', 'Permohonan tidak ditemukan.');
+    }
+
+    $senderId = (int) session('id_user');
+    $senderRole = (string) (session('role') ?? 'admin');
+    $senderName = (string) (session('nama_lengkap') ?? strtoupper($senderRole));
+
+    $komentarModel = new KomentarPermohonanModel();
+    $saved = $komentarModel->insert([
+        'id_permohonan'  => $id,
+        'id_user'        => $senderId,
+        'peran_pengirim' => $senderRole,
+        'komentar'       => $komentarText,
+    ]);
+
+    if (! $saved) {
+        return redirect()
+            ->back()
+            ->with('error', 'Gagal menyimpan komentar.');
+    }
+
+    $roleLabel = match ($senderRole) {
+        'super_admin' => 'Super Admin',
+        'admin'       => 'Admin',
+        'sekjur'      => 'Sekjur',
+        'kajur'       => 'Kajur',
+        'kps'         => 'KPS',
+        default       => ucfirst($senderRole),
+    };
+
+    $isLeadership = in_array($senderRole, ['sekjur', 'kajur', 'kps'], true);
+
+    (new TransaksiService())->record([
+        'id_permohonan'          => $id,
+        'id_user'                => $senderId,
+        'peran_aktor'            => $senderRole,
+        'nama_aktor'             => $senderName,
+        'loop_ke'                => max(1, (int) ($permohonan['loop_ke'] ?? 1)),
+        'id_status_sebelumnya'   => (int) $permohonan['id_status'],
+        'id_status_sesudahnya'   => (int) $permohonan['id_status'],
+        'nama_status_sebelumnya' => (string) ($permohonan['nama_status'] ?? ''),
+        'nama_status_sesudahnya' => (string) ($permohonan['nama_status'] ?? ''),
+        'tahap'                  => $isLeadership ? 'Catatan Internal Pimpinan (' . $roleLabel . ')' : 'Komentar (' . $roleLabel . ')',
+        'aksi'                   => 'KOMENTAR_' . strtoupper($senderRole),
+        'catatan'                => $komentarText,
+    ]);
+
+    $notification = new NotificationService();
+    $emailService = new EmailNotificationService();
+
+    $notifTitle = $isLeadership ? 'Catatan Internal dari ' . $roleLabel : 'Pesan Baru dari ' . $roleLabel;
+    $notifMessage = $senderName . ' (' . $roleLabel . ') mengomentari permohonan #' . $id . ': "' . $komentarText . '"';
+
+    // Komentar dari Admin/Super Admin dikirim ke Mahasiswa; komentar Sekjur/Kajur/KPS bersifat internal (hanya ke Admin).
+    if (! $isLeadership) {
+        $notification->create(
+            (int) $permohonan['id_user'],
+            $notifTitle,
+            $notifMessage,
+            'mahasiswa/permohonan/' . $id
+        );
+
+        $emailService->notifyStudent(
+            (string) ($permohonan['student_email'] ?? ''),
+            (string) ($permohonan['nama_lengkap'] ?? 'Mahasiswa'),
+            $id,
+            $notifTitle,
+            $notifMessage
+        );
+    }
+
+    if ($isLeadership) {
+        $admins = db_connect()
+            ->table('users')
+            ->select('id_user')
+            ->where('role', 'admin')
+            ->where('id_status_akun', 1)
+            ->get()
+            ->getResultArray();
+
+        foreach ($admins as $adm) {
+            $notification->create(
+                (int) $adm['id_user'],
+                $notifTitle,
+                $notifMessage,
+                'admin/permohonan/' . $id
+            );
+        }
+
+        $emailService->notifyAdminsActivity(
+            $id,
+            (string) ($permohonan['nama_lengkap'] ?? 'Mahasiswa'),
+            $notifTitle,
+            $notifMessage
+        );
+    }
+
+    return redirect()
+        ->back()
+        ->with('success', 'Komentar berhasil dikirim.');
+}
+
+/**
+ * =====================================================
+ * MASTER KLASIFIKASI
+ * =====================================================
+ */
+public function klasifikasi()
+{
+    $klasifikasiModel = new KlasifikasiModel();
+    $rows = $klasifikasiModel
+        ->orderBy('id_klasifikasi', 'ASC')
+        ->findAll();
+
+    $usageRows = db_connect()
+        ->table('permohonan')
+        ->select('id_klasifikasi, COUNT(id_permohonan) AS total_penggunaan')
+        ->where('id_klasifikasi IS NOT NULL', null, false)
+        ->groupBy('id_klasifikasi')
+        ->get()
+        ->getResultArray();
+
+    $usageMap = [];
+    foreach ($usageRows as $u) {
+        $usageMap[(int) $u['id_klasifikasi']] = (int) $u['total_penggunaan'];
+    }
+
+    foreach ($rows as &$row) {
+        $row['total_penggunaan'] = $usageMap[(int) $row['id_klasifikasi']] ?? 0;
+    }
+    unset($row);
+
+    return view('admin/klasifikasi', [
+        'klasifikasiList' => $rows,
+    ]);
+}
+
+public function storeKlasifikasi()
+{
+    $kode = strtoupper(trim((string) $this->request->getPost('kode_klasifikasi')));
+    $nama = trim((string) $this->request->getPost('nama_klasifikasi'));
+    $keterangan = trim((string) $this->request->getPost('keterangan'));
+
+    if ($nama === '' || mb_strlen($nama) < 3) {
+        return redirect()
+            ->back()
+            ->withInput()
+            ->with('error', 'Nama klasifikasi minimal 3 karakter.');
+    }
+
+    $klasifikasiModel = new KlasifikasiModel();
+    $exists = $klasifikasiModel
+        ->where('nama_klasifikasi', $nama)
+        ->first();
+
+    if ($exists) {
+        return redirect()
+            ->back()
+            ->withInput()
+            ->with('error', 'Nama klasifikasi tersebut sudah terdaftar.');
+    }
+
+    $klasifikasiModel->insert([
+        'kode_klasifikasi' => $kode !== '' ? $kode : null,
+        'nama_klasifikasi' => $nama,
+        'keterangan'       => $keterangan !== '' ? $keterangan : null,
+        'is_active'        => 1,
+    ]);
+
+    return redirect()
+        ->to(site_url('admin/klasifikasi'))
+        ->with('success', 'Master klasifikasi berhasil ditambahkan.');
+}
+
+public function updateKlasifikasi(int $id)
+{
+    $klasifikasiModel = new KlasifikasiModel();
+    $row = $klasifikasiModel->find($id);
+
+    if (! $row) {
+        return redirect()
+            ->to(site_url('admin/klasifikasi'))
+            ->with('error', 'Data klasifikasi tidak ditemukan.');
+    }
+
+    $kode = strtoupper(trim((string) $this->request->getPost('kode_klasifikasi')));
+    $nama = trim((string) $this->request->getPost('nama_klasifikasi'));
+    $keterangan = trim((string) $this->request->getPost('keterangan'));
+
+    if ($nama === '' || mb_strlen($nama) < 3) {
+        return redirect()
+            ->back()
+            ->withInput()
+            ->with('error', 'Nama klasifikasi minimal 3 karakter.');
+    }
+
+    $duplicate = $klasifikasiModel
+        ->where('nama_klasifikasi', $nama)
+        ->where('id_klasifikasi !=', $id)
+        ->first();
+
+    if ($duplicate) {
+        return redirect()
+            ->back()
+            ->withInput()
+            ->with('error', 'Nama klasifikasi tersebut sudah digunakan.');
+    }
+
+    $klasifikasiModel->update($id, [
+        'kode_klasifikasi' => $kode !== '' ? $kode : null,
+        'nama_klasifikasi' => $nama,
+        'keterangan'       => $keterangan !== '' ? $keterangan : null,
+    ]);
+
+    return redirect()
+        ->to(site_url('admin/klasifikasi'))
+        ->with('success', 'Master klasifikasi berhasil diperbarui.');
+}
+
+public function toggleKlasifikasi(int $id)
+{
+    $klasifikasiModel = new KlasifikasiModel();
+    $row = $klasifikasiModel->find($id);
+
+    if (! $row) {
+        return redirect()
+            ->to(site_url('admin/klasifikasi'))
+            ->with('error', 'Data klasifikasi tidak ditemukan.');
+    }
+
+    $nextStatus = ((int) ($row['is_active'] ?? 1)) === 1 ? 0 : 1;
+    $klasifikasiModel->update($id, [
+        'is_active' => $nextStatus,
+    ]);
+
+    return redirect()
+        ->to(site_url('admin/klasifikasi'))
+        ->with(
+            'success',
+            $nextStatus === 1
+                ? 'Klasifikasi diaktifkan kembali.'
+                : 'Klasifikasi dinonaktifkan.'
         );
 }
 
@@ -1058,6 +1484,7 @@ public function users()
     $totalMahasiswa = 0;
     $totalAdmin = 0;
     $totalSuperAdmin = 0;
+    $totalPimpinan = 0;
 
     foreach ($allUsers as $user) {
 
@@ -1073,6 +1500,12 @@ public function users()
 
             case 'super_admin':
                 $totalSuperAdmin++;
+                break;
+
+            case 'sekjur':
+            case 'kajur':
+            case 'kps':
+                $totalPimpinan++;
                 break;
         }
     }
@@ -1106,8 +1539,71 @@ public function users()
             'totalMahasiswa'  => $totalMahasiswa,
             'totalAdmin'      => $totalAdmin,
             'totalSuperAdmin' => $totalSuperAdmin,
+            'totalPimpinan'   => $totalPimpinan,
         ]
     );
+}
+
+/**
+ * =====================================================
+ * TAMBAH USER BARU (KHUSUS SUPER ADMIN)
+ * =====================================================
+ */
+public function storeUser()
+{
+    $namaLengkap = trim((string) $this->request->getPost('nama_lengkap'));
+    $email = strtolower(trim((string) $this->request->getPost('email')));
+    $noHp = trim((string) $this->request->getPost('no_hp'));
+    $nim = trim((string) $this->request->getPost('nim'));
+    $role = trim((string) $this->request->getPost('role'));
+    $password = (string) $this->request->getPost('password');
+
+    $rules = [
+        'nama_lengkap' => 'required|min_length[3]|max_length[100]',
+        'email'        => 'required|valid_email|max_length[100]',
+        'no_hp'        => 'permit_empty|max_length[15]',
+        'nim'          => 'permit_empty|max_length[20]',
+        'role'         => 'required|in_list[mahasiswa,admin,super_admin,sekjur,kajur,kps]',
+        'password'     => 'required|min_length[6]',
+    ];
+
+    if (! $this->validate($rules)) {
+        return redirect()
+            ->back()
+            ->withInput()
+            ->with('error', 'Data user baru belum valid. Pastikan email valid dan password minimal 6 karakter.');
+    }
+
+    $userModel = new UserModel();
+    if ($userModel->where('email', $email)->first()) {
+        return redirect()
+            ->back()
+            ->withInput()
+            ->with('error', 'Email tersebut sudah terdaftar.');
+    }
+
+    if ($role === 'mahasiswa' && $nim !== '' && $userModel->where('nim', $nim)->first()) {
+        return redirect()
+            ->back()
+            ->withInput()
+            ->with('error', 'NIM tersebut sudah terdaftar.');
+    }
+
+    $userModel->insert([
+        'nama_lengkap'   => $namaLengkap,
+        'email'          => $email,
+        'no_hp'          => $noHp !== '' ? $noHp : '-',
+        'password'       => password_hash($password, PASSWORD_DEFAULT),
+        'role'           => $role,
+        'id_status_akun' => 1,
+        'nim'            => $role === 'mahasiswa' && $nim !== '' ? $nim : null,
+        'foto_profil'    => null,
+        'google_id'      => null,
+    ]);
+
+    return redirect()
+        ->to(site_url('admin/users'))
+        ->with('success', 'User baru berhasil ditambahkan.');
 }
 
 /**
@@ -1321,7 +1817,7 @@ public function updateUser(int $id)
         'email'        => 'required|valid_email|max_length[100]',
         'no_hp'        => 'permit_empty|max_length[15]',
         'nim'          => 'permit_empty|max_length[20]',
-        'role'         => 'required|in_list[mahasiswa,admin,super_admin]',
+        'role'         => 'required|in_list[mahasiswa,admin,super_admin,sekjur,kajur,kps]',
     ];
 
     if (! $this->validate($rules)) {
@@ -1391,14 +1887,6 @@ public function updateUser(int $id)
      */
 public function laporan()
 {
-    $permohonan = new PermohonanModel();
-
-    /*
-     * =================================================
-     * FILTER TANGGAL
-     * =================================================
-     */
-
     $inputTanggalMulai = trim(
         (string) $this->request->getGet('mulai')
     );
@@ -1407,11 +1895,10 @@ public function laporan()
         (string) $this->request->getGet('akhir')
     );
 
-    /*
-     * Default:
-     * tanggal awal  = hari pertama bulan berjalan
-     * tanggal akhir  = hari terakhir bulan berjalan
-     */
+    $inputKlasifikasi = trim(
+        (string) $this->request->getGet('klasifikasi')
+    );
+
     $tanggalMulai = $inputTanggalMulai !== ''
         ? $inputTanggalMulai
         : date('Y-m-01');
@@ -1420,496 +1907,297 @@ public function laporan()
         ? $inputTanggalAkhir
         : date('Y-m-t');
 
-    /*
-     * =================================================
-     * VALIDASI FORMAT TANGGAL
-     * =================================================
-     */
     $isValidDate = static function (string $date): bool {
-
-        /*
-         * Format wajib:
-         * YYYY-MM-DD
-         */
         if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
             return false;
         }
-
-        $parsed = \DateTime::createFromFormat(
-            '!Y-m-d',
-            $date
-        );
-
+        $parsed = \DateTime::createFromFormat('!Y-m-d', $date);
         $errors = \DateTime::getLastErrors();
-
-        /*
-         * getLastErrors() dapat mengembalikan false
-         * jika tidak ada error.
-         */
         if ($parsed === false) {
             return false;
         }
-
-        if (
-            is_array($errors)
-            && (
-                $errors['warning_count'] > 0
-                || $errors['error_count'] > 0
-            )
-        ) {
+        if (is_array($errors) && ($errors['warning_count'] > 0 || $errors['error_count'] > 0)) {
             return false;
         }
-
-        /*
-         * Memastikan tanggal benar-benar sama
-         * setelah diparse.
-         *
-         * Contoh:
-         * 2026-02-31 -> ditolak
-         */
         return $parsed->format('Y-m-d') === $date;
     };
 
-    /*
-     * =================================================
-     * CEK TANGGAL MULAI
-     * =================================================
-     */
     if (! $isValidDate($tanggalMulai)) {
-
         return redirect()
             ->to(site_url('admin/laporan'))
-            ->with(
-                'error',
-                'Tanggal mulai tidak valid. Gunakan format YYYY-MM-DD.'
-            );
+            ->with('error', 'Tanggal mulai tidak valid. Gunakan format YYYY-MM-DD.');
     }
 
-    /*
-     * =================================================
-     * CEK TANGGAL AKHIR
-     * =================================================
-     */
     if (! $isValidDate($tanggalAkhir)) {
-
         return redirect()
             ->to(site_url('admin/laporan'))
-            ->with(
-                'error',
-                'Tanggal akhir tidak valid. Gunakan format YYYY-MM-DD.'
-            );
+            ->with('error', 'Tanggal akhir tidak valid. Gunakan format YYYY-MM-DD.');
     }
 
-    /*
-     * =================================================
-     * CEK RENTANG TANGGAL
-     * =================================================
-     */
     if ($tanggalMulai > $tanggalAkhir) {
-
         return redirect()
             ->to(site_url('admin/laporan'))
-            ->with(
-                'error',
-                'Tanggal mulai tidak boleh lebih besar dari tanggal akhir.'
-            );
+            ->with('error', 'Tanggal mulai tidak boleh lebih besar dari tanggal akhir.');
     }
 
-        /*
-         * =================================================
-         * TOTAL PERMOHONAN
-         * =================================================
-         */
+    $idKlasifikasi = ($inputKlasifikasi !== '' && ctype_digit($inputKlasifikasi))
+        ? (int) $inputKlasifikasi
+        : null;
 
-        $data['total'] =
-            (new PermohonanModel())
-                ->where(
-                    'tanggal_pengajuan >=',
-                    $tanggalMulai . ' 00:00:00'
-                )
-                ->where(
-                    'tanggal_pengajuan <=',
-                    $tanggalAkhir . ' 23:59:59'
-                )
-                ->countAllResults();
+    $data = $this->buildLaporanDataset($tanggalMulai, $tanggalAkhir, $idKlasifikasi);
+    $data['klasifikasiList'] = (new KlasifikasiModel())
+        ->orderBy('nama_klasifikasi', 'ASC')
+        ->findAll();
+    $data['riwayatLaporan'] = (new RiwayatLaporanModel())
+        ->select('riwayat_laporan.*, users.nama_lengkap AS pembuat_laporan, klasifikasi.nama_klasifikasi')
+        ->join('users', 'users.id_user = riwayat_laporan.id_user', 'left')
+        ->join('klasifikasi', 'klasifikasi.id_klasifikasi = riwayat_laporan.id_klasifikasi', 'left')
+        ->orderBy('riwayat_laporan.id_riwayat_laporan', 'DESC')
+        ->findAll(30);
+    $data['canSaveLaporan'] = ! $this->isReadOnlyViewer();
 
-/*
- * =================================================
- * STATUS MENUNGGU VERIFIKASI PENGAMBILAN
- * =================================================
- */
+    return view('admin/laporan', $data);
+}
 
-$pendingPickupStatus = db_connect()
-    ->table('status')
-    ->where(
-        'nama_status',
-        'MENUNGGU VERIFIKASI PENGAMBILAN'
-    )
-    ->get()
-    ->getRowArray();
+public function simpanLaporan()
+{
+    if ($this->isReadOnlyViewer()) {
+        return redirect()
+            ->back()
+            ->with('error', 'Akun pimpinan tidak dapat mencatat riwayat laporan.');
+    }
 
-$pendingPickupStatusId = $pendingPickupStatus
-    ? (int) $pendingPickupStatus['id_status']
-    : 0;
+    $tanggalMulai = trim((string) $this->request->getPost('mulai'));
+    $tanggalAkhir = trim((string) $this->request->getPost('akhir'));
+    $inputKlasifikasi = trim((string) $this->request->getPost('klasifikasi'));
+    $judulLaporan = trim((string) $this->request->getPost('judul_laporan'));
 
+    if ($tanggalMulai === '' || $tanggalAkhir === '' || $tanggalMulai > $tanggalAkhir) {
+        return redirect()
+            ->back()
+            ->with('error', 'Periode tanggal laporan tidak valid.');
+    }
 
-/*
- * =================================================
- * DISTRIBUSI STATUS
- * =================================================
- */
+    $idKlasifikasi = ($inputKlasifikasi !== '' && ctype_digit($inputKlasifikasi))
+        ? (int) $inputKlasifikasi
+        : null;
 
-$data['status'] = [
+    $dataset = $this->buildLaporanDataset($tanggalMulai, $tanggalAkhir, $idKlasifikasi);
 
-    'diajukan' =>
-        (new PermohonanModel())
-            ->where(
-                'id_status',
-                1
-            )
-            ->where(
-                'tanggal_pengajuan >=',
-                $tanggalMulai . ' 00:00:00'
-            )
-            ->where(
-                'tanggal_pengajuan <=',
-                $tanggalAkhir . ' 23:59:59'
-            )
-            ->countAllResults(),
+    if ($judulLaporan === '') {
+        $judulLaporan = 'Laporan Permohonan ' . date('d M Y', strtotime($tanggalMulai)) . ' - ' . date('d M Y', strtotime($tanggalAkhir));
+    }
 
-    'diproses' =>
-        (new PermohonanModel())
-            ->where(
-                'id_status',
-                2
-            )
-            ->where(
-                'tanggal_pengajuan >=',
-                $tanggalMulai . ' 00:00:00'
-            )
-            ->where(
-                'tanggal_pengajuan <=',
-                $tanggalAkhir . ' 23:59:59'
-            )
-            ->countAllResults(),
+    $snapshot = [
+        'status'          => $dataset['status'],
+        'tujuan'          => $dataset['tujuan'],
+        'klasifikasi'     => $dataset['klasifikasiStats'],
+        'bulanan'         => $dataset['bulanan'],
+        'totalLoopRevisi' => $dataset['totalLoopRevisi'],
+    ];
 
-    'ditolak' =>
-        (new PermohonanModel())
-            ->where(
-                'id_status',
-                3
-            )
-            ->where(
-                'tanggal_pengajuan >=',
-                $tanggalMulai . ' 00:00:00'
-            )
-            ->where(
-                'tanggal_pengajuan <=',
-                $tanggalAkhir . ' 23:59:59'
-            )
-            ->countAllResults(),
+    (new RiwayatLaporanModel())->insert([
+        'id_user'          => (int) session('id_user'),
+        'judul_laporan'    => $judulLaporan,
+        'tanggal_mulai'    => $tanggalMulai,
+        'tanggal_akhir'    => $tanggalAkhir,
+        'id_klasifikasi'   => $idKlasifikasi,
+        'total_permohonan' => (int) $dataset['total'],
+        'total_transaksi'  => (int) $dataset['totalTransaksi'],
+        'ringkasan_json'   => json_encode($snapshot, JSON_UNESCAPED_UNICODE),
+        'created_at'       => date('Y-m-d H:i:s'),
+    ]);
 
-    'selesai' =>
-        (new PermohonanModel())
-            ->where(
-                'id_status',
-                4
-            )
-            ->where(
-                'tanggal_pengajuan >=',
-                $tanggalMulai . ' 00:00:00'
-            )
-            ->where(
-                'tanggal_pengajuan <=',
-                $tanggalAkhir . ' 23:59:59'
-            )
-            ->countAllResults(),
+    return redirect()
+        ->to(site_url('admin/laporan?mulai=' . urlencode($tanggalMulai) . '&akhir=' . urlencode($tanggalAkhir) . ($idKlasifikasi ? '&klasifikasi=' . $idKlasifikasi : '')))
+        ->with('success', 'Laporan berhasil dicatat ke dalam riwayat laporan.');
+}
 
-    'diambil' =>
-        (new PermohonanModel())
-            ->where(
-                'id_status',
-                5
-            )
-            ->where(
-                'tanggal_pengajuan >=',
-                $tanggalMulai . ' 00:00:00'
-            )
-            ->where(
-                'tanggal_pengajuan <=',
-                $tanggalAkhir . ' 23:59:59'
-            )
-            ->countAllResults(),
+public function laporanDetail(int $id)
+{
+    $riwayat = (new RiwayatLaporanModel())
+        ->select('riwayat_laporan.*, users.nama_lengkap AS pembuat_laporan, klasifikasi.nama_klasifikasi')
+        ->join('users', 'users.id_user = riwayat_laporan.id_user', 'left')
+        ->join('klasifikasi', 'klasifikasi.id_klasifikasi = riwayat_laporan.id_klasifikasi', 'left')
+        ->find($id);
 
-    'menunggu_pengambilan' =>
-        $pendingPickupStatusId > 0
-            ? (new PermohonanModel())
-                ->where(
-                    'id_status',
-                    $pendingPickupStatusId
-                )
-                ->where(
-                    'tanggal_pengajuan >=',
-                    $tanggalMulai . ' 00:00:00'
-                )
-                ->where(
-                    'tanggal_pengajuan <=',
-                    $tanggalAkhir . ' 23:59:59'
-                )
-                ->countAllResults()
+    if (! $riwayat) {
+        return redirect()
+            ->to(site_url('admin/laporan'))
+            ->with('error', 'Riwayat laporan tidak ditemukan.');
+    }
+
+    $snapshot = json_decode((string) ($riwayat['ringkasan_json'] ?? '{}'), true);
+    if (! is_array($snapshot)) {
+        $snapshot = [];
+    }
+
+    return view('admin/laporan_detail', [
+        'riwayat'  => $riwayat,
+        'snapshot' => $snapshot,
+    ]);
+}
+
+private function buildLaporanDataset(string $tanggalMulai, string $tanggalAkhir, ?int $idKlasifikasi): array
+{
+    $startDt = $tanggalMulai . ' 00:00:00';
+    $endDt = $tanggalAkhir . ' 23:59:59';
+
+    $baseQuery = static function (?int $klasId) use ($startDt, $endDt): PermohonanModel {
+        $m = new PermohonanModel();
+        $m->where('tanggal_pengajuan >=', $startDt)
+          ->where('tanggal_pengajuan <=', $endDt);
+        if ($klasId !== null && $klasId > 0) {
+            $m->where('id_klasifikasi', $klasId);
+        }
+        return $m;
+    };
+
+    $total = $baseQuery($idKlasifikasi)->countAllResults();
+
+    $pendingPickupStatus = db_connect()
+        ->table('status')
+        ->where('nama_status', 'MENUNGGU VERIFIKASI PENGAMBILAN')
+        ->get()
+        ->getRowArray();
+
+    $pendingPickupStatusId = $pendingPickupStatus
+        ? (int) $pendingPickupStatus['id_status']
+        : 0;
+
+    $status = [
+        'diajukan' => $baseQuery($idKlasifikasi)->where('id_status', 1)->countAllResults(),
+        'diproses' => $baseQuery($idKlasifikasi)->where('id_status', 2)->countAllResults(),
+        'ditolak'  => $baseQuery($idKlasifikasi)->where('id_status', 3)->countAllResults(),
+        'selesai'  => $baseQuery($idKlasifikasi)->where('id_status', 4)->countAllResults(),
+        'diambil'  => $baseQuery($idKlasifikasi)->where('id_status', 5)->countAllResults(),
+        'menunggu_pengambilan' => $pendingPickupStatusId > 0
+            ? $baseQuery($idKlasifikasi)->where('id_status', $pendingPickupStatusId)->countAllResults()
             : 0,
-];
+    ];
 
+    $tujuanBuilder = (new PermohonanModel())
+        ->select('tujuan.nama_tujuan, COUNT(permohonan.id_permohonan) AS total')
+        ->join('tujuan', 'tujuan.id_tujuan = permohonan.id_tujuan')
+        ->where('permohonan.tanggal_pengajuan >=', $startDt)
+        ->where('permohonan.tanggal_pengajuan <=', $endDt);
 
-        /*
-         * =================================================
-         * VOLUME PER TUJUAN
-         * =================================================
-         *
-         * groupBy() CI4 menerima SATU parameter string.
-         * Jadi beberapa kolom dipisahkan dengan koma.
-         */
+    if ($idKlasifikasi !== null && $idKlasifikasi > 0) {
+        $tujuanBuilder->where('permohonan.id_klasifikasi', $idKlasifikasi);
+    }
 
-        $data['tujuan'] =
-            $permohonan
-                ->select(
-                    'tujuan.nama_tujuan,
-                     COUNT(permohonan.id_permohonan) AS total'
-                )
-                ->join(
-                    'tujuan',
-                    'tujuan.id_tujuan = permohonan.id_tujuan'
-                )
-                ->where(
-                    'permohonan.tanggal_pengajuan >=',
-                    $tanggalMulai . ' 00:00:00'
-                )
-                ->where(
-                    'permohonan.tanggal_pengajuan <=',
-                    $tanggalAkhir . ' 23:59:59'
-                )
-                ->groupBy(
-                    'permohonan.id_tujuan, tujuan.nama_tujuan'
-                )
-                ->orderBy(
-                    'total',
-                    'DESC'
-                )
-                ->findAll();
+    $tujuan = $tujuanBuilder
+        ->groupBy('permohonan.id_tujuan, tujuan.nama_tujuan')
+        ->orderBy('total', 'DESC')
+        ->findAll();
 
+    $klasifikasiBuilder = (new PermohonanModel())
+        ->select("COALESCE(klasifikasi.nama_klasifikasi, 'Belum Diklasifikasikan') AS nama_klasifikasi, COUNT(permohonan.id_permohonan) AS total", false)
+        ->join('klasifikasi', 'klasifikasi.id_klasifikasi = permohonan.id_klasifikasi', 'left')
+        ->where('permohonan.tanggal_pengajuan >=', $startDt)
+        ->where('permohonan.tanggal_pengajuan <=', $endDt);
 
-        /*
-         * =================================================
-         * TREN PERMINGGU
-         * =================================================
-         */
+    if ($idKlasifikasi !== null && $idKlasifikasi > 0) {
+        $klasifikasiBuilder->where('permohonan.id_klasifikasi', $idKlasifikasi);
+    }
 
-        $data['tren'] = [];
+    $klasifikasiStats = $klasifikasiBuilder
+        ->groupBy('permohonan.id_klasifikasi, klasifikasi.nama_klasifikasi')
+        ->orderBy('total', 'DESC')
+        ->findAll();
 
-        $mulai =
-            new \DateTime(
-                $tanggalMulai
-            );
+    $tren = [];
+    $mulai = new \DateTime($tanggalMulai);
+    $akhir = new \DateTime($tanggalAkhir);
+    $mulai->setTime(0, 0, 0);
+    $akhir->setTime(0, 0, 0);
+    $mingguKe = 1;
+    $cursor = clone $mulai;
 
-        $akhir =
-            new \DateTime(
-                $tanggalAkhir
-            );
-
-        $mulai->setTime(
-            0,
-            0,
-            0
-        );
-
-        $akhir->setTime(
-            0,
-            0,
-            0
-        );
-
-        $mingguKe = 1;
-
-        $cursor =
-            clone $mulai;
-
-
-        while ($cursor <= $akhir) {
-
-            $weekStart =
-                clone $cursor;
-
-            $weekEnd =
-                clone $cursor;
-
-            $weekEnd->modify(
-                '+6 days'
-            );
-
-
-            if ($weekEnd > $akhir) {
-
-                $weekEnd =
-                    clone $akhir;
-            }
-
-
-            $jumlah =
-                (new PermohonanModel())
-                    ->where(
-                        'tanggal_pengajuan >=',
-                        $weekStart
-                            ->format('Y-m-d')
-                        . ' 00:00:00'
-                    )
-                    ->where(
-                        'tanggal_pengajuan <=',
-                        $weekEnd
-                            ->format('Y-m-d')
-                        . ' 23:59:59'
-                    )
-                    ->countAllResults();
-
-
-            $data['tren'][] = [
-                'label' =>
-                    'W' . $mingguKe,
-
-                'total' =>
-                    $jumlah,
-            ];
-
-
-            $mingguKe++;
-
-            $cursor =
-                clone $weekEnd;
-
-            $cursor->modify(
-                '+1 day'
-            );
+    while ($cursor <= $akhir) {
+        $weekStart = clone $cursor;
+        $weekEnd = clone $cursor;
+        $weekEnd->modify('+6 days');
+        if ($weekEnd > $akhir) {
+            $weekEnd = clone $akhir;
         }
 
+        $weekModel = new PermohonanModel();
+        $weekModel->where('tanggal_pengajuan >=', $weekStart->format('Y-m-d') . ' 00:00:00')
+                  ->where('tanggal_pengajuan <=', $weekEnd->format('Y-m-d') . ' 23:59:59');
+        if ($idKlasifikasi !== null && $idKlasifikasi > 0) {
+            $weekModel->where('id_klasifikasi', $idKlasifikasi);
+        }
 
-       /*
- * =================================================
- * LAPORAN BULANAN
- * =================================================
- *
- * Rekap jumlah permohonan per bulan
- * berdasarkan status terakhir permohonan.
- *
- * Status:
- * 1 = Diajukan
- * 2 = Diproses
- * 3 = Ditolak
- * 4 = Selesai
- * 5 = Diambil
- * pendingPickupStatusId = Menunggu Verifikasi Pengambilan
- * =================================================
- */
+        $tren[] = [
+            'label' => 'W' . $mingguKe,
+            'total' => $weekModel->countAllResults(),
+        ];
 
-$data['bulanan'] =
+        $mingguKe++;
+        $cursor = clone $weekEnd;
+        $cursor->modify('+1 day');
+    }
 
-    (new PermohonanModel())
+    $bulananBuilder = (new PermohonanModel())
         ->select(
             "
-            DATE_FORMAT(
-                tanggal_pengajuan,
-                '%Y-%m'
-            ) AS periode,
-
-            DATE_FORMAT(
-                tanggal_pengajuan,
-                '%M %Y'
-            ) AS bulan,
-
-            COUNT(
-                id_permohonan
-            ) AS total,
-
-            SUM(
-                CASE
-                    WHEN id_status = 1
-                    THEN 1
-                    ELSE 0
-                END
-            ) AS diajukan,
-
-            SUM(
-                CASE
-                    WHEN id_status = 2
-                    THEN 1
-                    ELSE 0
-                END
-            ) AS diproses,
-
-            SUM(
-                CASE
-                    WHEN id_status = 3
-                    THEN 1
-                    ELSE 0
-                END
-            ) AS ditolak,
-
-            SUM(
-                CASE
-                    WHEN id_status = 4
-                    THEN 1
-                    ELSE 0
-                END
-            ) AS selesai,
-
-            SUM(
-                CASE
-                    WHEN id_status = 5
-                    THEN 1
-                    ELSE 0
-                END
-            ) AS diambil,
-
-            SUM(
-                CASE
-                    WHEN id_status = {$pendingPickupStatusId}
-                    THEN 1
-                    ELSE 0
-                END
-            ) AS menunggu_pengambilan
+            DATE_FORMAT(tanggal_pengajuan, '%Y-%m') AS periode,
+            DATE_FORMAT(tanggal_pengajuan, '%M %Y') AS bulan,
+            COUNT(id_permohonan) AS total,
+            SUM(CASE WHEN id_status = 1 THEN 1 ELSE 0 END) AS diajukan,
+            SUM(CASE WHEN id_status = 2 THEN 1 ELSE 0 END) AS diproses,
+            SUM(CASE WHEN id_status = 3 THEN 1 ELSE 0 END) AS ditolak,
+            SUM(CASE WHEN id_status = 4 THEN 1 ELSE 0 END) AS selesai,
+            SUM(CASE WHEN id_status = 5 THEN 1 ELSE 0 END) AS diambil,
+            SUM(CASE WHEN id_status = {$pendingPickupStatusId} THEN 1 ELSE 0 END) AS menunggu_pengambilan
             ",
             false
         )
-        ->where(
-            'tanggal_pengajuan >=',
-            $tanggalMulai . ' 00:00:00'
-        )
-        ->where(
-            'tanggal_pengajuan <=',
-            $tanggalAkhir . ' 23:59:59'
-        )
-        ->groupBy(
-            'periode, bulan'
-        )
-        ->orderBy(
-            'periode',
-            'DESC'
-        )
-        ->findAll();
-        /*
-         * =================================================
-         * DATA UNTUK VIEW
-         * =================================================
-         */
+        ->where('tanggal_pengajuan >=', $startDt)
+        ->where('tanggal_pengajuan <=', $endDt);
 
-        $data['tanggalMulai'] =
-            $tanggalMulai;
-
-        $data['tanggalAkhir'] =
-            $tanggalAkhir;
-
-
-        return view(
-            'admin/laporan',
-            $data
-        );
+    if ($idKlasifikasi !== null && $idKlasifikasi > 0) {
+        $bulananBuilder->where('id_klasifikasi', $idKlasifikasi);
     }
+
+    $bulanan = $bulananBuilder
+        ->groupBy('periode, bulan')
+        ->orderBy('periode', 'DESC')
+        ->findAll();
+
+    $transaksiBuilder = (new TransaksiPermohonanModel())
+        ->select('transaksi_permohonan.*, permohonan.keperluan, klasifikasi.nama_klasifikasi, users.nama_lengkap AS nama_mahasiswa')
+        ->join('permohonan', 'permohonan.id_permohonan = transaksi_permohonan.id_permohonan')
+        ->join('users', 'users.id_user = permohonan.id_user', 'left')
+        ->join('klasifikasi', 'klasifikasi.id_klasifikasi = permohonan.id_klasifikasi', 'left')
+        ->where('transaksi_permohonan.created_at >=', $startDt)
+        ->where('transaksi_permohonan.created_at <=', $endDt);
+
+    if ($idKlasifikasi !== null && $idKlasifikasi > 0) {
+        $transaksiBuilder->where('permohonan.id_klasifikasi', $idKlasifikasi);
+    }
+
+    $transaksiHistory = $transaksiBuilder
+        ->orderBy('transaksi_permohonan.id_transaksi', 'DESC')
+        ->findAll(100);
+
+    $totalTransaksi = count($transaksiHistory);
+    $totalLoopRevisi = $baseQuery($idKlasifikasi)->where('loop_ke >', 1)->countAllResults();
+
+    return [
+        'total'            => $total,
+        'status'           => $status,
+        'tujuan'           => $tujuan,
+        'klasifikasiStats' => $klasifikasiStats,
+        'tren'             => $tren,
+        'bulanan'          => $bulanan,
+        'transaksiHistory' => $transaksiHistory,
+        'totalTransaksi'   => $totalTransaksi,
+        'totalLoopRevisi'  => $totalLoopRevisi,
+        'tanggalMulai'     => $tanggalMulai,
+        'tanggalAkhir'     => $tanggalAkhir,
+        'idKlasifikasi'    => $idKlasifikasi,
+    ];
+}
 }

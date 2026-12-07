@@ -54,7 +54,7 @@ class Auth extends Controller
 
                     session('role'),
 
-                    ['admin', 'super_admin'],
+                    ['admin', 'super_admin', 'sekjur', 'kajur', 'kps'],
 
                     true
 
@@ -102,7 +102,7 @@ class Auth extends Controller
 
                     session('role'),
 
-                    ['admin', 'super_admin'],
+                    ['admin', 'super_admin', 'sekjur', 'kajur', 'kps'],
 
                     true
 
@@ -1288,7 +1288,7 @@ class Auth extends Controller
 
                 $user['role'],
 
-                ['admin', 'super_admin'],
+                ['admin', 'super_admin', 'sekjur', 'kajur', 'kps'],
 
                 true
 
@@ -1490,7 +1490,7 @@ class Auth extends Controller
 
                 $user['role'],
 
-                ['admin', 'super_admin'],
+                ['admin', 'super_admin', 'sekjur', 'kajur', 'kps'],
 
                 true
 

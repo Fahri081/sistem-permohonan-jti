@@ -28,8 +28,19 @@ if ($userId) {
 
 $currentUri = trim(uri_string(), '/');
 
+$currentRole = (string) ($session->get('role') ?? 'admin');
+$isReadOnlyRole = in_array($currentRole, ['sekjur', 'kajur', 'kps'], true);
+$roleDisplay = match ($currentRole) {
+    'super_admin' => 'Super Admin',
+    'sekjur'      => 'Sekretaris Jurusan',
+    'kajur'       => 'Ketua Jurusan',
+    'kps'         => 'Ketua Program Studi',
+    default       => 'Administrator',
+};
+
 $dashboardActive = $currentUri === 'admin';
 $permohonanActive = $currentUri === 'admin/permohonan' || str_starts_with($currentUri, 'admin/permohonan/');
+$klasifikasiActive = $currentUri === 'admin/klasifikasi' || str_starts_with($currentUri, 'admin/klasifikasi/');
 $laporanActive = $currentUri === 'admin/laporan' || str_starts_with($currentUri, 'admin/laporan/');
 $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'admin/users/');
 ?>
@@ -891,6 +902,16 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
                 <span>Semua Permohonan</span>
             </a>
 
+            <?php if (! $isReadOnlyRole): ?>
+                <a
+                    href="<?= site_url('admin/klasifikasi') ?>"
+                    class="admin-nav-item <?= $klasifikasiActive ? 'active' : '' ?>"
+                >
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Master Klasifikasi</span>
+                </a>
+            <?php endif; ?>
+
             <a
                 href="<?= site_url('admin/laporan') ?>"
                 class="admin-nav-item <?= $laporanActive ? 'active' : '' ?>"
@@ -1087,7 +1108,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
 
                     <div class="admin-identity-text">
                         <strong><?= esc($adminName) ?></strong>
-                        <span>Administrator</span>
+                        <span><?= esc($roleDisplay) ?></span>
                     </div>
 
                 </div>
@@ -1123,6 +1144,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
 </div>
 
 <link rel="stylesheet" href="<?= base_url('assets/css/mobile-responsive.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/css/jti-modern.css') ?>">
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -1200,6 +1222,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
+
+<?= $this->include('partials/push_notifications_script') ?>
 
 <?= $this->renderSection('scripts') ?>
 

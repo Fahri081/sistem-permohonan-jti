@@ -2,9 +2,13 @@
 
 namespace App\Controllers;
 
+use App\Libraries\EmailNotificationService;
 use App\Libraries\NotificationService;
+use App\Libraries\TransaksiService;
 use App\Models\BuktiFisikPermohonanModel;
 use App\Models\BuktiPengambilanPermohonanModel;
+use App\Models\KlasifikasiModel;
+use App\Models\KomentarPermohonanModel;
 use App\Models\PermohonanModel;
 use App\Models\TujuanModel;
 use App\Models\UserModel;
@@ -70,11 +74,17 @@ class Mahasiswa extends Controller
             ->select(
                 'permohonan.*,
                  tujuan.nama_tujuan,
+                 klasifikasi.nama_klasifikasi,
                  status.nama_status'
             )
             ->join(
                 'tujuan',
                 'tujuan.id_tujuan = permohonan.id_tujuan'
+            )
+            ->join(
+                'klasifikasi',
+                'klasifikasi.id_klasifikasi = permohonan.id_klasifikasi',
+                'left'
             )
             ->join(
                 'status',
@@ -154,11 +164,17 @@ class Mahasiswa extends Controller
             ->select(
                 'permohonan.*,
                  tujuan.nama_tujuan,
+                 klasifikasi.nama_klasifikasi,
                  status.nama_status'
             )
             ->join(
                 'tujuan',
                 'tujuan.id_tujuan = permohonan.id_tujuan'
+            )
+            ->join(
+                'klasifikasi',
+                'klasifikasi.id_klasifikasi = permohonan.id_klasifikasi',
+                'left'
             )
             ->join(
                 'status',
@@ -225,6 +241,11 @@ class Mahasiswa extends Controller
             $data['tujuan'][] = $row;
         }
 
+        $data['klasifikasi'] = (new KlasifikasiModel())
+            ->where('is_active', 1)
+            ->orderBy('id_klasifikasi', 'ASC')
+            ->findAll();
+
         // Ambil data notifikasi agar icon/badge
         // notifikasi tetap muncul di halaman Ajukan Permohonan.
         $data = array_merge(
@@ -276,11 +297,15 @@ class Mahasiswa extends Controller
         $idTujuan = (int) $this->request
             ->getPost('id_tujuan');
 
+        $idKlasifikasi = (int) $this->request
+            ->getPost('id_klasifikasi');
+
         /*
          * Validasi data utama
          */
         if (
             $idTujuan <= 0 ||
+            $idKlasifikasi <= 0 ||
             $keperluan === ''
         ) {
             return redirect()
@@ -288,22 +313,39 @@ class Mahasiswa extends Controller
                 ->withInput()
                 ->with(
                     'error',
-                    'Tujuan dan keperluan wajib diisi.'
+                    'Tujuan, klasifikasi, dan keperluan wajib diisi.'
                 );
         }
 
         /*
-         * Pastikan tujuan benar-benar ada
+         * Pastikan tujuan dan klasifikasi benar-benar ada
          */
         $tujuanModel = new TujuanModel();
+        $tujuanRow = $tujuanModel->find($idTujuan);
 
-        if (!$tujuanModel->find($idTujuan)) {
+        if (!$tujuanRow) {
             return redirect()
                 ->back()
                 ->withInput()
                 ->with(
                     'error',
                     'Tujuan permohonan tidak valid.'
+                );
+        }
+
+        $klasifikasiModel = new KlasifikasiModel();
+        $klasifikasiRow = $klasifikasiModel
+            ->where('id_klasifikasi', $idKlasifikasi)
+            ->where('is_active', 1)
+            ->first();
+
+        if (!$klasifikasiRow) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with(
+                    'error',
+                    'Klasifikasi permohonan tidak valid atau sudah dinonaktifkan.'
                 );
         }
 
@@ -436,11 +478,13 @@ class Mahasiswa extends Controller
         $idPermohonan =
             $permohonanModel->insert(
                 [
-                    'id_user' => $userId,
-                    'id_tujuan' => $idTujuan,
-                    'id_status' => 1,
-                    'keperluan' => $keperluan,
-                    'deskripsi' =>
+                    'id_user'        => $userId,
+                    'id_tujuan'      => $idTujuan,
+                    'id_klasifikasi' => $idKlasifikasi,
+                    'id_status'      => 1,
+                    'loop_ke'        => 1,
+                    'keperluan'      => $keperluan,
+                    'deskripsi'      =>
                         $deskripsi !== ''
                         ? $deskripsi
                         : null,
@@ -551,10 +595,8 @@ class Mahasiswa extends Controller
         $admins = db_connect()
             ->table('users')
             ->select('id_user')
-            ->where(
-                'role',
-                'admin'
-            )
+            ->where('role', 'admin')
+            ->where('id_status_akun', 1)
             ->get()
             ->getResultArray();
 
@@ -564,6 +606,23 @@ class Mahasiswa extends Controller
                     'nama_lengkap'
                 ) ?? 'Mahasiswa'
             );
+
+        $nimMahasiswa = (string) (session('nim') ?? '');
+
+        (new TransaksiService())->record([
+            'id_permohonan'          => (int) $idPermohonan,
+            'id_user'                => $userId,
+            'peran_aktor'            => 'mahasiswa',
+            'nama_aktor'             => $namaMahasiswa,
+            'loop_ke'                => 1,
+            'id_status_sebelumnya'   => null,
+            'id_status_sesudahnya'   => 1,
+            'nama_status_sebelumnya' => null,
+            'nama_status_sesudahnya' => 'DIAJUKAN',
+            'tahap'                  => 'Pengajuan Awal',
+            'aksi'                   => 'AJUKAN_PERMOHONAN',
+            'catatan'                => $keperluan,
+        ]);
 
         foreach (
             $admins as $admin
@@ -579,6 +638,16 @@ class Mahasiswa extends Controller
                 $idPermohonan
             );
         }
+
+        // Revisi 9: Kirim email otomatis ke Admin (Mbak Yuyun) saat mahasiswa mengajukan permohonan
+        (new EmailNotificationService())->notifyAdminsNewPermohonan(
+            (int) $idPermohonan,
+            $namaMahasiswa,
+            $nimMahasiswa,
+            (string) ($klasifikasiRow['nama_klasifikasi'] ?? '-'),
+            (string) ($tujuanRow['nama_tujuan'] ?? '-'),
+            $keperluan
+        );
 
         /*
          * Redirect ke detail
@@ -623,11 +692,18 @@ class Mahasiswa extends Controller
                 ->select(
                     'permohonan.*,
                      tujuan.nama_tujuan,
+                     klasifikasi.nama_klasifikasi,
+                     klasifikasi.kode_klasifikasi,
                      status.nama_status'
                 )
                 ->join(
                     'tujuan',
                     'tujuan.id_tujuan = permohonan.id_tujuan'
+                )
+                ->join(
+                    'klasifikasi',
+                    'klasifikasi.id_klasifikasi = permohonan.id_klasifikasi',
+                    'left'
                 )
                 ->join(
                     'status',
@@ -728,6 +804,18 @@ class Mahasiswa extends Controller
             default => 0,
         };
 
+        $transaksiService = new TransaksiService();
+        $transaksiHistory = $transaksiService->getHistory($id);
+        $transaksiLoops = $transaksiService->getLoops($id);
+
+        $komentarList = (new KomentarPermohonanModel())
+            ->select('komentar_permohonan.*, users.nama_lengkap, users.role')
+            ->join('users', 'users.id_user = komentar_permohonan.id_user', 'left')
+            ->where('komentar_permohonan.id_permohonan', $id)
+            ->whereIn('komentar_permohonan.peran_pengirim', ['mahasiswa', 'admin', 'super_admin'])
+            ->orderBy('komentar_permohonan.id_komentar', 'ASC')
+            ->findAll();
+
         /*
          * Data dikirim ke view.
          *
@@ -754,6 +842,15 @@ class Mahasiswa extends Controller
 
                 'pendingPickupStatusId' =>
                     $pendingPickupStatusId,
+
+                'transaksiHistory' =>
+                    $transaksiHistory,
+
+                'transaksiLoops' =>
+                    $transaksiLoops,
+
+                'komentarList' =>
+                    $komentarList,
 
                 'totalBerkas' => 0,
 
@@ -1075,10 +1172,16 @@ class Mahasiswa extends Controller
 
             /*
              * Jika sebelumnya ditolak,
-             * setelah diperbaiki kembali ke Diproses.
+             * setelah diperbaiki kembali ke Diproses dan loop bertambah.
              */
-            if ((int) $permohonan['id_status'] === 3) {
+            $currentLoop = max(1, (int) ($permohonan['loop_ke'] ?? 1));
+            $isResubmitAfterReject = ((int) $permohonan['id_status'] === 3);
+            $newLoop = $isResubmitAfterReject ? ($currentLoop + 1) : $currentLoop;
+            $newStatusId = $isResubmitAfterReject ? 2 : (int) $permohonan['id_status'];
+
+            if ($isResubmitAfterReject) {
                 $updateData['id_status'] = 2;
+                $updateData['loop_ke'] = $newLoop;
                 $updateData['keterangan_penolakan'] = null;
             }
 
@@ -1135,12 +1238,26 @@ class Mahasiswa extends Controller
             ->table('users')
             ->select('id_user')
             ->where('role', 'admin')
+            ->where('id_status_akun', 1)
             ->get()
             ->getResultArray();
 
         $namaMahasiswa = (string) (
             session('nama_lengkap') ?? 'Mahasiswa'
         );
+
+        (new TransaksiService())->record([
+            'id_permohonan'          => $id,
+            'id_user'                => $userId,
+            'peran_aktor'            => 'mahasiswa',
+            'nama_aktor'             => $namaMahasiswa,
+            'loop_ke'                => $newLoop,
+            'id_status_sebelumnya'   => (int) $permohonan['id_status'],
+            'id_status_sesudahnya'   => $newStatusId,
+            'tahap'                  => $isResubmitAfterReject ? 'Perbaikan Bukti Fisik' : 'Pembaruan Bukti Fisik',
+            'aksi'                   => $isResubmitAfterReject ? 'PERBAIKI_BUKTI_FISIK' : 'UPDATE_BUKTI_FISIK',
+            'catatan'                => 'Mahasiswa memperbarui foto bukti fisik (' . count($finalPhotos) . ' foto).',
+        ]);
 
         foreach ($admins as $admin) {
             $notification->create(
@@ -1153,6 +1270,13 @@ class Mahasiswa extends Controller
                 'admin/permohonan/' . $id
             );
         }
+
+        (new EmailNotificationService())->notifyAdminsActivity(
+            $id,
+            $namaMahasiswa,
+            'Bukti Fisik Diperbarui',
+            $namaMahasiswa . ' memperbarui foto bukti fisik untuk permohonan #' . $id . '.'
+        );
 
         return redirect()
             ->to(
@@ -1356,10 +1480,26 @@ class Mahasiswa extends Controller
         $buktiModel =
             new BuktiPengambilanPermohonanModel();
 
+        $pendingPickupStatus = db_connect()
+            ->table('status')
+            ->where('nama_status', 'MENUNGGU VERIFIKASI PENGAMBILAN')
+            ->get()
+            ->getRowArray();
+
+        if (! $pendingPickupStatus) {
+            $now = date('Y-m-d H:i:s');
+            db_connect()->table('status')->insert([
+                'nama_status' => 'MENUNGGU VERIFIKASI PENGAMBILAN',
+                'created_at'  => $now,
+                'updated_at'  => $now,
+            ]);
+            $pendingStatusId = (int) db_connect()->insertID();
+        } else {
+            $pendingStatusId = (int) $pendingPickupStatus['id_status'];
+        }
+
         /*
-         * Simpan semua foto.
-         * Karena tidak ada verifikasi admin,
-         * status bukti langsung diterima.
+         * Simpan semua foto dengan status menunggu verifikasi admin (Tahap 4).
          */
         foreach ($files as $file) {
 
@@ -1373,36 +1513,22 @@ class Mahasiswa extends Controller
 
             $buktiModel->insert(
                 [
-                    'id_permohonan' =>
-                        $id,
-
-                    'nama_file' =>
-                        $namaFile,
-
-                    'status_verifikasi' =>
-                        'diterima',
-
-                    'keterangan' =>
-                        'Bukti pengambilan dikonfirmasi oleh mahasiswa.',
+                    'id_permohonan'     => $id,
+                    'nama_file'         => $namaFile,
+                    'status_verifikasi' => 'menunggu',
+                    'keterangan'        => 'Bukti pengambilan diunggah mahasiswa, menunggu verifikasi admin.',
                 ]
             );
         }
 
         /*
-         * Setelah mahasiswa mengirim bukti,
-         * langsung ubah status menjadi Diambil.
-         *
-         * 5 = Diambil
+         * Ubah status menjadi MENUNGGU VERIFIKASI PENGAMBILAN (Tahap 4)
          */
         $updated =
             $permohonanModel->update(
                 $id,
                 [
-                    'id_status' =>
-                        5,
-
-                    'tanggal_diambil' =>
-                        date('Y-m-d H:i:s'),
+                    'id_status' => $pendingStatusId,
                 ]
             );
 
@@ -1418,6 +1544,49 @@ class Mahasiswa extends Controller
         $jumlahFoto =
             count($files);
 
+        $namaMahasiswa = (string) (session('nama_lengkap') ?? 'Mahasiswa');
+        $currentLoop = max(1, (int) ($permohonan['loop_ke'] ?? 1));
+
+        (new TransaksiService())->record([
+            'id_permohonan'          => $id,
+            'id_user'                => $userId,
+            'peran_aktor'            => 'mahasiswa',
+            'nama_aktor'             => $namaMahasiswa,
+            'loop_ke'                => $currentLoop,
+            'id_status_sebelumnya'   => (int) $permohonan['id_status'],
+            'id_status_sesudahnya'   => $pendingStatusId,
+            'nama_status_sebelumnya' => 'SELESAI',
+            'nama_status_sesudahnya' => 'MENUNGGU VERIFIKASI PENGAMBILAN',
+            'tahap'                  => 'Tahap 4 - Upload Bukti Pengambilan',
+            'aksi'                   => 'UPLOAD_BUKTI_PENGAMBILAN',
+            'catatan'                => $jumlahFoto . ' foto bukti pengambilan dikirim mahasiswa.',
+        ]);
+
+        $notification = new NotificationService();
+        $admins = db_connect()
+            ->table('users')
+            ->select('id_user')
+            ->where('role', 'admin')
+            ->where('id_status_akun', 1)
+            ->get()
+            ->getResultArray();
+
+        foreach ($admins as $adm) {
+            $notification->create(
+                (int) $adm['id_user'],
+                'Verifikasi Bukti Pengambilan',
+                $namaMahasiswa . ' mengirim ' . $jumlahFoto . ' foto bukti pengambilan untuk permohonan #' . $id . '.',
+                'admin/permohonan/' . $id
+            );
+        }
+
+        (new EmailNotificationService())->notifyAdminsActivity(
+            $id,
+            $namaMahasiswa,
+            'Bukti Pengambilan Menunggu Verifikasi',
+            $namaMahasiswa . ' mengunggah ' . $jumlahFoto . ' foto bukti pengambilan pada permohonan #' . $id . '. Silakan verifikasi di tahap 4.'
+        );
+
         /*
          * Redirect kembali ke detail permohonan.
          */
@@ -1431,7 +1600,7 @@ class Mahasiswa extends Controller
             ->with(
                 'success',
                 $jumlahFoto .
-                ' foto bukti pengambilan berhasil disimpan. Permohonan telah berstatus Diambil.'
+                ' foto bukti pengambilan berhasil dikirim. Menunggu verifikasi admin.'
             );
     }
 
@@ -1951,5 +2120,99 @@ class Mahasiswa extends Controller
                 'success',
                 'Password berhasil diubah.'
             );
+    }
+
+    /**
+     * =====================================================
+     * KOMENTAR / PESAN MAHASISWA KE ADMIN
+     * =====================================================
+     */
+    public function postKomentar(int $id)
+    {
+        $userId = $this->getUserId();
+
+        if (! $userId) {
+            return redirect()
+                ->to('/login')
+                ->with('error', 'Silakan login terlebih dahulu.');
+        }
+
+        $komentarText = trim((string) $this->request->getPost('komentar'));
+
+        if ($komentarText === '') {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('error', 'Pesan atau komentar tidak boleh kosong.');
+        }
+
+        $permohonan = (new PermohonanModel())
+            ->select('permohonan.*, status.nama_status')
+            ->join('status', 'status.id_status = permohonan.id_status')
+            ->where('permohonan.id_permohonan', $id)
+            ->where('permohonan.id_user', $userId)
+            ->first();
+
+        if (! $permohonan) {
+            return redirect()
+                ->to(site_url('mahasiswa/permohonan'))
+                ->with('error', 'Permohonan tidak ditemukan.');
+        }
+
+        $namaMahasiswa = (string) (session('nama_lengkap') ?? 'Mahasiswa');
+
+        (new KomentarPermohonanModel())->insert([
+            'id_permohonan'  => $id,
+            'id_user'        => $userId,
+            'peran_pengirim' => 'mahasiswa',
+            'komentar'       => $komentarText,
+        ]);
+
+        (new TransaksiService())->record([
+            'id_permohonan'          => $id,
+            'id_user'                => $userId,
+            'peran_aktor'            => 'mahasiswa',
+            'nama_aktor'             => $namaMahasiswa,
+            'loop_ke'                => max(1, (int) ($permohonan['loop_ke'] ?? 1)),
+            'id_status_sebelumnya'   => (int) $permohonan['id_status'],
+            'id_status_sesudahnya'   => (int) $permohonan['id_status'],
+            'nama_status_sebelumnya' => (string) ($permohonan['nama_status'] ?? ''),
+            'nama_status_sesudahnya' => (string) ($permohonan['nama_status'] ?? ''),
+            'tahap'                  => 'Komentar (Mahasiswa)',
+            'aksi'                   => 'KOMENTAR_MAHASISWA',
+            'catatan'                => $komentarText,
+        ]);
+
+        $notification = new NotificationService();
+        $admins = db_connect()
+            ->table('users')
+            ->select('id_user')
+            ->where('role', 'admin')
+            ->where('id_status_akun', 1)
+            ->get()
+            ->getResultArray();
+
+        $judul = 'Pesan Baru dari Mahasiswa';
+        $pesan = $namaMahasiswa . ' mengirim pesan pada permohonan #' . $id . ': "' . $komentarText . '"';
+
+        foreach ($admins as $adm) {
+            $notification->create(
+                (int) $adm['id_user'],
+                $judul,
+                $pesan,
+                'admin/permohonan/' . $id
+            );
+        }
+
+        (new EmailNotificationService())->notifyAdminsActivity(
+            $id,
+            $namaMahasiswa,
+            $judul,
+            $pesan
+        );
+
+        return redirect()
+            ->back()
+            ->with('success', 'Pesan berhasil dikirim ke Admin.');
     }
 }

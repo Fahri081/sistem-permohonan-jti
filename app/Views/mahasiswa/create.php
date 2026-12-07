@@ -150,7 +150,9 @@
 
 <?php
     $tujuan = is_array($tujuan ?? null) ? $tujuan : [];
+    $klasifikasi = is_array($klasifikasi ?? null) ? $klasifikasi : [];
     $oldTujuan = old('id_tujuan');
+    $oldKlasifikasi = old('id_klasifikasi');
     $oldKeperluan = old('keperluan');
     $oldDeskripsi = old('deskripsi');
 ?>
@@ -186,6 +188,19 @@
                             <?php endforeach; ?>
                         </select>
                         <div class="helper">Pilih jabatan/pihak yang menjadi tujuan permohonan.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="id_klasifikasi" class="form-label">Klasifikasi Permohonan <span class="required">*</span></label>
+                        <select name="id_klasifikasi" id="id_klasifikasi" class="control" required>
+                            <option value="" disabled <?= $oldKlasifikasi === null || $oldKlasifikasi === '' ? 'selected' : '' ?>>Pilih klasifikasi</option>
+                            <?php foreach ($klasifikasi as $kl): ?>
+                                <option value="<?= esc($kl['id_klasifikasi']) ?>" <?= (string)$oldKlasifikasi === (string)$kl['id_klasifikasi'] ? 'selected' : '' ?>>
+                                    <?= esc(($kl['kode_klasifikasi'] ? $kl['kode_klasifikasi'] . ' - ' : '') . $kl['nama_klasifikasi']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <div class="helper">Pilih klasifikasi jenis layanan permohonan.</div>
                     </div>
 
                     <div class="form-group">

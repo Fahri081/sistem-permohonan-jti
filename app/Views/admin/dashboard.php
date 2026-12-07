@@ -1681,6 +1681,14 @@ function adminFormatDate(?string $date): string
                             <tr>
 
                                 <th>
+                                    Aksi
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
                                     Permohonan
                                 </th>
 
@@ -1695,12 +1703,6 @@ function adminFormatDate(?string $date): string
                                 <th>
                                     Tanggal
                                 </th>
-
-                                <th>
-                                    Status
-                                </th>
-
-                                <th></th>
 
                             </tr>
 
@@ -1759,6 +1761,36 @@ function adminFormatDate(?string $date): string
                                 ?>
 
                                 <tr>
+
+                                    <td>
+
+                                        <a
+                                            href="<?= site_url(
+                                                'admin/permohonan/'
+                                                . $id
+                                            ) ?>"
+                                            class="detail-btn"
+                                            title="Lihat Detail"
+                                            aria-label="Lihat Detail"
+                                            style="width:34px;height:34px;padding:0;justify-content:center;"
+                                        >
+                                            <i class="fa-regular fa-eye"></i>
+                                        </a>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span
+                                            class="status-pill <?= esc($meta['class']) ?>"
+                                            title="<?= esc($meta['label']) ?>"
+                                            aria-label="<?= esc($meta['label']) ?>"
+                                            style="width:32px;height:32px;padding:0;justify-content:center;"
+                                        >
+                                            <i class="<?= esc($meta['icon']) ?>"></i>
+                                        </span>
+
+                                    </td>
 
                                     <td>
 
@@ -1830,52 +1862,6 @@ function adminFormatDate(?string $date): string
                                             ) ?>
 
                                         </div>
-
-                                    </td>
-
-
-                                    <td>
-
-                                        <span
-                                            class="status-pill
-                                            <?= esc(
-                                                $meta['class']
-                                            ) ?>"
-                                        >
-
-                                            <i
-                                                class="<?= esc(
-                                                    $meta['icon']
-                                                ) ?>"
-                                            ></i>
-
-                                            <?= esc(
-                                                $meta['label']
-                                            ) ?>
-
-                                        </span>
-
-                                    </td>
-
-
-                                    <td>
-
-                                        <a
-                                            href="<?= site_url(
-                                                'admin/permohonan/'
-                                                . $id
-                                            ) ?>"
-                                            class="detail-btn"
-                                        >
-
-                                            Detail
-
-                                            <i
-                                                class="fa-solid
-                                                fa-arrow-right"
-                                            ></i>
-
-                                        </a>
 
                                     </td>
 

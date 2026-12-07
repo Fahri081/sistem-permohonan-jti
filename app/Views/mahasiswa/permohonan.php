@@ -821,12 +821,12 @@
 
                     <thead>
                         <tr>
+                            <th>Aksi</th>
+                            <th>Status</th>
                             <th>ID Permohonan</th>
                             <th>Tanggal</th>
-                            <th>Tujuan</th>
+                            <th>Klasifikasi &amp; Tujuan</th>
                             <th>Keperluan</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
                         </tr>
                     </thead>
 
@@ -848,36 +848,30 @@
                                 )
                             );
 
-                            $statusClass =
-                                'status-diajukan';
-
-                            $statusLabel =
-                                'Diajukan';
+                            $statusClass = 'status-diajukan';
+                            $statusLabel = 'Diajukan';
+                            $statusIcon = 'fa-regular fa-paper-plane';
 
                             if ($statusRaw === 'DIPROSES') {
-                                $statusClass =
-                                    'status-diproses';
-
-                                $statusLabel =
-                                    'Diproses';
+                                $statusClass = 'status-diproses';
+                                $statusLabel = 'Diproses';
+                                $statusIcon = 'fa-solid fa-spinner';
                             } elseif ($statusRaw === 'DITOLAK') {
-                                $statusClass =
-                                    'status-ditolak';
-
-                                $statusLabel =
-                                    'Ditolak';
+                                $statusClass = 'status-ditolak';
+                                $statusLabel = 'Ditolak';
+                                $statusIcon = 'fa-solid fa-circle-xmark';
                             } elseif ($statusRaw === 'SELESAI') {
-                                $statusClass =
-                                    'status-selesai';
-
-                                $statusLabel =
-                                    'Selesai';
+                                $statusClass = 'status-selesai';
+                                $statusLabel = 'Selesai';
+                                $statusIcon = 'fa-regular fa-circle-check';
                             } elseif ($statusRaw === 'DIAMBIL') {
-                                $statusClass =
-                                    'status-diambil';
-
-                                $statusLabel =
-                                    'Diambil';
+                                $statusClass = 'status-diambil';
+                                $statusLabel = 'Diambil';
+                                $statusIcon = 'fa-solid fa-box-open';
+                            } elseif ($statusRaw === 'MENUNGGU VERIFIKASI PENGAMBILAN') {
+                                $statusClass = 'status-diproses';
+                                $statusLabel = 'Menunggu Verifikasi Pengambilan';
+                                $statusIcon = 'fa-solid fa-clock';
                             }
 
                             $requestCode =
@@ -900,14 +894,54 @@
                                     )
                                 )
                                 : '-';
+                            $loopKe = max(1, (int) ($row['loop_ke'] ?? 1));
                         ?>
 
                         <tr>
 
                             <td>
+
+                                <?php if ($idPermohonan > 0): ?>
+
+                                    <a
+                                        href="<?= site_url(
+                                            'mahasiswa/permohonan/' .
+                                            $idPermohonan
+                                        ) ?>"
+                                        class="detail-btn"
+                                        title="Lihat Detail"
+                                        aria-label="Lihat Detail"
+                                        style="width:34px;min-height:34px;padding:0;justify-content:center;"
+                                    >
+                                        <i class="fa-regular fa-eye"></i>
+                                    </a>
+
+                                <?php else: ?>
+
+                                    <span style="color:#98a2b3;">-</span>
+
+                                <?php endif; ?>
+
+                            </td>
+
+                            <td>
+                                <span
+                                    class="status-chip <?= esc($statusClass) ?>"
+                                    title="<?= esc($statusLabel) ?>"
+                                    aria-label="<?= esc($statusLabel) ?>"
+                                    style="width:32px;height:32px;padding:0;justify-content:center;"
+                                >
+                                    <i class="<?= esc($statusIcon) ?>"></i>
+                                </span>
+                            </td>
+
+                            <td>
                                 <span class="request-code">
                                     <?= esc($requestCode) ?>
                                 </span>
+                                <?php if ($loopKe > 1): ?>
+                                    <div style="font-size:9px;font-weight:800;color:#4f46e5;margin-top:2px;">Loop #<?= $loopKe ?></div>
+                                <?php endif; ?>
                             </td>
 
                             <td>
@@ -917,6 +951,9 @@
                             </td>
 
                             <td>
+                                <?php if (! empty($row['nama_klasifikasi'])): ?>
+                                    <div style="font-size:9.5px;font-weight:800;color:#2563eb;margin-bottom:2px;"><?= esc($row['nama_klasifikasi']) ?></div>
+                                <?php endif; ?>
                                 <div class="request-destination">
                                     <?= esc(
                                         $row['nama_tujuan']
@@ -932,42 +969,6 @@
                                         ?? '-'
                                     ) ?>
                                 </div>
-                            </td>
-
-                            <td>
-                                <span
-                                    class="status-chip <?= esc($statusClass) ?>"
-                                >
-                                    <span class="status-dot"></span>
-                                    <?= esc($statusLabel) ?>
-                                </span>
-                            </td>
-
-                            <td>
-
-                                <?php if ($idPermohonan > 0): ?>
-
-                                    <a
-                                        href="<?= site_url(
-                                            'mahasiswa/permohonan/' .
-                                            $idPermohonan
-                                        ) ?>"
-                                        class="detail-btn"
-                                    >
-                                        Lihat Detail
-                                        <span>→</span>
-                                    </a>
-
-                                <?php else: ?>
-
-                                    <span
-                                        style="color:#98a2b3;"
-                                    >
-                                        -
-                                    </span>
-
-                                <?php endif; ?>
-
                             </td>
 
                         </tr>

@@ -14,6 +14,14 @@ if ($role === 'super_admin') {
     $roleLabel = 'Admin Jurusan';
     $roleClass = 'detail-role-admin';
     $roleIcon = 'fa-user-shield';
+} elseif (in_array($role, ['sekjur', 'kajur', 'kps'], true)) {
+    $roleLabel = match ($role) {
+        'sekjur' => 'Sekretaris Jurusan (Sekjur)',
+        'kajur'  => 'Ketua Jurusan (Kajur)',
+        default  => 'Ketua Program Studi (KPS)',
+    };
+    $roleClass = 'detail-role-admin';
+    $roleIcon = 'fa-user-tie';
 } else {
     $roleLabel = 'Mahasiswa';
     $roleClass = 'detail-role-mahasiswa';
@@ -341,6 +349,10 @@ $initial = $nama !== ''
 
                         Pengguna memiliki akses Administrator
                         untuk mengelola permohonan jurusan.
+
+                    <?php elseif (in_array($role, ['sekjur', 'kajur', 'kps'], true)): ?>
+
+                        Pengguna memiliki akses pimpinan untuk melihat daftar permohonan, laporan, dan memberikan komentar.
 
                     <?php else: ?>
 

@@ -15,8 +15,16 @@ $statusData = $status ?? [
     'menunggu_pengambilan' => 0,
 ];
     $tujuanData = is_array($tujuan ?? null) ? $tujuan : [];
+    $klasifikasiStats = is_array($klasifikasiStats ?? null) ? $klasifikasiStats : [];
+    $klasifikasiList = is_array($klasifikasiList ?? null) ? $klasifikasiList : [];
+    $idKlasifikasi = $idKlasifikasi ?? null;
     $trenData = is_array($tren ?? null) ? $tren : [];
     $bulananData = is_array($bulanan ?? null) ? $bulanan : [];
+    $transaksiHistory = is_array($transaksiHistory ?? null) ? $transaksiHistory : [];
+    $riwayatLaporan = is_array($riwayatLaporan ?? null) ? $riwayatLaporan : [];
+    $totalTransaksi = (int) ($totalTransaksi ?? count($transaksiHistory));
+    $totalLoopRevisi = (int) ($totalLoopRevisi ?? 0);
+    $canSaveLaporan = (bool) ($canSaveLaporan ?? true);
 
     $selesaiDanDiambil = (int) ($statusData['selesai'] ?? 0) + (int) ($statusData['diambil'] ?? 0);
     $persentaseSelesai = $total > 0
@@ -154,9 +162,22 @@ $valuesStatus = [
 
     .filter-form {
         display: grid;
-        grid-template-columns: 1fr 1fr auto;
+        grid-template-columns: 1fr 1fr 1fr auto;
         gap: 14px;
         align-items: end;
+    }
+
+    .filter-group select {
+        width: 100%;
+        box-sizing: border-box;
+        height: 44px;
+        border: 1px solid #D6DEEA;
+        border-radius: 12px;
+        padding: 0 13px;
+        color: #172033;
+        background: #FAFBFD;
+        outline: none;
+        font: inherit;
     }
 
     .filter-group label {
@@ -461,6 +482,17 @@ $valuesStatus = [
     </section>
 
     <section class="filter-card">
+        <?php if (session()->getFlashdata('success')): ?>
+            <div style="margin-bottom:12px;padding:11px 14px;border-radius:10px;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;font-size:13px;font-weight:700;">
+                <?= esc(session()->getFlashdata('success')) ?>
+            </div>
+        <?php endif; ?>
+        <?php if (session()->getFlashdata('error')): ?>
+            <div style="margin-bottom:12px;padding:11px 14px;border-radius:10px;background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA;font-size:13px;font-weight:700;">
+                <?= esc(session()->getFlashdata('error')) ?>
+            </div>
+        <?php endif; ?>
+
         <form class="filter-form" method="get" action="<?= site_url('admin/laporan') ?>">
             <div class="filter-group">
                 <label for="mulai">Tanggal Mulai</label>
@@ -470,6 +502,18 @@ $valuesStatus = [
             <div class="filter-group">
                 <label for="akhir">Tanggal Akhir</label>
                 <input type="date" id="akhir" name="akhir" value="<?= esc($tanggalAkhir) ?>" required>
+            </div>
+
+            <div class="filter-group">
+                <label for="klasifikasi">Klasifikasi</label>
+                <select id="klasifikasi" name="klasifikasi">
+                    <option value="">Semua Klasifikasi</option>
+                    <?php foreach ($klasifikasiList as $kl): ?>
+                        <option value="<?= (int) $kl['id_klasifikasi'] ?>" <?= (string) $idKlasifikasi === (string) $kl['id_klasifikasi'] ? 'selected' : '' ?>>
+                            <?= esc(($kl['kode_klasifikasi'] ? $kl['kode_klasifikasi'] . ' - ' : '') . $kl['nama_klasifikasi']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
             </div>
 
             <div class="filter-actions">
@@ -484,6 +528,20 @@ $valuesStatus = [
                 </a>
             </div>
         </form>
+
+        <?php if ($canSaveLaporan): ?>
+            <form method="post" action="<?= site_url('admin/laporan/simpan') ?>" style="margin-top:14px;padding-top:14px;border-top:1px solid #EEF2F7;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <?= csrf_field() ?>
+                <input type="hidden" name="mulai" value="<?= esc($tanggalMulai) ?>">
+                <input type="hidden" name="akhir" value="<?= esc($tanggalAkhir) ?>">
+                <input type="hidden" name="klasifikasi" value="<?= esc((string) ($idKlasifikasi ?? '')) ?>">
+                <input type="text" name="judul_laporan" placeholder="Judul pencatatan laporan (opsional)..." style="flex:1;min-width:220px;height:40px;border:1px solid #D6DEEA;border-radius:10px;padding:0 12px;font-size:13px;">
+                <button type="submit" class="btn-primary-report" style="height:40px;background:linear-gradient(135deg,#059669,#047857);">
+                    <i class="fa-solid fa-bookmark"></i>
+                    Catat Laporan ke History
+                </button>
+            </form>
+        <?php endif; ?>
     </section>
 
     <section class="stats-grid">
@@ -681,8 +739,161 @@ $valuesStatus = [
         <?= esc(date('d M Y', strtotime($tanggalMulai))) ?>
         — 
         <?= esc(date('d M Y', strtotime($tanggalAkhir))) ?>.
-        Data laporan mengikuti tanggal pengajuan permohonan.
+        Data laporan mengikuti tanggal pengajuan permohonan. Total transaksi tercatat pada periode ini: <strong><?= $totalTransaksi ?></strong> • Permohonan mengalami putaran/revisi (Loop &gt; 1): <strong><?= $totalLoopRevisi ?></strong>.
     </div>
+
+    <section class="secondary-grid">
+        <article class="table-card">
+            <div class="table-card-header">
+                <div class="card-heading" style="margin-bottom:0;">
+                    <div>
+                        <h2>Rekap per Klasifikasi</h2>
+                        <p>Distribusi permohonan berdasarkan Master Klasifikasi.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <?php if (! empty($klasifikasiStats)): ?>
+                    <table class="report-table" style="min-width:420px;">
+                        <thead>
+                            <tr><th>Klasifikasi</th><th>Jumlah Permohonan</th></tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($klasifikasiStats as $row): ?>
+                                <tr>
+                                    <td><?= esc($row['nama_klasifikasi'] ?? '-') ?></td>
+                                    <td><strong><?= number_format((int) ($row['total'] ?? 0)) ?></strong></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                <?php else: ?>
+                    <div class="empty-report">Belum ada data klasifikasi pada periode ini.</div>
+                <?php endif; ?>
+            </div>
+        </article>
+
+        <article class="table-card">
+            <div class="table-card-header">
+                <div class="card-heading" style="margin-bottom:0;">
+                    <div>
+                        <h2>History Pencatatan Laporan</h2>
+                        <p>Arsip laporan yang telah dicatat oleh admin.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <?php if (! empty($riwayatLaporan)): ?>
+                    <table class="report-table" style="min-width:560px;">
+                        <thead>
+                            <tr>
+                                <th>Aksi</th>
+                                <th>Judul Laporan</th>
+                                <th>Periode</th>
+                                <th>Klasifikasi</th>
+                                <th>Total</th>
+                                <th>Dicatat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($riwayatLaporan as $rl): ?>
+                                <tr>
+                                    <td>
+                                        <a href="<?= site_url('admin/laporan/riwayat/' . (int) $rl['id_riwayat_laporan']) ?>" title="Buka History Laporan" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:#EEF6FF;color:#2563EB;border:1px solid #DCE6F5;">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </a>
+                                    </td>
+                                    <td><strong><?= esc($rl['judul_laporan']) ?></strong></td>
+                                    <td><?= esc(date('d M Y', strtotime($rl['tanggal_mulai']))) ?> – <?= esc(date('d M Y', strtotime($rl['tanggal_akhir']))) ?></td>
+                                    <td><?= esc($rl['nama_klasifikasi'] ?? 'Semua') ?></td>
+                                    <td><?= (int) ($rl['total_permohonan'] ?? 0) ?> req / <?= (int) ($rl['total_transaksi'] ?? 0) ?> trx</td>
+                                    <td><?= esc(! empty($rl['created_at']) ? date('d M Y H:i', strtotime($rl['created_at'])) : '-') ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                <?php else: ?>
+                    <div class="empty-report">Belum ada history laporan yang dicatat. Klik "Catat Laporan ke History" untuk menyimpan snapshot laporan.</div>
+                <?php endif; ?>
+            </div>
+        </article>
+    </section>
+
+    <article class="table-card">
+        <div class="table-card-header">
+            <div class="card-heading" style="margin-bottom:0;">
+                <div>
+                    <h2>History Transaksi Permohonan</h2>
+                    <p>Catatan seluruh transaksi dan putaran (loop) permohonan dalam periode terpilih.</p>
+                </div>
+            </div>
+        </div>
+        <div class="table-scroll">
+            <?php if (! empty($transaksiHistory)): ?>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Aksi</th>
+                            <th>Status</th>
+                            <th>Loop</th>
+                            <th>ID Req</th>
+                            <th>Mahasiswa</th>
+                            <th>Klasifikasi</th>
+                            <th>Tahap</th>
+                            <th>Aktor</th>
+                            <th>Waktu</th>
+                            <th>Catatan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($transaksiHistory as $trx): ?>
+                            <?php
+                            $st = strtoupper((string) ($trx['nama_status_sesudahnya'] ?? ''));
+                            $stIcon = match ($st) {
+                                'DIAJUKAN'  => 'fa-regular fa-paper-plane',
+                                'DIPROSES'  => 'fa-solid fa-spinner',
+                                'DITOLAK'   => 'fa-solid fa-circle-xmark',
+                                'SELESAI'   => 'fa-regular fa-circle-check',
+                                'DIAMBIL'   => 'fa-solid fa-box-open',
+                                default     => 'fa-solid fa-clock',
+                            };
+                            $stColor = match ($st) {
+                                'DIAJUKAN'  => '#1D4ED8',
+                                'DIPROSES'  => '#B45309',
+                                'DITOLAK'   => '#B91C1C',
+                                'SELESAI'   => '#047857',
+                                'DIAMBIL'   => '#4338CA',
+                                default     => '#475569',
+                            };
+                            ?>
+                            <tr>
+                                <td>
+                                    <a href="<?= site_url('admin/permohonan/' . (int) $trx['id_permohonan']) ?>" title="Lihat Detail Permohonan" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:#EEF6FF;color:#2563EB;border:1px solid #DCE6F5;">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </a>
+                                </td>
+                                <td>
+                                    <span title="<?= esc($st ?: '-') ?>" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:#F8FAFC;color:<?= $stColor ?>;border:1px solid #E2E8F0;">
+                                        <i class="<?= esc($stIcon) ?>"></i>
+                                    </span>
+                                </td>
+                                <td><span style="padding:3px 8px;border-radius:999px;background:#EEF2FF;color:#4338CA;font-size:11px;font-weight:800;">Loop #<?= (int) ($trx['loop_ke'] ?? 1) ?></span></td>
+                                <td><strong>#REQ-<?= str_pad((string) $trx['id_permohonan'], 4, '0', STR_PAD_LEFT) ?></strong></td>
+                                <td><?= esc($trx['nama_mahasiswa'] ?? '-') ?></td>
+                                <td><?= esc($trx['nama_klasifikasi'] ?? '-') ?></td>
+                                <td><?= esc($trx['tahap'] ?? '-') ?></td>
+                                <td><?= esc(($trx['nama_aktor'] ?? '-') . ' (' . strtoupper((string) ($trx['peran_aktor'] ?? '-')) . ')') ?></td>
+                                <td><?= esc(! empty($trx['created_at']) ? date('d M Y H:i', strtotime($trx['created_at'])) : '-') ?></td>
+                                <td style="max-width:240px;white-space:normal;"><?= esc($trx['catatan'] ?? '-') ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php else: ?>
+                <div class="empty-report">Belum ada transaksi tercatat dalam periode ini.</div>
+            <?php endif; ?>
+        </div>
+    </article>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

@@ -36,6 +36,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 
 
@@ -4183,26 +4184,27 @@
 
                 <form action="<?= site_url('logout') ?>" method="post" class="logout-form" style="margin:0;">
                     <?= csrf_field() ?>
-                    <button type="submit" class="nav-item logout" style="width:100%; border:0; background:transparent; font:inherit; text-align:left; cursor:pointer;">
+                    <button type="submit" class="nav-item logout"
+                        style="width:100%; border:0; background:transparent; font:inherit; text-align:left; cursor:pointer;">
 
-                    <span class="nav-icon">
+                        <span class="nav-icon">
 
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
 
-                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
 
-                            <polyline points="16 17 21 12 16 7"></polyline>
+                                <polyline points="16 17 21 12 16 7"></polyline>
 
-                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
 
-                        </svg>
+                            </svg>
 
-                    </span>
+                        </span>
 
-                    <span>Keluar</span>
+                        <span>Keluar</span>
 
-                </button>
+                    </button>
                 </form>
 
 
@@ -4502,7 +4504,8 @@
 
 
 
-                                    <form action="<?= site_url('notifications/read-all') ?>" method="post" class="notification-action-form">
+                                    <form action="<?= site_url('notifications/read-all') ?>" method="post"
+                                        class="notification-action-form">
                                         <?= csrf_field() ?>
                                         <button type="submit" class="mark-all">Tandai semua dibaca</button>
                                     </form>
@@ -4635,9 +4638,12 @@
 
 
 
-                                        <form action="<?= site_url('notifications/read/' . $notification['id_notifikasi']) ?>" method="post" class="notification-action-form">
+                                        <form action="<?= site_url('notifications/read/' . $notification['id_notifikasi']) ?>"
+                                            method="post" class="notification-action-form">
                                             <?= csrf_field() ?>
-                                            <button type="submit" class="notification-item <?= (int) ($notification['dibaca'] ?? 0) === 0 ? 'unread' : '' ?>" style="width:100%; border-top:0; border-left:0; border-right:0; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer;">
+                                            <button type="submit"
+                                                class="notification-item <?= (int) ($notification['dibaca'] ?? 0) === 0 ? 'unread' : '' ?>"
+                                                style="width:100%; border-top:0; border-left:0; border-right:0; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer;">
 
 
 
@@ -4645,49 +4651,25 @@
 
 
 
-                                            <div class="notification-icon">
+                                                <div class="notification-icon">
 
 
 
-                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                                    stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
-                                                    stroke-linejoin="round">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                                        stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                                                        stroke-linejoin="round">
 
 
 
-                                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
 
 
 
-                                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                                                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
 
 
 
-                                                </svg>
-
-
-
-                                            </div>
-
-
-
-
-
-
-
-                                            <div class="notification-body">
-
-
-
-
-
-
-
-                                                <div class="notification-title">
-
-
-
-                                                    <?= esc($notification['judul'] ?? 'Notifikasi') ?>
+                                                    </svg>
 
 
 
@@ -4699,15 +4681,7 @@
 
 
 
-                                                <p class="notification-message">
-
-
-
-                                                    <?= esc($notification['pesan'] ?? '') ?>
-
-
-
-                                                </p>
+                                                <div class="notification-body">
 
 
 
@@ -4715,23 +4689,15 @@
 
 
 
-                                                <span class="notification-time">
+                                                    <div class="notification-title">
 
 
 
-                                                    <?= esc($notification['created_at'] ?? '') ?>
+                                                        <?= esc($notification['judul'] ?? 'Notifikasi') ?>
 
 
 
-                                                </span>
-
-
-
-
-
-
-
-                                            </div>
+                                                    </div>
 
 
 
@@ -4739,15 +4705,55 @@
 
 
 
-                                            <?php if ((int) ($notification['dibaca'] ?? 0) === 0): ?>
+                                                    <p class="notification-message">
 
 
 
-                                                <span class="new-dot"></span>
+                                                        <?= esc($notification['pesan'] ?? '') ?>
 
 
 
-                                            <?php endif; ?>
+                                                    </p>
+
+
+
+
+
+
+
+                                                    <span class="notification-time">
+
+
+
+                                                        <?= esc($notification['created_at'] ?? '') ?>
+
+
+
+                                                    </span>
+
+
+
+
+
+
+
+                                                </div>
+
+
+
+
+
+
+
+                                                <?php if ((int) ($notification['dibaca'] ?? 0) === 0): ?>
+
+
+
+                                                    <span class="new-dot"></span>
+
+
+
+                                                <?php endif; ?>
 
 
 
@@ -5260,6 +5266,7 @@
 
 
     <link rel="stylesheet" href="<?= base_url('assets/css/mobile-responsive.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/jti-modern.css') ?>">
 
 
 
@@ -5707,9 +5714,7 @@
 
 
 
-
-
-
+    <?= $this->include('partials/push_notifications_script') ?>
 
 </body>
 

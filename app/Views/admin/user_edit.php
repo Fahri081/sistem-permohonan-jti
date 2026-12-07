@@ -3,11 +3,14 @@
 <?= $this->section('content') ?>
 
 <?php
-$role = $user['role'] ?? 'mahasiswa';
+    $role = $user['role'] ?? 'mahasiswa';
 
 $roleLabel = match ($role) {
     'super_admin' => 'Super Admin',
     'admin'       => 'Admin Jurusan',
+    'sekjur'      => 'Sekretaris Jurusan (Sekjur)',
+    'kajur'       => 'Ketua Jurusan (Kajur)',
+    'kps'         => 'Ketua Program Studi (KPS)',
     default       => 'Mahasiswa',
 };
 ?>
@@ -452,6 +455,27 @@ $roleLabel = match ($role) {
                             <?= $role === 'super_admin' ? 'selected' : '' ?>
                         >
                             Super Admin
+                        </option>
+
+                        <option
+                            value="sekjur"
+                            <?= $role === 'sekjur' ? 'selected' : '' ?>
+                        >
+                            Sekretaris Jurusan (Sekjur)
+                        </option>
+
+                        <option
+                            value="kajur"
+                            <?= $role === 'kajur' ? 'selected' : '' ?>
+                        >
+                            Ketua Jurusan (Kajur)
+                        </option>
+
+                        <option
+                            value="kps"
+                            <?= $role === 'kps' ? 'selected' : '' ?>
+                        >
+                            Ketua Program Studi (KPS)
                         </option>
 
                     </select>

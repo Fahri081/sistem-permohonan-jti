@@ -79,4 +79,36 @@ class Notification extends BaseController
 
         return redirect()->to('/notifications');
     }
+
+    /**
+     * Endpoint JSON untuk live push notification polling.
+     */
+    public function poll()
+    {
+        $session = session();
+        $userId = (int) ($session->get('id_user') ?? $session->get('user_id') ?? 0);
+
+        if ($userId <= 0 || ! $session->get('logged_in')) {
+            return $this->response->setStatusCode(401)->setJSON([
+                'authenticated' => false,
+            ]);
+        }
+
+        $afterId = max(0, (int) $this->request->getGet('after_id'));
+        $unreadCount = $this->notificationService->unreadCount($userId);
+        $latest = $this->notificationService->getForUser($userId, 5);
+        $newItems = $afterId > 0
+            ? $this->notificationService->getUnreadAfter($userId, $afterId, 10)
+            : [];
+
+        $latestId = ! empty($latest) ? (int) ($latest[0]['id_notifikasi'] ?? 0) : $afterId;
+
+        return $this->response->setJSON([
+            'authenticated' => true,
+            'unreadCount'   => $unreadCount,
+            'latestId'      => $latestId,
+            'newItems'      => $newItems,
+            'latest'        => $latest,
+        ]);
+    }
 }

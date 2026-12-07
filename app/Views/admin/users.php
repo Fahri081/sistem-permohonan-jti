@@ -488,11 +488,16 @@
             <h1>Manage User</h1>
 
             <p>
-                Kelola akun mahasiswa dan administrator yang terdaftar
+                Kelola akun mahasiswa, administrator, serta pimpinan (Sekjur, Kajur, KPS) yang terdaftar
                 pada sistem JTI Signature.
             </p>
 
         </div>
+
+        <button type="button" class="btn-add-user" onclick="document.getElementById('addUserModal').style.display='flex'">
+            <i class="fa-solid fa-user-plus"></i>
+            Tambah User
+        </button>
 
     </section>
 
@@ -652,6 +657,18 @@
                     <option value="super_admin">
                         Super Admin
                     </option>
+
+                    <option value="sekjur">
+                        Sekjur
+                    </option>
+
+                    <option value="kajur">
+                        Kajur
+                    </option>
+
+                    <option value="kps">
+                        KPS
+                    </option>
                 </select>
 
             </div>
@@ -725,6 +742,12 @@
                                 $roleLabel = 'Super Admin';
                                 $roleClass = 'role-super-admin';
                                 $roleIcon = 'fa-user-gear';
+                            }
+
+                            if (in_array($role, ['sekjur', 'kajur', 'kps'], true)) {
+                                $roleLabel = strtoupper($role);
+                                $roleClass = 'role-admin';
+                                $roleIcon = 'fa-user-tie';
                             }
 
                             $nama = trim(
@@ -989,5 +1012,56 @@
         return false;
     }
 </script>
+
+<div id="addUserModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:2000;align-items:center;justify-content:center;padding:20px;">
+    <div style="width:min(520px,100%);background:#fff;border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(15,23,42,.22);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3 style="margin:0;font-size:17px;font-weight:800;color:#142e52;">Tambah Akun Pengguna</h3>
+            <button type="button" onclick="document.getElementById('addUserModal').style.display='none'" style="border:0;background:transparent;font-size:20px;cursor:pointer;color:#64748b;">&times;</button>
+        </div>
+        <form method="post" action="<?= site_url('admin/users') ?>" style="display:grid;gap:12px;">
+            <?= csrf_field() ?>
+            <div>
+                <label style="display:block;font-size:11px;font-weight:800;color:#344054;margin-bottom:4px;">Nama Lengkap *</label>
+                <input type="text" name="nama_lengkap" required style="width:100%;height:40px;border:1px solid #d7dee8;border-radius:9px;padding:0 12px;">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div>
+                    <label style="display:block;font-size:11px;font-weight:800;color:#344054;margin-bottom:4px;">Email *</label>
+                    <input type="email" name="email" required style="width:100%;height:40px;border:1px solid #d7dee8;border-radius:9px;padding:0 12px;">
+                </div>
+                <div>
+                    <label style="display:block;font-size:11px;font-weight:800;color:#344054;margin-bottom:4px;">Role *</label>
+                    <select name="role" required style="width:100%;height:40px;border:1px solid #d7dee8;border-radius:9px;padding:0 12px;">
+                        <option value="sekjur">Sekjur</option>
+                        <option value="kajur">Kajur</option>
+                        <option value="kps">KPS</option>
+                        <option value="admin">Admin Jurusan</option>
+                        <option value="mahasiswa">Mahasiswa</option>
+                        <option value="super_admin">Super Admin</option>
+                    </select>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div>
+                    <label style="display:block;font-size:11px;font-weight:800;color:#344054;margin-bottom:4px;">No. HP</label>
+                    <input type="text" name="no_hp" style="width:100%;height:40px;border:1px solid #d7dee8;border-radius:9px;padding:0 12px;">
+                </div>
+                <div>
+                    <label style="display:block;font-size:11px;font-weight:800;color:#344054;margin-bottom:4px;">NIM (Khusus Mahasiswa)</label>
+                    <input type="text" name="nim" style="width:100%;height:40px;border:1px solid #d7dee8;border-radius:9px;padding:0 12px;">
+                </div>
+            </div>
+            <div>
+                <label style="display:block;font-size:11px;font-weight:800;color:#344054;margin-bottom:4px;">Password *</label>
+                <input type="password" name="password" minlength="6" required style="width:100%;height:40px;border:1px solid #d7dee8;border-radius:9px;padding:0 12px;">
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+                <button type="button" onclick="document.getElementById('addUserModal').style.display='none'" style="padding:10px 14px;border:1px solid #e2e8f0;border-radius:9px;background:#fff;cursor:pointer;font-weight:700;">Batal</button>
+                <button type="submit" style="padding:10px 16px;border:0;border-radius:9px;background:#2563eb;color:#fff;cursor:pointer;font-weight:700;">Simpan User</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <?= $this->endSection() ?>  

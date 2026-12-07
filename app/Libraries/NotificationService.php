@@ -40,7 +40,25 @@ class NotificationService
     {
         return $this->notificationModel
             ->where('id_user', $userId)
-            ->orderBy('created_at', 'DESC')
+            ->orderBy('id_notifikasi', 'DESC')
+            ->findAll($limit);
+    }
+
+    /**
+     * Mengambil notifikasi baru untuk live push polling
+     */
+    public function getUnreadAfter(int $userId, int $afterId = 0, int $limit = 10): array
+    {
+        $builder = $this->notificationModel
+            ->where('id_user', $userId)
+            ->where('dibaca', 0);
+
+        if ($afterId > 0) {
+            $builder->where('id_notifikasi >', $afterId);
+        }
+
+        return $builder
+            ->orderBy('id_notifikasi', 'DESC')
             ->findAll($limit);
     }
 

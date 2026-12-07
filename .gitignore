@@ -133,3 +133,5 @@ client_secret*.json
 credentials*.json
 
 /writable/uploads/
+.env
+Copy.env

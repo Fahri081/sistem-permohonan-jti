@@ -1009,6 +1009,12 @@
         ? $permohonan['nama_tujuan']
         : '-';
 
+    $klasifikasiDisplay = !empty($permohonan['nama_klasifikasi'])
+        ? (($permohonan['kode_klasifikasi'] ? $permohonan['kode_klasifikasi'] . ' - ' : '') . $permohonan['nama_klasifikasi'])
+        : '-';
+
+    $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
+
     $keperluanDisplay = !empty($permohonan['keperluan'])
         ? $permohonan['keperluan']
         : '-';
@@ -1020,24 +1026,34 @@
 
     $statusId = (int) ($permohonan['id_status'] ?? 0);
 
-$statusTimeline = [
-    1 => [
-        'title' => 'Diajukan',
-        'description' => 'Permohonan berhasil dikirim dan menunggu pemeriksaan admin.',
-    ],
-    2 => [
-        'title' => 'Diproses',
-        'description' => 'Admin sedang memeriksa permohonan yang diajukan.',
-    ],
-    4 => [
-        'title' => 'Selesai',
-        'description' => 'Permohonan telah selesai diproses dan siap diambil.',
-    ],
-    5 => [
+    $pendingPickupStatusId = (int) ($pendingPickupStatusId ?? 0);
+
+    $statusTimeline = [
+        1 => [
+            'title' => 'Diajukan',
+            'description' => 'Permohonan berhasil dikirim dan menunggu pemeriksaan admin.',
+        ],
+        2 => [
+            'title' => 'Diproses',
+            'description' => 'Admin sedang memeriksa permohonan yang diajukan.',
+        ],
+        4 => [
+            'title' => 'Selesai',
+            'description' => 'Permohonan telah selesai diproses dan siap diambil.',
+        ],
+    ];
+
+    if ($pendingPickupStatusId > 0 && $statusId === $pendingPickupStatusId) {
+        $statusTimeline[$pendingPickupStatusId] = [
+            'title' => 'Verifikasi Tahap 4',
+            'description' => 'Bukti pengambilan sedang diverifikasi admin (jika ditolak akan kembali ke proses admin).',
+        ];
+    }
+
+    $statusTimeline[5] = [
         'title' => 'Diambil',
         'description' => 'Dokumen telah diambil dan bukti pengambilan telah dikonfirmasi.',
-    ],
-];
+    ];
 
     if ($statusId === 3) {
         $statusTimeline = [
@@ -1093,6 +1109,14 @@ $statusTimeline = [
                 <div>
                     <div class="info-item-label">Tujuan</div>
                     <div class="info-item-value"><?= esc($tujuanDisplay) ?></div>
+                </div>
+                <div>
+                    <div class="info-item-label">Klasifikasi</div>
+                    <div class="info-item-value"><?= esc($klasifikasiDisplay) ?></div>
+                </div>
+                <div>
+                    <div class="info-item-label">Putaran Transaksi</div>
+                    <div class="info-item-value">Loop #<?= $loopKe ?></div>
                 </div>
                 <div>
                     <div class="info-item-label">Keperluan</div>
@@ -1279,6 +1303,15 @@ $statusTimeline = [
                 <?php endif; ?>
             </div>
         <?php endif; ?>
+
+        <?= view('partials/permohonan_history_comments', [
+            'transaksiLoops'    => $transaksiLoops ?? [],
+            'transaksiHistory'  => $transaksiHistory ?? [],
+            'komentarList'      => $komentarList ?? [],
+            'komentarActionUrl' => site_url('mahasiswa/permohonan/' . $idPermohonan . '/komentar'),
+            'canComment'        => true,
+            'viewContext'       => 'mahasiswa',
+        ]) ?>
     </div>
 
     <!-- RIGHT COLUMN: BUKTI FISIK -->

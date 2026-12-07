@@ -95,7 +95,7 @@ class PrivateEvidence extends Controller
     {
         if (
             ! session('logged_in')
-            || ! in_array((string) session('role'), ['admin', 'super_admin'], true)
+            || ! in_array((string) session('role'), ['admin', 'super_admin', 'sekjur', 'kajur', 'kps'], true)
         ) {
             return null;
         }

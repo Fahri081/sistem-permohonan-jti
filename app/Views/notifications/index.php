@@ -3,7 +3,7 @@
 
     $layout = in_array(
         $role,
-        ['admin', 'super_admin'],
+        ['admin', 'super_admin', 'sekjur', 'kajur', 'kps'],
         true
     )
         ? 'admin/layout'

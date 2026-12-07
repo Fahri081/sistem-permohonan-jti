@@ -42,6 +42,9 @@ $initialReason = (string) ($permohonan['keterangan_penolakan'] ?? '');
 $buktiPengambilan = is_array($buktiPengambilan ?? null)
     ? $buktiPengambilan
     : [];
+$canExecute = (bool) ($canExecute ?? true);
+$canComment = (bool) ($canComment ?? true);
+$loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 ?>
 
 <style>
@@ -620,11 +623,22 @@ $buktiPengambilan = is_array($buktiPengambilan ?? null)
                 <div class="admin-detail-eyebrow">Detail Permohonan</div>
                 <h1>REQ-<?= str_pad($idPermohonan, 4, '0', STR_PAD_LEFT) ?></h1>
                 <p class="admin-detail-subtitle">
-                    Diajukan <?= esc($tanggalPengajuan) ?>
+                    Diajukan <?= esc($tanggalPengajuan) ?> • Putaran Loop #<?= $loopKe ?>
                 </p>
             </div>
         </div>
     </div>
+
+    <?php if (session()->getFlashdata('success')): ?>
+        <div style="margin-bottom:16px;padding:12px 15px;border-radius:11px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:12.5px;font-weight:700;">
+            <?= esc(session()->getFlashdata('success')) ?>
+        </div>
+    <?php endif; ?>
+    <?php if (session()->getFlashdata('error')): ?>
+        <div style="margin-bottom:16px;padding:12px 15px;border-radius:11px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;font-size:12.5px;font-weight:700;">
+            <?= esc(session()->getFlashdata('error')) ?>
+        </div>
+    <?php endif; ?>
 
     <div class="admin-detail-grid">
 
@@ -684,6 +698,13 @@ $buktiPengambilan = is_array($buktiPengambilan ?? null)
 
                 <div class="admin-request-grid">
                     <div class="admin-request-item">
+                        <span class="admin-field-label">Klasifikasi</span>
+                        <span class="admin-field-value highlight">
+                            <?= esc(($permohonan['kode_klasifikasi'] ? $permohonan['kode_klasifikasi'] . ' - ' : '') . ($permohonan['nama_klasifikasi'] ?? 'Belum diklasifikasikan')) ?>
+                        </span>
+                    </div>
+
+                    <div class="admin-request-item">
                         <span class="admin-field-label">Tujuan Tanda Tangan</span>
                         <span class="admin-field-value highlight">
                             <?= esc($permohonan['nama_tujuan'] ?? '-') ?>
@@ -694,6 +715,13 @@ $buktiPengambilan = is_array($buktiPengambilan ?? null)
                         <span class="admin-field-label">Tanggal Pengajuan</span>
                         <span class="admin-field-value">
                             <?= esc($tanggalPengajuan) ?>
+                        </span>
+                    </div>
+
+                    <div class="admin-request-item">
+                        <span class="admin-field-label">Putaran Transaksi</span>
+                        <span class="admin-field-value">
+                            Loop #<?= $loopKe ?>
                         </span>
                     </div>
 
@@ -716,6 +744,15 @@ $buktiPengambilan = is_array($buktiPengambilan ?? null)
                     </div>
                 </div>
             </section>
+
+            <?= view('partials/permohonan_history_comments', [
+                'transaksiLoops'    => $transaksiLoops ?? [],
+                'transaksiHistory'  => $transaksiHistory ?? [],
+                'komentarList'      => $komentarList ?? [],
+                'komentarActionUrl' => site_url('admin/permohonan/' . $idPermohonan . '/komentar'),
+                'canComment'        => $canComment,
+                'viewContext'       => 'admin',
+            ]) ?>
 
         </main>
 
@@ -907,7 +944,7 @@ $buktiPengambilan = is_array($buktiPengambilan ?? null)
         ?>
 
 
-        <?php if ($adaYangMenunggu && ($permohonan['nama_status'] ?? '') === 'MENUNGGU VERIFIKASI PENGAMBILAN'): ?>
+        <?php if ($canExecute && $adaYangMenunggu && ($permohonan['nama_status'] ?? '') === 'MENUNGGU VERIFIKASI PENGAMBILAN'): ?>
 
             <form
                 method="post"
@@ -992,7 +1029,7 @@ $buktiPengambilan = is_array($buktiPengambilan ?? null)
                             cursor:pointer;
                         "
                     >
-                        Tolak Semua Bukti
+                        Tolak Tahap 4 (Kembali ke Admin)
                     </button>
 
                 </div>
@@ -1006,15 +1043,27 @@ $buktiPengambilan = is_array($buktiPengambilan ?? null)
 <?php endif; ?>
             
 
-            <?php if (! in_array(
-    $status,
-    [
-        'SELESAI',
-        'MENUNGGU VERIFIKASI PENGAMBILAN',
-        'DIAMBIL'
-    ],
-    true
-)): ?>
+            <?php if (! $canExecute): ?>
+
+    <section class="admin-card">
+        <div class="admin-card-title-row">
+            <div class="admin-card-title">
+                <div class="admin-card-icon navy">
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+                <div>
+                    <h2>Mode Pemantauan Pimpinan</h2>
+                    <p>Anda dapat melihat detail permohonan, riwayat loop transaksi, dan mengirim komentar kepada Admin &amp; Mahasiswa.</p>
+                </div>
+            </div>
+        </div>
+        <a href="#komentarSection" class="admin-save-button" style="text-decoration:none;background:#2563eb;">
+            <i class="fa-regular fa-comments"></i>
+            Tulis Komentar
+        </a>
+    </section>
+
+<?php elseif ($status !== 'MENUNGGU VERIFIKASI PENGAMBILAN'): ?>
 
     <section class="admin-card admin-decision-card">
 
@@ -1030,8 +1079,8 @@ $buktiPengambilan = is_array($buktiPengambilan ?? null)
                     <h2>Keputusan Admin</h2>
 
                     <p>
-                        Tentukan status permohonan setelah melakukan pemeriksaan.
-                        Status Diambil ditentukan melalui verifikasi bukti pengambilan mahasiswa.
+                        Tentukan atau kembalikan status permohonan sesuai alur.
+                        Status Diambil ditetapkan saat verifikasi tahap 4 disetujui.
                     </p>
                 </div>
 
@@ -1105,6 +1154,12 @@ $buktiPengambilan = is_array($buktiPengambilan ?? null)
                         Selesai
                     </option>
 
+                    <?php if ($status === 'DIAMBIL'): ?>
+                        <option value="DIAMBIL" selected disabled>
+                            Diambil (Pilih status untuk mengembalikan)
+                        </option>
+                    <?php endif; ?>
+
                 </select>
 
             </div>
@@ -1118,14 +1173,16 @@ $buktiPengambilan = is_array($buktiPengambilan ?? null)
                     DIAJUKAN: 'Diajukan',
                     DIPROSES: 'Diproses',
                     DITOLAK: 'Ditolak',
-                    SELESAI: 'Selesai'
+                    SELESAI: 'Selesai',
+                    DIAMBIL: 'Diambil'
                 };
 
                 const allowedTransitions = {
                     DIAJUKAN: ['DIPROSES', 'DITOLAK'],
-                    DIPROSES: ['DITOLAK', 'SELESAI'],
-                    DITOLAK: ['DIPROSES'],
-                    SELESAI: []
+                    DIPROSES: ['DIAJUKAN', 'DITOLAK', 'SELESAI'],
+                    DITOLAK: ['DIAJUKAN', 'DIPROSES'],
+                    SELESAI: ['DIPROSES', 'DITOLAK'],
+                    DIAMBIL: ['SELESAI', 'DIPROSES']
                 };
 
                 if (selectedStatus === currentStatus) {
@@ -1207,6 +1264,16 @@ $buktiPengambilan = is_array($buktiPengambilan ?? null)
                 }
             }
             </script>
+
+            <div class="admin-control">
+                <label for="catatan_status">Catatan Perubahan Status (Opsional)</label>
+                <textarea
+                    name="catatan_status"
+                    id="catatan_status"
+                    style="min-height:66px;"
+                    placeholder="Tambahkan catatan untuk history transaksi &amp; notifikasi mahasiswa..."
+                ></textarea>
+            </div>
 
 
             <div

@@ -162,6 +162,12 @@ $routes->group(
             'Mahasiswa::reupload/$1'
         );
 
+        // Kirim komentar / pesan ke admin
+        $routes->post(
+            'permohonan/(:num)/komentar',
+            'Mahasiswa::postKomentar/$1'
+        );
+
         // Profil Mahasiswa
         $routes->get(
             'profil',
@@ -203,16 +209,16 @@ $routes->group(
 
 $routes->group(
     'admin',
-    ['filter' => 'role:admin,super_admin'],
+    ['filter' => 'role:admin,super_admin,sekjur,kajur,kps'],
     static function (RouteCollection $routes) {
 
-        // Dashboard Admin
+        // Dashboard Admin / Pimpinan
         $routes->get(
             '/',
             'Admin::index'
         );
 
-        // Semua Permohonan
+        // Semua Permohonan (dapat dilihat admin, super_admin, sekjur, kajur, kps)
         $routes->get(
             'permohonan',
             'Admin::all'
@@ -224,7 +230,7 @@ $routes->group(
             'Admin::show/$1'
         );
 
-        // Foto bukti privat: admin dan super admin yang lolos filter role.
+        // Foto bukti privat: admin, super admin, sekjur, kajur, kps.
         $routes->get(
             'permohonan/(:num)/bukti-fisik/(:segment)',
             'PrivateEvidence::adminBuktiFisik/$1/$2'
@@ -235,22 +241,70 @@ $routes->group(
             'PrivateEvidence::adminBuktiPengambilan/$1/$2'
         );
 
-        // Update Status Permohonan
+        // Komentar permohonan (admin, super_admin, sekjur, kajur, kps)
+        $routes->post(
+            'permohonan/(:num)/komentar',
+            'Admin::postKomentar/$1'
+        );
+
+        // Update Status Permohonan (hanya admin & super_admin)
         $routes->post(
             'permohonan/(:num)/status',
-            'Admin::updateStatus/$1'
+            'Admin::updateStatus/$1',
+            ['filter' => 'role:admin,super_admin']
         );
 
-        // Verifikasi bukti pengambilan mahasiswa
+        // Verifikasi bukti pengambilan mahasiswa (hanya admin & super_admin)
         $routes->post(
             'permohonan/(:num)/verifikasi-pengambilan',
-            'Admin::verifikasiPengambilan/$1'
+            'Admin::verifikasiPengambilan/$1',
+            ['filter' => 'role:admin,super_admin']
         );
 
-        // Laporan
+        // Laporan & History
         $routes->get(
             'laporan',
             'Admin::laporan'
+        );
+
+        $routes->post(
+            'laporan/simpan',
+            'Admin::simpanLaporan',
+            ['filter' => 'role:admin,super_admin']
+        );
+
+        $routes->get(
+            'laporan/riwayat/(:num)',
+            'Admin::laporanDetail/$1'
+        );
+
+        /*
+         * =====================================================
+         * MASTER KLASIFIKASI - ADMIN & SUPER ADMIN
+         * =====================================================
+         */
+        $routes->get(
+            'klasifikasi',
+            'Admin::klasifikasi',
+            ['filter' => 'role:admin,super_admin']
+        );
+
+        $routes->post(
+            'klasifikasi',
+            'Admin::storeKlasifikasi',
+            ['filter' => 'role:admin,super_admin']
+        );
+
+        $routes->post(
+            'klasifikasi/(:num)/update',
+            'Admin::updateKlasifikasi/$1',
+            ['filter' => 'role:admin,super_admin']
+        );
+
+        $routes->post(
+            'klasifikasi/(:num)/toggle',
+            'Admin::toggleKlasifikasi/$1',
+            ['filter' => 'role:admin,super_admin']
         );
 
         /*
@@ -261,6 +315,12 @@ $routes->group(
         $routes->get(
             'users',
             'Admin::users',
+            ['filter' => 'role:super_admin']
+        );
+
+        $routes->post(
+            'users',
+            'Admin::storeUser',
             ['filter' => 'role:super_admin']
         );
 
@@ -297,23 +357,30 @@ $routes->group(
 |--------------------------------------------------------------------------
 */
 
-// Daftar notifikasi — hanya pengguna aktif yang sudah login
+// Daftar notifikasi — semua pengguna aktif yang sudah login
 $routes->get(
     'notifications',
     'Notification::index',
-    ['filter' => 'role:mahasiswa,admin,super_admin']
+    ['filter' => 'role:mahasiswa,admin,super_admin,sekjur,kajur,kps']
+);
+
+// Polling push notifikasi secara live
+$routes->get(
+    'notifications/poll',
+    'Notification::poll',
+    ['filter' => 'role:mahasiswa,admin,super_admin,sekjur,kajur,kps']
 );
 
 // Tandai satu notifikasi sudah dibaca (POST + CSRF)
 $routes->post(
     'notifications/read/(:num)',
     'Notification::read/$1',
-    ['filter' => 'role:mahasiswa,admin,super_admin']
+    ['filter' => 'role:mahasiswa,admin,super_admin,sekjur,kajur,kps']
 );
 
 // Tandai semua notifikasi sudah dibaca (POST + CSRF)
 $routes->post(
     'notifications/read-all',
     'Notification::readAll',
-    ['filter' => 'role:mahasiswa,admin,super_admin']
+    ['filter' => 'role:mahasiswa,admin,super_admin,sekjur,kajur,kps']
 );

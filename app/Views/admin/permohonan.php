@@ -8,36 +8,47 @@ $statusValue = (string) (
     $statusFilter ??
     ($_GET['status'] ?? '')
 );
+$klasifikasiValue = (string) (
+    $klasifikasiFilter ??
+    ($_GET['klasifikasi'] ?? '')
+);
+$klasifikasiList = is_array($klasifikasiList ?? null) ? $klasifikasiList : [];
+$isReadOnly = (bool) ($isReadOnly ?? false);
 
 $statusMap = [
     1 => [
         'label' => 'Diajukan',
         'class' => 'submitted',
         'desc'  => 'Menunggu pemeriksaan',
+        'icon'  => 'fa-regular fa-paper-plane',
     ],
 
     2 => [
         'label' => 'Diproses',
         'class' => 'processing',
         'desc'  => 'Sedang diproses',
+        'icon'  => 'fa-solid fa-spinner',
     ],
 
     3 => [
         'label' => 'Ditolak',
         'class' => 'rejected',
         'desc'  => 'Perlu perbaikan',
+        'icon'  => 'fa-solid fa-circle-xmark',
     ],
 
     4 => [
         'label' => 'Selesai',
         'class' => 'done',
         'desc'  => 'Dokumen selesai',
+        'icon'  => 'fa-regular fa-circle-check',
     ],
 
     5 => [
         'label' => 'Diambil',
         'class' => 'picked',
         'desc'  => 'Sudah diambil',
+        'icon'  => 'fa-solid fa-box-open',
     ],
 ];
 
@@ -50,6 +61,7 @@ if ($pendingPickupStatusId > 0) {
         'label' => 'Menunggu Verifikasi',
         'class' => 'pending',
         'desc'  => 'Menunggu verifikasi pengambilan',
+        'icon'  => 'fa-solid fa-clock',
     ];
 }
 
@@ -167,7 +179,7 @@ $initials = static function ($name): string {
     .request-panel-title { margin:0; font-size:19px; font-weight:800; }
     .request-panel-subtitle { margin:5px 0 0; color:var(--muted); font-size:13px; }
     .request-count { font-size:12px; font-weight:800; color:var(--navy); background:var(--soft); padding:8px 11px; border-radius:999px; white-space:nowrap; }
-    .request-filters { display:grid; grid-template-columns:minmax(0,1fr) 190px auto; gap:10px; }
+    .request-filters { display:grid; grid-template-columns:minmax(0,1fr) 180px 190px auto; gap:10px; }
     .request-input, .request-select { width:100%; border:1px solid var(--border); background:#fff; border-radius:11px; padding:11px 13px; font:inherit; font-size:13px; color:var(--text); outline:none; transition:.18s ease; }
     .request-input:focus, .request-select:focus { border-color:#93C5FD; box-shadow:0 0 0 4px rgba(37,99,235,.10); }
     .request-search-wrap { position:relative; }
@@ -191,8 +203,8 @@ $initials = static function ($name): string {
     .purpose-cell { max-width:270px; }
     .purpose-title { font-weight:700; line-height:1.45; }
     .date-cell { white-space:nowrap; color:#475467; }
-    .status-badge { display:inline-flex; align-items:center; gap:7px; border-radius:999px; padding:7px 10px; font-size:11px; font-weight:800; white-space:nowrap; }
-    .status-badge::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; opacity:.85; }
+    .status-badge { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; font-size:14px; }
+    .status-badge::before { display:none; }
     .status-badge.submitted {
     color: #1D4ED8;
     background: #EEF4FF;
@@ -231,12 +243,11 @@ $initials = static function ($name): string {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
 
-    min-width: 78px;
-    min-height: 42px;
+    width: 36px;
+    height: 36px;
 
-    padding: 8px 11px;
+    padding: 0;
 
     border: 1px solid #DCE6F5;
     border-radius: 10px;
@@ -244,15 +255,10 @@ $initials = static function ($name): string {
     color: var(--blue);
     background: #EEF6FF;
 
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
 
     text-decoration: none;
-
-    /* PENTING UNTUK MOBILE */
-    white-space: nowrap;
-    overflow-wrap: normal;
-    word-break: normal;
 
     flex-shrink: 0;
 
@@ -460,8 +466,16 @@ $initials = static function ($name): string {
             <form method="get" action="<?= site_url('admin/permohonan') ?>" class="request-filters">
                 <div class="request-search-wrap">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-                    <input class="request-input" type="search" name="keyword" value="<?= $keywordValue ?>" placeholder="Cari nama, NIM, ID, tujuan, atau status...">
+                    <input class="request-input" type="search" name="keyword" value="<?= $keywordValue ?>" placeholder="Cari nama, NIM, ID, tujuan, klasifikasi, atau status...">
                 </div>
+                <select class="request-select" name="klasifikasi" aria-label="Filter klasifikasi">
+                    <option value="">Semua klasifikasi</option>
+                    <?php foreach ($klasifikasiList as $kl): ?>
+                        <option value="<?= (int) $kl['id_klasifikasi'] ?>" <?= $klasifikasiValue === (string) $kl['id_klasifikasi'] ? 'selected' : '' ?>>
+                            <?= esc($kl['nama_klasifikasi']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
                 <select class="request-select" name="status" aria-label="Filter status">
                     <option value="">Semua status</option>
                     <?php foreach ($statusMap as $id => $meta): ?>
@@ -480,12 +494,12 @@ $initials = static function ($name): string {
                 <table class="request-table">
                     <thead>
                         <tr>
+                            <th>Aksi</th>
+                            <th>Status</th>
                             <th>ID Permohonan</th>
                             <th>Mahasiswa</th>
-                            <th>Tujuan</th>
+                            <th>Klasifikasi &amp; Tujuan</th>
                             <th>Tanggal</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -493,16 +507,34 @@ $initials = static function ($name): string {
                         <?php
                         $statusId = $getStatusId($item);
                         $statusName = $getStatusName($item);
-                        $statusMeta = $statusMap[$statusId] ?? ['class' => 'unknown'];
-                        $studentName = $item['nama_mahasiswa'] ?? $item['nama_user'] ?? $item['nama'] ?? 'Mahasiswa';
+                        $statusMeta = $statusMap[$statusId] ?? ['class' => 'unknown', 'icon' => 'fa-solid fa-circle-question'];
+                        $statusIcon = $statusMeta['icon'] ?? 'fa-solid fa-circle-dot';
+                        $studentName = $item['nama_lengkap'] ?? $item['nama_mahasiswa'] ?? $item['nama_user'] ?? $item['nama'] ?? 'Mahasiswa';
                         $nim = $item['nim'] ?? '-';
+                        $klasifikasiNama = $item['nama_klasifikasi'] ?? 'Umum';
                         $target = $item['nama_tujuan'] ?? $item['tujuan'] ?? 'Tidak diketahui';
                         $purpose = $item['keperluan'] ?? $item['deskripsi'] ?? '-';
                         $id = $item['id_permohonan'] ?? $item['id'] ?? '-';
-                        $date = $item['created_at'] ?? $item['tanggal_pengajuan'] ?? $item['tanggal'] ?? null;
+                        $loopKe = max(1, (int) ($item['loop_ke'] ?? 1));
+                        $date = $item['tanggal_pengajuan'] ?? $item['created_at'] ?? $item['tanggal'] ?? null;
                         ?>
                         <tr>
-                            <td><div class="req-id">#REQ-<?= str_pad((string) $id, 4, '0', STR_PAD_LEFT) ?></div></td>
+                            <td>
+                                <a class="action-link" href="<?= site_url('admin/permohonan/' . $id) ?>" title="Lihat Detail &amp; Komentar" aria-label="Detail Permohonan">
+                                    <i class="fa-regular fa-eye"></i>
+                                </a>
+                            </td>
+                            <td>
+                                <span class="status-badge <?= esc($statusMeta['class']) ?>" title="<?= esc($statusName) ?>" aria-label="<?= esc($statusName) ?>">
+                                    <i class="<?= esc($statusIcon) ?>"></i>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="req-id">#REQ-<?= str_pad((string) $id, 4, '0', STR_PAD_LEFT) ?></div>
+                                <?php if ($loopKe > 1): ?>
+                                    <div style="margin-top:4px;font-size:10px;font-weight:800;color:#4338CA;">Loop #<?= $loopKe ?></div>
+                                <?php endif; ?>
+                            </td>
                             <td>
                                 <div class="student-cell">
                                     <div class="student-avatar"><?= esc($initials($studentName)) ?></div>
@@ -513,19 +545,11 @@ $initials = static function ($name): string {
                                 </div>
                             </td>
                             <td class="purpose-cell">
+                                <div style="display:inline-block;margin-bottom:4px;padding:2px 7px;border-radius:6px;background:#EEF4FF;color:#1D4ED8;font-size:10px;font-weight:800;"><?= esc($klasifikasiNama) ?></div>
                                 <div class="purpose-title"><?= esc($target) ?></div>
                                 <div class="student-nim"><?= esc(mb_strimwidth((string) $purpose, 0, 60, '…', 'UTF-8')) ?></div>
                             </td>
                             <td class="date-cell"><?= esc($formatDate($date)) ?></td>
-                            <td>
-                                <span class="status-badge <?= esc($statusMeta['class']) ?>"><?= esc($statusName) ?></span>
-                            </td>
-                            <td>
-                                <a class="action-link" href="<?= site_url('admin/permohonan/' . $id) ?>">
-                                    Detail
-                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13"></path><path d="m13 6 6 6-6 6"></path></svg>
-                                </a>
-                            </td>
                         </tr>
                     <?php endforeach; ?>
                     </tbody>
