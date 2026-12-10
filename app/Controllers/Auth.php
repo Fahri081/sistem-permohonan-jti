@@ -47,29 +47,7 @@ class Auth extends Controller
     {
 
         if (session('logged_in')) {
-
-            if (
-
-                in_array(
-
-                    session('role'),
-
-                    ['admin', 'super_admin', 'sekjur', 'kajur', 'kps'],
-
-                    true
-
-                )
-
-            ) {
-
-                return redirect()->to('/admin');
-
-            }
-
-
-
-            return redirect()->to('/mahasiswa');
-
+            return $this->redirectForRole((string) session('role'));
         }
 
 
@@ -95,29 +73,7 @@ class Auth extends Controller
     {
 
         if (session('logged_in')) {
-
-            if (
-
-                in_array(
-
-                    session('role'),
-
-                    ['admin', 'super_admin', 'sekjur', 'kajur', 'kps'],
-
-                    true
-
-                )
-
-            ) {
-
-                return redirect()->to('/admin');
-
-            }
-
-
-
-            return redirect()->to('/mahasiswa');
-
+            return $this->redirectForRole((string) session('role'));
         }
 
 
@@ -1282,28 +1238,20 @@ class Auth extends Controller
 
 
 
-        if (
+        return $this->redirectForRole((string) $user['role']);
+    }
 
-            in_array(
-
-                $user['role'],
-
-                ['admin', 'super_admin', 'sekjur', 'kajur', 'kps'],
-
-                true
-
-            )
-
-        ) {
-
+    private function redirectForRole(string $role)
+    {
+        if (in_array($role, ['admin', 'super_admin'], true)) {
             return redirect()->to('/admin');
-
         }
 
-
+        if (in_array($role, ['sekjur', 'kajur', 'kps_sib', 'kps_ti'], true)) {
+            return redirect()->to('/pimpinan');
+        }
 
         return redirect()->to('/mahasiswa');
-
     }
 
 
@@ -1484,27 +1432,7 @@ class Auth extends Controller
 
          */
 
-        if (
-
-            in_array(
-
-                $user['role'],
-
-                ['admin', 'super_admin', 'sekjur', 'kajur', 'kps'],
-
-                true
-
-            )
-
-        ) {
-
-            return redirect()->to('/admin');
-
-        }
-
-
-
-        return redirect()->to('/mahasiswa');
+        return $this->redirectForRole((string) $user['role']);
 
     }
 

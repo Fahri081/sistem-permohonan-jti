@@ -58,7 +58,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-detail-header {
         margin-bottom: 18px;
         padding-bottom: 14px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .admin-header-top {
@@ -72,14 +72,14 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        color: #64748b;
+        color: #94a3b8;
         text-decoration: none;
         font-size: 12px;
         font-weight: 600;
     }
 
     .admin-back:hover {
-        color: #133863;
+        color: #dbeafe;
     }
 
     .admin-detail-main-row {
@@ -98,7 +98,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         font-size: 10px;
         font-weight: 800;
         letter-spacing: .09em;
-        color: #64748b;
+        color: #94a3b8;
         text-transform: uppercase;
         margin-bottom: 4px;
     }
@@ -107,12 +107,12 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         margin: 0;
         font-size: 23px;
         line-height: 1.2;
-        color: #0f172a;
+        color: #f1f5f9;
     }
 
     .admin-detail-subtitle {
         margin: 5px 0 0;
-        color: #64748b;
+        color: #94a3b8;
         font-size: 12px;
     }
 
@@ -122,8 +122,8 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         gap: 7px;
         padding: 7px 12px;
         border-radius: 999px;
-        border: 1px solid #cbd5e1;
-        background: #fff;
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        background: #0f172a;
         font-size: 11.5px;
         font-weight: 700;
         white-space: nowrap;
@@ -138,9 +138,9 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     }
 
     .admin-status-badge.diajukan {
-        color: #0369a1;
-        background: #eff6ff;
-        border-color: #bfdbfe;
+        color: #60a5fa;
+        background: rgba(59, 130, 246, 0.16);
+        border-color: rgba(148, 163, 184, 0.14);
     }
 
     .admin-status-badge.diajukan .admin-status-dot {
@@ -148,9 +148,9 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     }
 
     .admin-status-badge.diproses {
-        color: #92400e;
-        background: #fffbeb;
-        border-color: #fde68a;
+        color: #fbbf24;
+        background: rgba(245, 158, 11, 0.16);
+        border-color: rgba(148, 163, 184, 0.14);
     }
 
     .admin-status-badge.diproses .admin-status-dot {
@@ -158,9 +158,9 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     }
 
     .admin-status-badge.ditolak {
-        color: #991b1b;
-        background: #fef2f2;
-        border-color: #fecaca;
+        color: #f87171;
+        background: rgba(239, 68, 68, 0.16);
+        border-color: rgba(148, 163, 184, 0.14);
     }
 
     .admin-status-badge.ditolak .admin-status-dot {
@@ -169,8 +169,8 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 
     .admin-status-badge.selesai,
     .admin-status-badge.diambil {
-        color: #047857;
-        background: #ecfdf5;
+        color: #34d399;
+        background: rgba(16, 185, 129, 0.16);
         border-color: #a7f3d0;
     }
 
@@ -194,8 +194,8 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-card {
         position: relative;
         z-index: 1;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
         padding: 20px 22px;
         box-shadow: 0 1px 3px rgba(15, 23, 42, .03);
@@ -229,24 +229,24 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         display: grid;
         place-items: center;
         flex: 0 0 34px;
-        background: #eff6ff;
+        background: rgba(59, 130, 246, 0.16);
         color: #2563eb;
     }
 
     .admin-card-icon.navy {
-        background: #eff3f8;
-        color: #133863;
+        background: #16223b;
+        color: #dbeafe;
     }
 
     .admin-card-icon.green {
-        background: #ecfdf5;
-        color: #059669;
+        background: rgba(16, 185, 129, 0.16);
+        color: #34d399;
     }
 
     .admin-card-title h2 {
         margin: 0;
         font-size: 15px;
-        color: #0f172a;
+        color: #f1f5f9;
     }
 
     .admin-card-title p {
@@ -269,8 +269,8 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         border-radius: 12px;
         display: grid;
         place-items: center;
-        background: #e8f1fb;
-        color: #133863;
+        background: #16223b;
+        color: #dbeafe;
         font-size: 17px;
         font-weight: 800;
     }
@@ -278,13 +278,13 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-student-name {
         margin: 0;
         font-size: 16px;
-        color: #0f172a;
+        color: #f1f5f9;
     }
 
     .admin-student-role {
         margin: 3px 0 0;
         font-size: 11px;
-        color: #64748b;
+        color: #94a3b8;
     }
 
     .admin-contact-grid {
@@ -308,7 +308,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 
     .admin-field-value {
         display: block;
-        color: #334155;
+        color: #cbd5e1;
         font-size: 12px;
         line-height: 1.45;
         overflow-wrap: anywhere;
@@ -325,16 +325,16 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     }
 
     .admin-request-item .admin-field-value.highlight {
-        color: #133863;
+        color: #dbeafe;
         font-weight: 700;
     }
 
     .admin-description {
-        background: #f8fafc;
-        border: 1px solid #eef2f7;
+        background: #16223b;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 9px;
         padding: 10px 12px;
-        color: #475569;
+        color: #cbd5e1;
         min-height: 48px;
         font-size: 12px;
         line-height: 1.5;
@@ -347,19 +347,19 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-side-status {
         padding: 13px;
         border-radius: 10px;
-        background: #f8fafc;
-        border: 1px solid #eef2f7;
+        background: #16223b;
+        border: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .admin-side-status strong {
         display: block;
-        color: #0f172a;
+        color: #f1f5f9;
         font-size: 15px;
         margin-bottom: 3px;
     }
 
     .admin-side-status span {
-        color: #64748b;
+        color: #94a3b8;
         font-size: 11px;
         line-height: 1.45;
     }
@@ -367,9 +367,9 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-photo-count {
         padding: 5px 8px;
         border-radius: 8px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        color: #475569;
+        background: #16223b;
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        color: #cbd5e1;
         font-size: 10.5px;
         font-weight: 700;
         white-space: nowrap;
@@ -386,8 +386,8 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         display: block;
         overflow: hidden;
         border-radius: 10px;
-        border: 1px solid #e2e8f0;
-        background: #f8fafc;
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        background: #16223b;
         aspect-ratio: 4 / 3;
     }
 
@@ -417,10 +417,10 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 
     .admin-photo-empty {
         padding: 26px 14px;
-        border: 1px dashed #cbd5e1;
+        border: 1px dashed rgba(148, 163, 184, 0.14);
         border-radius: 10px;
         text-align: center;
-        background: #f8fafc;
+        background: #16223b;
     }
 
     .admin-photo-empty i {
@@ -432,7 +432,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-photo-empty strong {
         display: block;
         font-size: 12px;
-        color: #334155;
+        color: #cbd5e1;
     }
 
     .admin-photo-empty span {
@@ -458,7 +458,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-control label {
         display: block;
         margin-bottom: 6px;
-        color: #475569;
+        color: #cbd5e1;
         font-size: 10px;
         font-weight: 800;
         letter-spacing: .07em;
@@ -468,10 +468,10 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-control select,
     .admin-control textarea {
         width: 100%;
-        border: 1px solid #cbd5e1;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 8px;
-        background: #fff;
-        color: #334155;
+        background: #0f172a;
+        color: #cbd5e1;
         font: inherit;
         font-size: 12px;
         box-sizing: border-box;
@@ -493,7 +493,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-control select:focus,
     .admin-control textarea:focus {
         outline: none;
-        border-color: #1d4e8c;
+        border-color: #60a5fa;
         box-shadow: 0 0 0 3px rgba(29, 78, 140, .10);
     }
 
@@ -630,12 +630,12 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     </div>
 
     <?php if (session()->getFlashdata('success')): ?>
-        <div style="margin-bottom:16px;padding:12px 15px;border-radius:11px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:12.5px;font-weight:700;">
+        <div style="margin-bottom:16px;padding:12px 15px;border-radius:11px;background:rgba(16, 185, 129, 0.16);color:#34d399;border:1px solid #a7f3d0;font-size:12.5px;font-weight:700;">
             <?= esc(session()->getFlashdata('success')) ?>
         </div>
     <?php endif; ?>
     <?php if (session()->getFlashdata('error')): ?>
-        <div style="margin-bottom:16px;padding:12px 15px;border-radius:11px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;font-size:12.5px;font-weight:700;">
+        <div style="margin-bottom:16px;padding:12px 15px;border-radius:11px;background:rgba(239, 68, 68, 0.16);color:#f87171;border:1px solid rgba(148, 163, 184, 0.14);font-size:12.5px;font-weight:700;">
             <?= esc(session()->getFlashdata('error')) ?>
         </div>
     <?php endif; ?>
@@ -652,7 +652,6 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                         </div>
                         <div>
                             <h2>Informasi Mahasiswa</h2>
-                            <p>Data mahasiswa yang mengajukan permohonan.</p>
                         </div>
                     </div>
                 </div>
@@ -691,7 +690,6 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                         </div>
                         <div>
                             <h2>Informasi Permohonan</h2>
-                            <p>Detail permintaan tanda tangan yang diajukan mahasiswa.</p>
                         </div>
                     </div>
                 </div>
@@ -745,15 +743,6 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                 </div>
             </section>
 
-            <?= view('partials/permohonan_history_comments', [
-                'transaksiLoops'    => $transaksiLoops ?? [],
-                'transaksiHistory'  => $transaksiHistory ?? [],
-                'komentarList'      => $komentarList ?? [],
-                'komentarActionUrl' => site_url('admin/permohonan/' . $idPermohonan . '/komentar'),
-                'canComment'        => $canComment,
-                'viewContext'       => 'admin',
-            ]) ?>
-
         </main>
 
         <aside class="admin-side-column">
@@ -766,7 +755,6 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                         </div>
                         <div>
                             <h2>Bukti Pengumpulan Berkas Fisik</h2>
-                            <p>Foto sebagai bukti mahasiswa telah menempatkan berkas fisik di ruang pengumpulan.</p>
                         </div>
                     </div>
 
@@ -868,10 +856,10 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                 <?php if ($pickupUrl): ?>
 
                     <div style="
-                        border:1px solid #e2e8f0;
+                        border:1px solid rgba(148, 163, 184, 0.14);
                         border-radius:10px;
                         overflow:hidden;
-                        background:#fff;
+                        background:#0f172a;
                     ">
 
                         <a
@@ -901,7 +889,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                         <div style="
                             padding:10px 12px;
                             font-size:11px;
-                            color:#64748b;
+                            color:#94a3b8;
                         ">
 
                             Status:
@@ -964,7 +952,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                         display:block;
                         font-size:12px;
                         font-weight:700;
-                        color:#334155;
+                        color:#cbd5e1;
                         margin-bottom:6px;
                     "
                 >
@@ -980,7 +968,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                         width:100%;
                         resize:vertical;
                         box-sizing:border-box;
-                        border:1px solid #cbd5e1;
+                        border:1px solid rgba(148, 163, 184, 0.14);
                         border-radius:9px;
                         padding:10px 12px;
                         font:inherit;
@@ -1053,7 +1041,6 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                 </div>
                 <div>
                     <h2>Mode Pemantauan Pimpinan</h2>
-                    <p>Anda dapat melihat detail permohonan, riwayat loop transaksi, dan mengirim komentar kepada Admin &amp; Mahasiswa.</p>
                 </div>
             </div>
         </div>
@@ -1328,6 +1315,15 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 
         </aside>
     </div>
+
+    <?= view('partials/permohonan_history_comments', [
+        'transaksiLoops'    => $transaksiLoops ?? [],
+        'transaksiHistory'  => $transaksiHistory ?? [],
+        'komentarList'      => $komentarList ?? [],
+        'komentarActionUrl' => site_url('admin/permohonan/' . $idPermohonan . '/komentar'),
+        'canComment'        => $canComment,
+        'viewContext'       => 'admin',
+    ]) ?>
 </div>
 
 <?= $this->endSection() ?>
@@ -1340,9 +1336,9 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 .jti-swal-popup {
     width: min(430px, calc(100vw - 32px)) !important;
     padding: 28px 26px 24px !important;
-    border: 1px solid #E2E8F0 !important;
+    border: 1px solid rgba(148, 163, 184, 0.14) !important;
     border-radius: 20px !important;
-    background: #FFFFFF !important;
+    background: #0f172a !important;
     box-shadow: 0 24px 70px rgba(20, 46, 82, .18) !important;
 }
 
@@ -1359,18 +1355,18 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 }
 
 .jti-swal-icon-warning {
-    background: #FFF7E8 !important;
-    color: #D97706 !important;
+    background: rgba(245, 158, 11, 0.16) !important;
+    color: #fbbf24 !important;
 }
 
 .jti-swal-icon-danger {
-    background: #FFF1F0 !important;
-    color: #DC2626 !important;
+    background: rgba(239, 68, 68, 0.16) !important;
+    color: #f87171 !important;
 }
 
 .jti-swal-title {
     margin: 0 !important;
-    color: #142E52 !important;
+    color: #f1f5f9 !important;
     font-size: 18px !important;
     line-height: 1.3 !important;
     font-weight: 800 !important;
@@ -1380,7 +1376,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 .jti-swal-text {
     margin: 9px auto 0 !important;
     max-width: 340px;
-    color: #667085 !important;
+    color: #94a3b8 !important;
     font-size: 12px !important;
     line-height: 1.6 !important;
 }
@@ -1413,13 +1409,13 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 }
 
 .jti-swal-cancel {
-    background: #F4F7FC !important;
-    color: #475467 !important;
-    border: 1px solid #E2E8F0 !important;
+    background: #070d18 !important;
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(148, 163, 184, 0.14) !important;
 }
 
 .jti-swal-cancel:hover {
-    background: #EEF2F7 !important;
+    background: #16223b !important;
 }
 </style>
 

@@ -357,3 +357,103 @@ body::after {
         gap: 0;
     }
 }
+
+:root {
+    color-scheme: dark;
+    --navy: #142e52;
+    --navy-deep: #070d18;
+    --royal: #2563eb;
+    --royal-dark: #1d4ed8;
+    --indigo: #4f46e5;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border-glass: rgba(148, 163, 184, 0.14);
+    --surface-glass: #0f172a;
+    --input-glass: #16223b;
+}
+
+html,
+body {
+    color-scheme: dark;
+}
+
+body {
+    color: #f1f5f9;
+    background:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 0%, rgba(79, 70, 229, 0.10), transparent 34%),
+        #070d18;
+}
+
+.auth-card {
+    background: #0f172a;
+    border-color: rgba(148, 163, 184, 0.14);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.auth-brand strong,
+.auth-title,
+.field-label {
+    color: #f1f5f9;
+}
+
+.auth-brand span,
+.auth-sub,
+.auth-foot {
+    color: #94a3b8;
+}
+
+.field-box input {
+    color: #f1f5f9;
+    background: #16223b;
+    border-color: rgba(148, 163, 184, 0.18);
+}
+
+.field-box input[readonly] {
+    color: #cbd5e1;
+    background: #1b2947;
+}
+
+.field-box input:focus {
+    background: #1b2947;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+}
+
+.field-icon,
+.password-button {
+    color: #94a3b8;
+}
+
+.password-button:hover {
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.14);
+}
+
+.btn-google {
+    color: #dbeafe;
+    background: #16223b;
+    border-color: rgba(148, 163, 184, 0.18);
+}
+
+.btn-google:hover {
+    background: #1b2947;
+    border-color: rgba(59, 130, 246, 0.45);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    background: rgba(148, 163, 184, 0.18);
+}
+
+.alert-error {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.alert-success {
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.25);
+}

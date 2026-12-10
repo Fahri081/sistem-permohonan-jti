@@ -13,32 +13,32 @@
     }
     .apply-hero::after { content:""; position:absolute; width:220px; height:220px; border-radius:50%; right:-70px; top:-100px; background:rgba(255,255,255,.09); }
     .apply-hero h1 { margin:0 0 8px; font-size:27px; line-height:1.2; font-weight:800; letter-spacing:-.5px; }
-    .apply-hero p { margin:0; max-width:760px; color:rgba(255,255,255,.82); font-size:14px; line-height:1.6; }
+    .apply-hero p { margin:0; max-width:760px; color:rgba(15, 23, 42, .82); font-size:14px; line-height:1.6; }
     .apply-layout { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:22px; align-items:start; }
-    .card { background:#fff; border:1px solid #E2E8F0; border-radius:16px; box-shadow:0 6px 18px rgba(15,23,42,.045); }
+    .card { background:#0f172a; border:1px solid rgba(148, 163, 184, 0.14); border-radius:16px; box-shadow:0 6px 18px rgba(15,23,42,.045); }
     .form-card { padding:26px; }
-    .card-title { margin:0; color:#172033; font-size:17px; font-weight:800; }
-    .card-subtitle { margin:6px 0 22px; color:#667085; font-size:12.5px; line-height:1.55; }
-    .section-label { margin:24px 0 13px; padding-top:20px; border-top:1px solid #EEF2F7; display:flex; align-items:center; gap:9px; color:#172033; font-size:13.5px; font-weight:800; }
+    .card-title { margin:0; color:#f1f5f9; font-size:17px; font-weight:800; }
+    .card-subtitle { margin:6px 0 22px; color:#94a3b8; font-size:12.5px; line-height:1.55; }
+    .section-label { margin:24px 0 13px; padding-top:20px; border-top:1px solid rgba(148, 163, 184, 0.14); display:flex; align-items:center; gap:9px; color:#f1f5f9; font-size:13.5px; font-weight:800; }
     .section-label:first-of-type { margin-top:0; padding-top:0; border-top:0; }
-    .section-icon { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; background:#EAF1FF; color:#2563EB; }
+    .section-icon { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; background:rgba(59, 130, 246, 0.16); color:#2563EB; }
     .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
     .form-group { margin-bottom:17px; }
-    .form-label { display:block; margin-bottom:7px; color:#334155; font-size:12.5px; font-weight:700; }
-    .required { color:#DC2626; }
-    .control { width:100%; box-sizing:border-box; border:1px solid #D7DEE8; border-radius:10px; padding:12px 13px; background:#fff; color:#172033; font:inherit; font-size:13px; transition:.18s; }
-    .control::placeholder { color:#98A2B3; }
+    .form-label { display:block; margin-bottom:7px; color:#cbd5e1; font-size:12.5px; font-weight:700; }
+    .required { color:#f87171; }
+    .control { width:100%; box-sizing:border-box; border:1px solid rgba(148, 163, 184, 0.14); border-radius:10px; padding:12px 13px; background:#0f172a; color:#f1f5f9; font:inherit; font-size:13px; transition:.18s; }
+    .control::placeholder { color:#94a3b8; }
     .control:focus { outline:0; border-color:#2563EB; box-shadow:0 0 0 4px rgba(37,99,235,.10); }
     select.control { appearance:none; background-image:linear-gradient(45deg,transparent 50%,#667085 50%),linear-gradient(135deg,#667085 50%,transparent 50%); background-position:calc(100% - 17px) 17px,calc(100% - 12px) 17px; background-size:5px 5px,5px 5px; background-repeat:no-repeat; padding-right:36px; }
     textarea.control { min-height:116px; resize:vertical; }
-    .helper { margin-top:6px; color:#98A2B3; font-size:11.5px; line-height:1.45; }
+    .helper { margin-top:6px; color:#94a3b8; font-size:11.5px; line-height:1.45; }
     .dropzone { position:relative; border:1.5px dashed #B8C5D7; border-radius:14px; padding:27px 18px; text-align:center; background:linear-gradient(180deg,#FBFDFF,#F7FAFF); transition:.18s; }
-    .dropzone:hover,.dropzone.dragover { border-color:#2563EB; background:#F3F7FF; }
-    .drop-icon { width:48px; height:48px; border-radius:14px; margin:0 auto 11px; display:grid; place-items:center; background:#EAF1FF; color:#2563EB; }
-    .drop-title { color:#172033; font-size:13.5px; font-weight:800; margin-bottom:5px; }
-    .drop-text { color:#667085; font-size:11.5px; }
+    .dropzone:hover,.dropzone.dragover { border-color:#2563EB; background:#16223b; }
+    .drop-icon { width:48px; height:48px; border-radius:14px; margin:0 auto 11px; display:grid; place-items:center; background:rgba(59, 130, 246, 0.16); color:#2563EB; }
+    .drop-title { color:#f1f5f9; font-size:13.5px; font-weight:800; margin-bottom:5px; }
+    .drop-text { color:#94a3b8; font-size:11.5px; }
     .file-input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
-    .photo-counter { margin-top:10px; color:#667085; font-size:11.5px; }
+    .photo-counter { margin-top:10px; color:#94a3b8; font-size:11.5px; }
     .preview-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-top:14px; }
     .preview-heading {
         margin-top: 14px;
@@ -48,12 +48,12 @@
         gap: 10px;
     }
     .preview-heading strong {
-        color: #172033;
+        color: #f1f5f9;
         font-size: 12px;
         font-weight: 800;
     }
     .preview-heading span {
-        color: #98A2B3;
+        color: #94a3b8;
         font-size: 10.5px;
     }
     .preview-card {
@@ -63,13 +63,13 @@
         cursor: zoom-in;
     }
 
-    .preview-card { border:1px solid #E2E8F0; border-radius:12px; padding:7px; background:#fff; overflow:hidden; }
-    .preview-image { width:100%; height:118px; object-fit:cover; border-radius:8px; display:block; background:#F3F6FA; }
+    .preview-card { border:1px solid rgba(148, 163, 184, 0.14); border-radius:12px; padding:7px; background:#0f172a; overflow:hidden; }
+    .preview-image { width:100%; height:118px; object-fit:cover; border-radius:8px; display:block; background:#16223b; }
     .preview-meta { padding:8px 2px 2px; display:flex; align-items:center; gap:7px; }
     .preview-info { min-width:0; flex:1; }
-    .preview-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11.5px; font-weight:700; color:#334155; }
-    .preview-size { margin-top:3px; color:#98A2B3; font-size:10.5px; }
-    .remove-photo { width:28px; height:28px; border:0; border-radius:8px; background:#FEF2F2; color:#DC2626; cursor:pointer; font-size:12px; }
+    .preview-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11.5px; font-weight:700; color:#cbd5e1; }
+    .preview-size { margin-top:3px; color:#94a3b8; font-size:10.5px; }
+    .remove-photo { width:28px; height:28px; border:0; border-radius:8px; background:rgba(239, 68, 68, 0.16); color:#f87171; cursor:pointer; font-size:12px; }
     .preview-modal[hidden] { display:none; }
     .preview-modal {
         position:fixed; inset:0; z-index:9999;
@@ -87,7 +87,7 @@
         max-height:90vh;
         padding:14px;
         border-radius:16px;
-        background:#fff;
+        background:#0f172a;
         box-shadow:0 24px 60px rgba(13,32,56,.28);
     }
     .preview-modal-content img {
@@ -96,7 +96,7 @@
         max-height:76vh;
         object-fit:contain;
         border-radius:10px;
-        background:#F3F6FA;
+        background:#16223b;
     }
     .preview-modal-close {
         position:absolute;
@@ -106,8 +106,8 @@
         height:34px;
         border:0;
         border-radius:10px;
-        background:rgba(255,255,255,.94);
-        color:#334155;
+        background:rgba(15, 23, 42, .94);
+        color:#cbd5e1;
         font-size:22px;
         line-height:1;
         cursor:pointer;
@@ -115,7 +115,7 @@
     }
     #previewModalCaption {
         margin-top:9px;
-        color:#667085;
+        color:#94a3b8;
         font-size:11px;
         text-align:center;
         overflow:hidden;
@@ -123,36 +123,34 @@
         white-space:nowrap;
     }
 
-    .notice { display:flex; gap:11px; padding:13px 14px; border-radius:11px; background:#F0F5FF; border:1px solid #D9E4FF; color:#33507D; font-size:11.5px; line-height:1.55; }
+    .notice { display:flex; gap:11px; padding:13px 14px; border-radius:11px; background:rgba(59, 130, 246, 0.16); border:1px solid rgba(148, 163, 184, 0.14); color:#33507D; font-size:11.5px; line-height:1.55; }
     .notice strong { color:#173B70; }
-    .actions { margin-top:26px; padding-top:18px; border-top:1px solid #EEF2F7; display:flex; justify-content:flex-end; gap:10px; }
+    .actions { margin-top:26px; padding-top:18px; border-top:1px solid rgba(148, 163, 184, 0.14); display:flex; justify-content:flex-end; gap:10px; }
     .btn { border:0; border-radius:10px; padding:11px 17px; font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
-    .btn-secondary { background:#F2F4F7; color:#475467; }
-    .btn-secondary:hover { background:#EAECEF; }
+    .btn-secondary { background:#16223b; color:#cbd5e1; }
+    .btn-secondary:hover { background:#1b2947; }
     .btn-primary { color:#fff; background:linear-gradient(135deg,#2563EB,#4F46E5); box-shadow:0 8px 16px rgba(37,99,235,.18); }
     .btn-primary:hover { transform:translateY(-1px); }
     .side-card { padding:20px; }
     .side-head { display:flex; gap:10px; align-items:flex-start; margin-bottom:17px; }
-    .side-icon { width:36px; height:36px; border-radius:10px; background:#EAF1FF; color:#2563EB; display:grid; place-items:center; flex:0 0 auto; }
-    .side-card h3 { margin:0; font-size:14px; font-weight:800; color:#172033; }
-    .side-card p { margin:4px 0 0; font-size:11.5px; line-height:1.5; color:#667085; }
+    .side-icon { width:36px; height:36px; border-radius:10px; background:rgba(59, 130, 246, 0.16); color:#2563EB; display:grid; place-items:center; flex:0 0 auto; }
+    .side-card h3 { margin:0; font-size:14px; font-weight:800; color:#f1f5f9; }
+    .side-card p { margin:4px 0 0; font-size:11.5px; line-height:1.5; color:#94a3b8; }
     .steps { display:flex; flex-direction:column; gap:14px; }
     .step { display:grid; grid-template-columns:28px 1fr; gap:10px; }
-    .step-num { width:28px; height:28px; border-radius:9px; display:grid; place-items:center; font-size:11px; font-weight:800; color:#2563EB; background:#EAF1FF; }
-    .step strong { display:block; color:#344054; font-size:12px; margin-bottom:3px; }
-    .step span { color:#667085; font-size:11px; line-height:1.45; }
-    .limits { margin-top:17px; padding-top:15px; border-top:1px solid #EEF2F7; display:grid; gap:9px; }
-    .limit-row { display:flex; justify-content:space-between; gap:12px; font-size:11.5px; color:#667085; }
-    .limit-row strong { color:#344054; }
+    .step-num { width:28px; height:28px; border-radius:9px; display:grid; place-items:center; font-size:11px; font-weight:800; color:#2563EB; background:rgba(59, 130, 246, 0.16); }
+    .step strong { display:block; color:#cbd5e1; font-size:12px; margin-bottom:3px; }
+    .step span { color:#94a3b8; font-size:11px; line-height:1.45; }
+    .limits { margin-top:17px; padding-top:15px; border-top:1px solid rgba(148, 163, 184, 0.14); display:grid; gap:9px; }
+    .limit-row { display:flex; justify-content:space-between; gap:12px; font-size:11.5px; color:#94a3b8; }
+    .limit-row strong { color:#cbd5e1; }
     @media (max-width: 980px){ .apply-layout{grid-template-columns:1fr;} .side-card{order:2;} }
     @media (max-width: 700px){ .apply-hero{padding:23px 20px;} .apply-hero h1{font-size:23px;} .form-card{padding:20px 17px;} .form-grid{grid-template-columns:1fr;gap:0;} .actions{flex-direction:column-reverse;} .btn{justify-content:center;width:100%;} }
 </style>
 
 <?php
     $tujuan = is_array($tujuan ?? null) ? $tujuan : [];
-    $klasifikasi = is_array($klasifikasi ?? null) ? $klasifikasi : [];
     $oldTujuan = old('id_tujuan');
-    $oldKlasifikasi = old('id_klasifikasi');
     $oldKeperluan = old('keperluan');
     $oldDeskripsi = old('deskripsi');
 ?>
@@ -160,13 +158,11 @@
 <div class="apply-page">
     <div class="apply-hero">
         <h1>Ajukan Permohonan Baru</h1>
-        <p>Isi informasi permohonan dengan lengkap, lalu unggah foto sebagai bukti bahwa berkas fisik telah diserahkan kepada pihak jurusan.</p>
     </div>
 
     <div class="apply-layout">
         <div class="card form-card">
             <h2 class="card-title">Formulir Permohonan</h2>
-            <p class="card-subtitle">Kolom bertanda <span class="required">*</span> wajib diisi. Pastikan tujuan dan keperluan sudah sesuai sebelum mengirim.</p>
 
             <form action="<?= site_url('mahasiswa/permohonan') ?>" method="POST" enctype="multipart/form-data" id="ajukanForm">
                 <?= csrf_field() ?>
@@ -187,33 +183,17 @@
                                 </option>
                             <?php endforeach; ?>
                         </select>
-                        <div class="helper">Pilih jabatan/pihak yang menjadi tujuan permohonan.</div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="id_klasifikasi" class="form-label">Klasifikasi Permohonan <span class="required">*</span></label>
-                        <select name="id_klasifikasi" id="id_klasifikasi" class="control" required>
-                            <option value="" disabled <?= $oldKlasifikasi === null || $oldKlasifikasi === '' ? 'selected' : '' ?>>Pilih klasifikasi</option>
-                            <?php foreach ($klasifikasi as $kl): ?>
-                                <option value="<?= esc($kl['id_klasifikasi']) ?>" <?= (string)$oldKlasifikasi === (string)$kl['id_klasifikasi'] ? 'selected' : '' ?>>
-                                    <?= esc(($kl['kode_klasifikasi'] ? $kl['kode_klasifikasi'] . ' - ' : '') . $kl['nama_klasifikasi']) ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
-                        <div class="helper">Pilih klasifikasi jenis layanan permohonan.</div>
                     </div>
 
                     <div class="form-group">
                         <label for="keperluan" class="form-label">Keperluan <span class="required">*</span></label>
                         <input type="text" name="keperluan" id="keperluan" class="control" value="<?= esc($oldKeperluan ?? '') ?>" placeholder="Contoh: Surat Pengajuan Magang" maxlength="255" required>
-                        <div class="helper">Tulis kebutuhan dokumen secara singkat dan jelas.</div>
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="deskripsi" class="form-label">Deskripsi Tambahan <span style="font-weight:500;color:#98A2B3;">(opsional)</span></label>
+                    <label for="deskripsi" class="form-label">Deskripsi Tambahan <span style="font-weight:500;color:#94a3b8;">(opsional)</span></label>
                     <textarea name="deskripsi" id="deskripsi" class="control" maxlength="2000" placeholder="Tambahkan konteks, catatan, atau informasi yang perlu diketahui admin..."><?= esc($oldDeskripsi ?? '') ?></textarea>
-                    <div class="helper">Kamu tidak perlu mengisi bagian ini jika tidak ada informasi tambahan.</div>
                 </div>
 
                 <div class="section-label">
@@ -280,7 +260,6 @@
                     </div>
                     <div>
                         <h3>Alur Pengajuan</h3>
-                        <p>Pastikan setiap tahap dilakukan sesuai urutan.</p>
                     </div>
                 </div>
 

@@ -7,6 +7,7 @@
 
 html {
     -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
 }
 
 body {
@@ -26,6 +27,17 @@ input,
 select,
 textarea {
     -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea {
+    color-scheme: dark;
+}
+
+select option {
+    color: #f1f5f9;
+    background: #16223b;
 }
 
 @media (max-width: 860px) {
@@ -254,14 +266,6 @@ textarea {
         border-radius: 14px;
     }
 
-    .dash-table {
-        min-width: 660px;
-    }
-
-    .requests-table {
-        min-width: 720px;
-    }
-
     .preview-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -359,10 +363,6 @@ textarea {
         grid-template-columns: 1fr 1fr;
     }
 
-    .request-table {
-        min-width: 760px;
-    }
-
     .report-filter,
     .filter-form {
         width: 100%;
@@ -397,6 +397,40 @@ textarea {
 
     .admin-card {
         border-radius: 14px;
+    }
+
+    .dash-table {
+        min-width: 660px;
+    }
+
+    .requests-table {
+        min-width: 720px;
+    }
+
+    .request-table {
+        min-width: 760px;
+    }
+
+    .leader-table {
+        min-width: 680px;
+    }
+
+    .leader-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .leader-filter {
+        align-items: stretch !important;
+        flex-direction: column;
+    }
+
+    .leader-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .leader-detail-grid {
+        grid-template-columns: 1fr !important;
     }
 }
 
@@ -478,6 +512,25 @@ textarea {
     .preview-grid,
     .admin-photo-grid {
         grid-template-columns: 1fr;
+    }
+
+    .leader-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .leader-stat-card {
+        min-width: 0;
+        padding: 12px !important;
+    }
+
+    .leader-detail-hero {
+        flex-direction: column;
+        padding: 17px !important;
+    }
+
+    .leader-detail-status {
+        white-space: normal !important;
     }
 
     .form-card,

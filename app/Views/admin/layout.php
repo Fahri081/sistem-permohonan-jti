@@ -29,12 +29,13 @@ if ($userId) {
 $currentUri = trim(uri_string(), '/');
 
 $currentRole = (string) ($session->get('role') ?? 'admin');
-$isReadOnlyRole = in_array($currentRole, ['sekjur', 'kajur', 'kps'], true);
+$isReadOnlyRole = in_array($currentRole, ['sekjur', 'kajur', 'kps_sib', 'kps_ti'], true);
 $roleDisplay = match ($currentRole) {
     'super_admin' => 'Super Admin',
     'sekjur'      => 'Sekretaris Jurusan',
     'kajur'       => 'Ketua Jurusan',
-    'kps'         => 'Ketua Program Studi',
+    'kps_sib'     => 'Ketua Program Studi SIB (KPS SIB)',
+    'kps_ti'      => 'Ketua Program Studi TI (KPS TI)',
     default       => 'Administrator',
 };
 
@@ -66,19 +67,20 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
 
     <style>
         :root {
-            --bg: #f4f7fc;
-            --surface: #ffffff;
-            --surface-soft: #f8faff;
+            color-scheme: dark;
+            --bg: #070d18;
+            --surface: #0f172a;
+            --surface-soft: #16223b;
             --navy: #142e52;
             --navy-dark: #0d2038;
             --royal: #2563eb;
             --royal-dark: #1d4ed8;
             --indigo: #4f46e5;
-            --text: #172033;
-            --muted: #667085;
-            --muted-light: #98a2b3;
-            --border: #e2e8f0;
-            --border-light: #eef2f7;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --muted-light: #64748b;
+            --border: rgba(148, 163, 184, .14);
+            --border-light: rgba(148, 163, 184, .1);
             --success: #059669;
             --success-bg: #ecfdf5;
             --warning: #d97706;
@@ -329,7 +331,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             align-items: center;
             justify-content: space-between;
             gap: 20px;
-            background: rgba(255,255,255,.88);
+            background: rgba(15, 23, 42, .88);
             border-bottom: 1px solid rgba(226,232,240,.9);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -371,8 +373,8 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             width: 40px;
             height: 40px;
             border: 1px solid var(--border);
-            background: #fff;
-            color: #475467;
+            background: #0f172a;
+            color: #cbd5e1;
             border-radius: 11px;
             display: inline-flex;
             align-items: center;
@@ -383,9 +385,9 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
 
         .topbar-icon-button:hover,
         .topbar-icon-button[aria-expanded="true"] {
-            border-color: #cfe0ff;
+            border-color: rgba(148, 163, 184, 0.14);
             color: var(--royal);
-            background: #f8fbff;
+            background: #16223b;
             box-shadow: 0 4px 12px rgba(37,99,235,.08);
         }
 
@@ -414,7 +416,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             right: 0;
             width: 372px;
             max-width: calc(100vw - 24px);
-            background: #fff;
+            background: #0f172a;
             border: 1px solid var(--border);
             border-radius: 16px;
             box-shadow: 0 24px 60px rgba(15,23,42,.16);
@@ -457,7 +459,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             height: 21px;
             padding: 0 6px;
             border-radius: 999px;
-            background: #eaf1ff;
+            background: rgba(59, 130, 246, 0.16);
             color: var(--royal);
             display: inline-flex;
             align-items: center;
@@ -508,11 +510,11 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
         }
 
         .notification-item:hover {
-            background: #f8fbff;
+            background: #16223b;
         }
 
         .notification-item.unread {
-            background: #f7fbff;
+            background: #16223b;
         }
 
         .notification-item-icon {
@@ -520,7 +522,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             height: 34px;
             flex: 0 0 34px;
             border-radius: 10px;
-            background: #eaf1ff;
+            background: rgba(59, 130, 246, 0.16);
             color: var(--royal);
             display: flex;
             align-items: center;
@@ -584,7 +586,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             height: 52px;
             margin: 0 auto 11px;
             border-radius: 50%;
-            background: #f4f7fc;
+            background: #070d18;
             color: #94a3b8;
             display: flex;
             align-items: center;
@@ -593,7 +595,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
         }
 
         .notification-empty h4 {
-            color: #344054;
+            color: #cbd5e1;
             font-size: 12px;
             font-weight: 800;
         }
@@ -616,7 +618,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             gap: 6px;
             padding: 9px 12px;
             border-radius: 10px;
-            background: #f6f9ff;
+            background: #16223b;
             color: var(--royal);
             text-decoration: none;
             font-size: 10.5px;
@@ -624,7 +626,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
         }
 
         .notification-footer a:hover {
-            background: #edf4ff;
+            background: rgba(59, 130, 246, 0.16);
         }
 
         .topbar-divider {
@@ -694,13 +696,13 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             padding: 16px 28px 20px;
             border-top: 1px solid rgba(226,232,240,.9);
             color: var(--muted-light);
-            background: rgba(255,255,255,.56);
+            background: rgba(15, 23, 42, .56);
             font-size: 9.5px;
             line-height: 1.4;
         }
 
         .admin-footer strong {
-            color: #667085;
+            color: #94a3b8;
             font-weight: 800;
         }
 
@@ -728,7 +730,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             width: 40px;
             height: 40px;
             border: 1px solid var(--border);
-            background: #fff;
+            background: #0f172a;
             color: var(--navy);
             border-radius: 11px;
             align-items: center;
@@ -945,7 +947,6 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
                 <i class="fa-regular fa-circle-question"></i>
                 <span>Pusat Bantuan</span>
             </div>
-            <p>Kelola permohonan mahasiswa, periksa bukti pengumpulan, dan perbarui status dengan mudah.</p>
         </div>
 
         <div class="sidebar-bottom">
@@ -1041,7 +1042,6 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
                                     </div>
 
                                     <h4>Belum ada notifikasi</h4>
-                                    <p>Notifikasi baru akan muncul di sini.</p>
                                 </div>
 
                             <?php else: ?>

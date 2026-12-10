@@ -6,14 +6,14 @@ $komentarActionUrl = (string) ($komentarActionUrl ?? '');
 $canComment = (bool) ($canComment ?? true);
 $viewContext = (string) ($viewContext ?? 'admin');
 $currentRole = (string) (session('role') ?? '');
-$isLeadershipUser = in_array($currentRole, ['sekjur', 'kajur', 'kps'], true);
+$isLeadershipUser = in_array($currentRole, ['kajur', 'sekjur', 'kps_sib', 'kps_ti'], true);
 
 $komentarPimpinan = array_values(array_filter($komentarList, static function (array $item): bool {
     $role = (string) ($item['peran_pengirim'] ?? $item['role'] ?? '');
-    return in_array($role, ['sekjur', 'kajur', 'kps'], true);
+    return in_array($role, ['kajur', 'sekjur', 'kps_sib', 'kps_ti'], true);
 }));
 
-$komentarMahasiswaAdmin = array_values(array_filter($komentarList, static function (array $item): bool {
+$komunikasiList = array_values(array_filter($komentarList, static function (array $item): bool {
     $role = (string) ($item['peran_pengirim'] ?? $item['role'] ?? '');
     return in_array($role, ['mahasiswa', 'admin', 'super_admin'], true);
 }));
@@ -21,13 +21,13 @@ $komentarMahasiswaAdmin = array_values(array_filter($komentarList, static functi
 $statusIconMeta = static function (?string $statusName): array {
     $st = strtoupper(trim((string) $statusName));
     return match ($st) {
-        'DIAJUKAN' => ['icon' => 'fa-regular fa-paper-plane', 'color' => '#1D4ED8', 'bg' => '#EEF4FF', 'label' => 'Diajukan'],
-        'DIPROSES' => ['icon' => 'fa-solid fa-spinner', 'color' => '#B45309', 'bg' => '#FFF7E8', 'label' => 'Diproses'],
-        'DITOLAK' => ['icon' => 'fa-solid fa-circle-xmark', 'color' => '#B91C1C', 'bg' => '#FEF2F2', 'label' => 'Ditolak'],
-        'SELESAI' => ['icon' => 'fa-regular fa-circle-check', 'color' => '#047857', 'bg' => '#ECFDF5', 'label' => 'Selesai'],
-        'DIAMBIL' => ['icon' => 'fa-solid fa-box-open', 'color' => '#4338CA', 'bg' => '#EEF2FF', 'label' => 'Diambil'],
-        'MENUNGGU VERIFIKASI PENGAMBILAN' => ['icon' => 'fa-solid fa-clock', 'color' => '#475569', 'bg' => '#F1F5F9', 'label' => 'Menunggu Verifikasi'],
-        default => ['icon' => 'fa-solid fa-circle-dot', 'color' => '#475569', 'bg' => '#F8FAFC', 'label' => $st !== '' ? $st : '-'],
+        'DIAJUKAN' => ['icon' => 'fa-regular fa-paper-plane', 'color' => '#60a5fa', 'bg' => 'rgba(59, 130, 246, 0.16)', 'label' => 'Diajukan'],
+        'DIPROSES' => ['icon' => 'fa-solid fa-spinner', 'color' => '#fbbf24', 'bg' => 'rgba(245, 158, 11, 0.16)', 'label' => 'Diproses'],
+        'DITOLAK' => ['icon' => 'fa-solid fa-circle-xmark', 'color' => '#f87171', 'bg' => 'rgba(239, 68, 68, 0.16)', 'label' => 'Ditolak'],
+        'SELESAI' => ['icon' => 'fa-regular fa-circle-check', 'color' => '#34d399', 'bg' => 'rgba(16, 185, 129, 0.16)', 'label' => 'Selesai'],
+        'DIAMBIL' => ['icon' => 'fa-solid fa-box-open', 'color' => '#818cf8', 'bg' => 'rgba(99, 102, 241, 0.16)', 'label' => 'Diambil'],
+        'MENUNGGU VERIFIKASI PENGAMBILAN' => ['icon' => 'fa-solid fa-clock', 'color' => '#cbd5e1', 'bg' => 'rgba(148, 163, 184, 0.16)', 'label' => 'Menunggu Verifikasi'],
+        default => ['icon' => 'fa-solid fa-circle-dot', 'color' => '#cbd5e1', 'bg' => 'rgba(148, 163, 184, 0.16)', 'label' => $st !== '' ? $st : '-'],
     };
 };
 
@@ -35,9 +35,10 @@ $roleBadgeLabel = static function (string $role): string {
     return match ($role) {
         'super_admin' => 'Super Admin',
         'admin' => 'Admin (Mbak Yuyun)',
-        'sekjur' => 'Sekjur',
         'kajur' => 'Kajur',
-        'kps' => 'KPS',
+        'sekjur' => 'Sekjur',
+        'kps_sib' => 'KPS SIB',
+        'kps_ti' => 'KPS TI',
         'mahasiswa' => 'Mahasiswa',
         default => strtoupper($role),
     };
@@ -47,13 +48,17 @@ $roleBadgeLabel = static function (string $role): string {
 <style>
     .jti-extra-stack {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 18px;
         margin-top: 18px;
+        min-width: 0;
     }
 
     .jti-extra-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        min-width: 0;
+        overflow: hidden;
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
         padding: 20px 22px;
         box-shadow: 0 1px 3px rgba(15, 23, 42, .03);
@@ -72,40 +77,40 @@ $roleBadgeLabel = static function (string $role): string {
         margin: 0;
         font-size: 15.5px;
         font-weight: 800;
-        color: #0f172a;
+        color: #f1f5f9;
     }
 
     .jti-extra-head p {
         margin: 3px 0 0;
         font-size: 11.5px;
-        color: #64748b;
+        color: #94a3b8;
     }
 
     .jti-pill-count {
         padding: 4px 10px;
         border-radius: 999px;
-        background: #eaf1ff;
-        color: #1d4ed8;
+        background: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
         font-size: 11px;
         font-weight: 800;
     }
 
     .jti-table-scroll {
         width: 100%;
+        max-width: 100%;
         overflow-x: auto;
     }
 
     .jti-hist-table {
         width: 100%;
         border-collapse: collapse;
-        min-width: 640px;
     }
 
     .jti-hist-table th {
         padding: 10px 12px;
-        background: #f8fafc;
-        border-bottom: 1px solid #e2e8f0;
-        color: #64748b;
+        background: #16223b;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        color: #94a3b8;
         font-size: 10px;
         font-weight: 800;
         text-transform: uppercase;
@@ -115,10 +120,11 @@ $roleBadgeLabel = static function (string $role): string {
 
     .jti-hist-table td {
         padding: 11px 12px;
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
         font-size: 12px;
-        color: #334155;
+        color: #cbd5e1;
         vertical-align: top;
+        overflow-wrap: anywhere;
     }
 
     .jti-hist-table tr:last-child td {
@@ -131,8 +137,8 @@ $roleBadgeLabel = static function (string $role): string {
         gap: 5px;
         padding: 4px 9px;
         border-radius: 999px;
-        background: #eef2ff;
-        color: #4338ca;
+        background: rgba(99, 102, 241, 0.16);
+        color: #818cf8;
         font-size: 10.5px;
         font-weight: 800;
         white-space: nowrap;
@@ -158,10 +164,10 @@ $roleBadgeLabel = static function (string $role): string {
     .jti-loop-step-pill {
         padding: 3px 7px;
         border-radius: 6px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #16223b;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         font-size: 10px;
-        color: #475569;
+        color: #cbd5e1;
     }
 
     .jti-comments-list {
@@ -173,18 +179,23 @@ $roleBadgeLabel = static function (string $role): string {
     .jti-comment-item {
         padding: 12px 14px;
         border-radius: 12px;
-        border: 1px solid #e2e8f0;
-        background: #f8fafc;
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        background: #16223b;
     }
 
     .jti-comment-item.from-admin {
-        background: #f6f9ff;
-        border-color: #dbe7ff;
+        background: #16223b;
+        border-color: rgba(148, 163, 184, 0.14);
+    }
+
+    .jti-comment-item.from-student {
+        background: #16223b;
+        border-color: rgba(148, 163, 184, 0.14);
     }
 
     .jti-comment-item.from-leader {
-        background: #fefce8;
-        border-color: #fde68a;
+        background: rgba(245, 158, 11, 0.16);
+        border-color: rgba(148, 163, 184, 0.14);
     }
 
     .jti-comment-meta {
@@ -202,14 +213,14 @@ $roleBadgeLabel = static function (string $role): string {
         gap: 7px;
         font-size: 12px;
         font-weight: 800;
-        color: #142e52;
+        color: #f1f5f9;
     }
 
     .jti-comment-role {
         padding: 2px 8px;
         border-radius: 999px;
-        background: #eaf1ff;
-        color: #1d4ed8;
+        background: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
         font-size: 10px;
         font-weight: 800;
     }
@@ -221,7 +232,7 @@ $roleBadgeLabel = static function (string $role): string {
 
     .jti-comment-body {
         font-size: 12.5px;
-        color: #334155;
+        color: #cbd5e1;
         line-height: 1.55;
     }
 
@@ -233,7 +244,7 @@ $roleBadgeLabel = static function (string $role): string {
     .jti-comment-form textarea {
         width: 100%;
         min-height: 82px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 10px;
         padding: 10px 12px;
         font-size: 12.5px;
@@ -269,8 +280,6 @@ $roleBadgeLabel = static function (string $role): string {
             <div class="jti-extra-head">
                 <div>
                     <h2>Tabel Loop Setiap Transaksi</h2>
-                    <p>Rekap setiap putaran (loop) transaksi permohonan apabila terjadi penolakan atau pengembalian status.
-                    </p>
                 </div>
                 <span class="jti-pill-count"><?= count($transaksiLoops) ?> putaran</span>
             </div>
@@ -303,7 +312,7 @@ $roleBadgeLabel = static function (string $role): string {
                                     </td>
                                     <td>
                                         <span class="jti-loop-chip">Loop #<?= (int) ($loop['loop_ke'] ?? 1) ?></span>
-                                        <div style="margin-top:4px;font-size:10.5px;font-weight:700;color:#475569;">
+                                        <div style="margin-top:4px;font-size:10.5px;font-weight:700;color:#cbd5e1;">
                                             <?= esc($meta['label']) ?>
                                         </div>
                                     </td>
@@ -317,9 +326,9 @@ $roleBadgeLabel = static function (string $role): string {
                                         <strong><?= (int) ($loop['jumlah_transaksi'] ?? 0) ?></strong> transaksi
                                     </td>
                                     <td>
-                                        <div style="font-weight:700;color:#142e52;"><?= esc($loop['tahap_terakhir'] ?? '-') ?></div>
+                                        <div style="font-weight:700;color:#f1f5f9;"><?= esc($loop['tahap_terakhir'] ?? '-') ?></div>
                                         <?php if (!empty($loop['catatan_terakhir'])): ?>
-                                            <div style="margin-top:3px;font-size:11px;color:#64748b;">
+                                            <div style="margin-top:3px;font-size:11px;color:#94a3b8;">
                                                 <?= esc($loop['catatan_terakhir']) ?></div>
                                         <?php endif; ?>
                                         <?php if (!empty($loop['items'])): ?>
@@ -345,7 +354,6 @@ $roleBadgeLabel = static function (string $role): string {
             <div class="jti-extra-head">
                 <div>
                     <h2>Riwayat Transaksi (History)</h2>
-                    <p>Log kronologis seluruh perubahan status, verifikasi, dan aktivitas pada permohonan ini.</p>
                 </div>
                 <span class="jti-pill-count"><?= count($transaksiHistory) ?> transaksi</span>
             </div>
@@ -378,7 +386,7 @@ $roleBadgeLabel = static function (string $role): string {
                                     </td>
                                     <td><span class="jti-loop-chip">Loop #<?= (int) ($trx['loop_ke'] ?? 1) ?></span></td>
                                     <td>
-                                        <div style="font-weight:700;color:#172033;"><?= esc($trx['tahap'] ?? '-') ?></div>
+                                        <div style="font-weight:700;color:#f1f5f9;"><?= esc($trx['tahap'] ?? '-') ?></div>
                                         <div style="font-size:10px;color:#94a3b8;margin-top:2px;"><?= esc($trx['aksi'] ?? '-') ?>
                                         </div>
                                     </td>
@@ -389,7 +397,7 @@ $roleBadgeLabel = static function (string $role): string {
                                     </td>
                                     <td>
                                         <div style="font-weight:700;"><?= esc($trx['nama_aktor'] ?: 'Sistem') ?></div>
-                                        <div style="font-size:10px;color:#64748b;">
+                                        <div style="font-size:10px;color:#94a3b8;">
                                             <?= esc($roleBadgeLabel((string) ($trx['peran_aktor'] ?? 'sistem'))) ?></div>
                                     </td>
                                     <td style="white-space:nowrap;">
@@ -406,13 +414,12 @@ $roleBadgeLabel = static function (string $role): string {
             <?php endif; ?>
         </section>
 
-        <!-- 3A. CATATAN INTERNAL PIMPINAN (SEKJUR, KAJUR, KPS -> ADMIN) -->
+        <!-- 3A. CATATAN INTERNAL PIMPINAN (KAJUR, SEKJUR, KPS SIB, KPS TI -> ADMIN) -->
         <section class="jti-extra-card" id="komentarPimpinanSection">
             <div class="jti-extra-head">
                 <div>
-                    <h2>Catatan Internal Pimpinan (Sekjur, Kajur, KPS)</h2>
-                    <p>Area komentar internal pimpinan untuk Admin (Mbak Yuyun). Bagian ini tidak ditampilkan ke Mahasiswa.
-                    </p>
+                    <h2>Catatan Internal Pimpinan (Kajur, Sekjur, KPS SIB, KPS TI)</h2>
+                    <p>Hanya pimpinan dan admin yang dapat melihat.</p>
                 </div>
                 <span class="jti-pill-count"><?= count($komentarPimpinan) ?> catatan</span>
             </div>
@@ -420,8 +427,8 @@ $roleBadgeLabel = static function (string $role): string {
             <div class="jti-comments-list">
                 <?php if (empty($komentarPimpinan)): ?>
                     <div
-                        style="padding:16px;border-radius:10px;background:#fefce8;border:1px dashed #fde68a;text-align:center;color:#92400e;font-size:12px;">
-                        Belum ada catatan internal dari Sekjur, Kajur, atau KPS.
+                        style="padding:16px;border-radius:10px;background:rgba(245, 158, 11, 0.16);border:1px dashed rgba(148, 163, 184, 0.14);text-align:center;color:#fbbf24;font-size:12px;">
+                        Belum ada catatan internal dari Kajur, Sekjur, KPS SIB, atau KPS TI.
                     </div>
                 <?php else: ?>
                     <?php foreach ($komentarPimpinan as $kom): ?>
@@ -459,58 +466,57 @@ $roleBadgeLabel = static function (string $role): string {
         </section>
     <?php endif; ?>
 
-    <!-- 3B. KOMUNIKASI MAHASISWA <-> ADMIN (MBAK YUYUN) -->
-    <section class="jti-extra-card" id="komentarSection">
-        <div class="jti-extra-head">
-            <div>
-                <h2>Komunikasi Mahasiswa &amp; Admin (Mbak Yuyun)</h2>
-                <p>Pesan langsung antara Mahasiswa dan Admin. Setiap pesan memicu push notifikasi dan email.</p>
-            </div>
-            <span class="jti-pill-count"><?= count($komentarMahasiswaAdmin) ?> pesan</span>
-        </div>
-
-        <div class="jti-comments-list">
-            <?php if (empty($komentarMahasiswaAdmin)): ?>
-                <div
-                    style="padding:16px;border-radius:10px;background:#f8fafc;border:1px dashed #cbd5e1;text-align:center;color:#64748b;font-size:12px;">
-                    Belum ada komunikasi antara Mahasiswa dan Admin pada permohonan ini.
+    <?php if (in_array($viewContext, ['mahasiswa', 'admin'], true)): ?>
+        <section class="jti-extra-card" id="komunikasiPermohonan">
+            <div class="jti-extra-head">
+                <div>
+                    <h2>Komunikasi Admin &amp; Mahasiswa</h2>
+                    <p>Hanya mahasiswa pemohon dan admin yang dapat melihat.</p>
                 </div>
-            <?php else: ?>
-                <?php foreach ($komentarMahasiswaAdmin as $kom): ?>
-                    <?php
-                    $senderRole = (string) ($kom['peran_pengirim'] ?? $kom['role'] ?? 'mahasiswa');
-                    $itemClass = in_array($senderRole, ['admin', 'super_admin'], true) ? 'from-admin' : '';
-                    ?>
-                    <div class="jti-comment-item <?= esc($itemClass) ?>">
-                        <div class="jti-comment-meta">
-                            <div class="jti-comment-author">
-                                <span><?= esc($kom['nama_lengkap'] ?? 'Pengguna') ?></span>
-                                <span class="jti-comment-role"><?= esc($roleBadgeLabel($senderRole)) ?></span>
-                            </div>
-                            <span class="jti-comment-time">
-                                <?= esc(!empty($kom['created_at']) ? date('d M Y, H:i', strtotime($kom['created_at'])) . ' WIB' : '-') ?>
-                            </span>
-                        </div>
-                        <div class="jti-comment-body">
-                            <?= nl2br(esc($kom['komentar'] ?? '')) ?>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            <?php endif; ?>
-        </div>
+                <span class="jti-pill-count"><?= count($komunikasiList) ?> pesan</span>
+            </div>
 
-        <?php if ($canComment && $komentarActionUrl !== '' && ($viewContext === 'mahasiswa' || !$isLeadershipUser)): ?>
-            <form method="post" action="<?= esc($komentarActionUrl) ?>" class="jti-comment-form">
-                <?= csrf_field() ?>
-                <textarea name="komentar"
-                    placeholder="<?= $viewContext === 'mahasiswa' ? 'Tulis pesan untuk Admin (Mbak Yuyun)...' : 'Tulis pesan tindak lanjut untuk Mahasiswa...' ?>"
-                    required></textarea>
-                <button type="submit" class="jti-comment-submit">
-                    <i class="fa-regular fa-paper-plane"></i>
-                    Kirim Pesan
-                </button>
-            </form>
-        <?php endif; ?>
-    </section>
+            <div class="jti-comments-list">
+                <?php if (empty($komunikasiList)): ?>
+                    <div style="padding:16px;border-radius:10px;background:#16223b;border:1px dashed rgba(148, 163, 184, 0.14);text-align:center;color:#94a3b8;font-size:12px;">
+                        Belum ada pesan pada permohonan ini.
+                    </div>
+                <?php else: ?>
+                    <?php foreach ($komunikasiList as $kom): ?>
+                        <?php
+                            $senderRole = (string) ($kom['peran_pengirim'] ?? $kom['role'] ?? 'mahasiswa');
+                            $isAdminSender = in_array($senderRole, ['admin', 'super_admin'], true);
+                        ?>
+                        <div class="jti-comment-item <?= $isAdminSender ? 'from-admin' : 'from-student' ?>">
+                            <div class="jti-comment-meta">
+                                <div class="jti-comment-author">
+                                    <span><?= esc($kom['nama_lengkap'] ?? ($isAdminSender ? 'Admin' : 'Mahasiswa')) ?></span>
+                                    <span class="jti-comment-role"><?= esc($roleBadgeLabel($senderRole)) ?></span>
+                                </div>
+                                <span class="jti-comment-time">
+                                    <?= esc(! empty($kom['created_at']) ? date('d M Y, H:i', strtotime($kom['created_at'])) . ' WIB' : '-') ?>
+                                </span>
+                            </div>
+                            <div class="jti-comment-body"><?= nl2br(esc($kom['komentar'] ?? '')) ?></div>
+                        </div>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </div>
+
+            <?php if ($canComment && $komentarActionUrl !== ''): ?>
+                <form method="post" action="<?= esc($komentarActionUrl) ?>" class="jti-comment-form">
+                    <?= csrf_field() ?>
+                    <textarea name="komentar"
+                        placeholder="<?= $viewContext === 'mahasiswa' ? 'Tulis pesan kepada Admin...' : 'Tulis balasan kepada mahasiswa...' ?>"
+                        required></textarea>
+                    <button type="submit" class="jti-comment-submit">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        <?= $viewContext === 'mahasiswa' ? 'Kirim Pesan ke Admin' : 'Kirim Balasan ke Mahasiswa' ?>
+                    </button>
+                </form>
+            <?php endif; ?>
+        </section>
+    <?php endif; ?>
+
 
 </div>

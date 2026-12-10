@@ -117,7 +117,7 @@ $valuesStatus = [
         font-weight: 800;
         letter-spacing: .12em;
         text-transform: uppercase;
-        color: rgba(255,255,255,.72);
+        color: rgba(15, 23, 42, .72);
     }
 
     .report-hero h1 {
@@ -129,7 +129,7 @@ $valuesStatus = [
 
     .report-hero p {
         margin: 9px 0 0;
-        color: rgba(255,255,255,.82);
+        color: rgba(15, 23, 42, .82);
         font-size: 14px;
         max-width: 620px;
     }
@@ -150,8 +150,8 @@ $valuesStatus = [
     .stat-card,
     .chart-card,
     .table-card {
-        background: #fff;
-        border: 1px solid #E2E8F0;
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 18px;
         box-shadow: 0 10px 28px rgba(15, 23, 42, .05);
     }
@@ -171,11 +171,11 @@ $valuesStatus = [
         width: 100%;
         box-sizing: border-box;
         height: 44px;
-        border: 1px solid #D6DEEA;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 12px;
         padding: 0 13px;
-        color: #172033;
-        background: #FAFBFD;
+        color: #f1f5f9;
+        background: #16223b;
         outline: none;
         font: inherit;
     }
@@ -183,7 +183,7 @@ $valuesStatus = [
     .filter-group label {
         display: block;
         margin: 0 0 7px;
-        color: #475467;
+        color: #cbd5e1;
         font-size: 12px;
         font-weight: 800;
         text-transform: uppercase;
@@ -194,11 +194,11 @@ $valuesStatus = [
         width: 100%;
         box-sizing: border-box;
         height: 44px;
-        border: 1px solid #D6DEEA;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 12px;
         padding: 0 13px;
-        color: #172033;
-        background: #FAFBFD;
+        color: #f1f5f9;
+        background: #16223b;
         outline: none;
         font: inherit;
     }
@@ -206,7 +206,7 @@ $valuesStatus = [
     .filter-group input:focus {
         border-color: #2563EB;
         box-shadow: 0 0 0 4px rgba(37, 99, 235, .08);
-        background: #fff;
+        background: #0f172a;
     }
 
     .filter-actions {
@@ -236,9 +236,9 @@ $valuesStatus = [
     }
 
     .btn-reset-report {
-        border: 1px solid #D6DEEA;
-        color: #475467;
-        background: #fff;
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        color: #cbd5e1;
+        background: #0f172a;
     }
 
     .stats-grid {
@@ -265,7 +265,7 @@ $valuesStatus = [
         display: grid;
         place-items: center;
         border-radius: 13px;
-        background: #EAF1FF;
+        background: rgba(59, 130, 246, 0.16);
         color: #2563EB;
     }
 
@@ -273,12 +273,12 @@ $valuesStatus = [
         margin: 18px 0 5px;
         font-size: 30px;
         letter-spacing: -.03em;
-        color: #142E52;
+        color: #f1f5f9;
     }
 
     .stat-card p {
         margin: 0;
-        color: #667085;
+        color: #94a3b8;
         font-size: 13px;
         font-weight: 700;
     }
@@ -286,7 +286,7 @@ $valuesStatus = [
     .stat-progress {
         margin-top: 14px;
         height: 7px;
-        background: #EEF2F7;
+        background: #16223b;
         border-radius: 999px;
         overflow: hidden;
     }
@@ -319,13 +319,13 @@ $valuesStatus = [
 
     .card-heading h2 {
         margin: 0;
-        color: #172033;
+        color: #f1f5f9;
         font-size: 16px;
     }
 
     .card-heading p {
         margin: 5px 0 0;
-        color: #667085;
+        color: #94a3b8;
         font-size: 12px;
     }
 
@@ -351,7 +351,7 @@ $valuesStatus = [
 
     .table-card-header {
         padding: 20px;
-        border-bottom: 1px solid #EEF2F6;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .table-scroll {
@@ -370,7 +370,7 @@ $valuesStatus = [
     .report-table td {
         padding: 13px 18px;
         text-align: left;
-        border-bottom: 1px solid #EEF2F6;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
         white-space: nowrap;
     }
 
@@ -380,15 +380,15 @@ $valuesStatus = [
     }
 
     .report-table th {
-        color: #667085;
+        color: #94a3b8;
         font-size: 11px;
         letter-spacing: .07em;
         text-transform: uppercase;
-        background: #FBFCFE;
+        background: #16223b;
     }
 
     .report-table td {
-        color: #344054;
+        color: #cbd5e1;
         font-size: 13px;
     }
 
@@ -399,21 +399,21 @@ $valuesStatus = [
     .empty-report {
         padding: 30px 20px;
         text-align: center;
-        color: #667085;
+        color: #94a3b8;
     }
 
     .empty-report i {
         font-size: 25px;
         margin-bottom: 9px;
-        color: #98A2B3;
+        color: #94a3b8;
     }
 
     .report-note {
         padding: 14px 16px;
         border-radius: 14px;
-        border: 1px dashed #C8D6F2;
-        background: #F6F9FF;
-        color: #475467;
+        border: 1px dashed rgba(148, 163, 184, 0.14);
+        background: #16223b;
+        color: #cbd5e1;
         font-size: 12px;
         line-height: 1.6;
     }
@@ -468,12 +468,7 @@ $valuesStatus = [
     <section class="report-hero">
         <div class="report-hero-inner">
             <div>
-                <div class="report-kicker">JTI Signature • Academic Services</div>
                 <h1>Laporan & Statistik</h1>
-                <p>
-                    Pantau volume permohonan, distribusi status, tren pengajuan,
-                    dan tujuan layanan berdasarkan periode yang dipilih.
-                </p>
             </div>
             <div class="report-calendar-icon">
                 <i class="fa-solid fa-chart-line"></i>
@@ -483,12 +478,12 @@ $valuesStatus = [
 
     <section class="filter-card">
         <?php if (session()->getFlashdata('success')): ?>
-            <div style="margin-bottom:12px;padding:11px 14px;border-radius:10px;background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;font-size:13px;font-weight:700;">
+            <div style="margin-bottom:12px;padding:11px 14px;border-radius:10px;background:rgba(16, 185, 129, 0.16);color:#34d399;border:1px solid #A7F3D0;font-size:13px;font-weight:700;">
                 <?= esc(session()->getFlashdata('success')) ?>
             </div>
         <?php endif; ?>
         <?php if (session()->getFlashdata('error')): ?>
-            <div style="margin-bottom:12px;padding:11px 14px;border-radius:10px;background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA;font-size:13px;font-weight:700;">
+            <div style="margin-bottom:12px;padding:11px 14px;border-radius:10px;background:rgba(239, 68, 68, 0.16);color:#f87171;border:1px solid rgba(148, 163, 184, 0.14);font-size:13px;font-weight:700;">
                 <?= esc(session()->getFlashdata('error')) ?>
             </div>
         <?php endif; ?>
@@ -530,12 +525,12 @@ $valuesStatus = [
         </form>
 
         <?php if ($canSaveLaporan): ?>
-            <form method="post" action="<?= site_url('admin/laporan/simpan') ?>" style="margin-top:14px;padding-top:14px;border-top:1px solid #EEF2F7;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <form method="post" action="<?= site_url('admin/laporan/simpan') ?>" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(148, 163, 184, 0.14);display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
                 <?= csrf_field() ?>
                 <input type="hidden" name="mulai" value="<?= esc($tanggalMulai) ?>">
                 <input type="hidden" name="akhir" value="<?= esc($tanggalAkhir) ?>">
                 <input type="hidden" name="klasifikasi" value="<?= esc((string) ($idKlasifikasi ?? '')) ?>">
-                <input type="text" name="judul_laporan" placeholder="Judul pencatatan laporan (opsional)..." style="flex:1;min-width:220px;height:40px;border:1px solid #D6DEEA;border-radius:10px;padding:0 12px;font-size:13px;">
+                <input type="text" name="judul_laporan" placeholder="Judul pencatatan laporan (opsional)..." style="flex:1;min-width:220px;height:40px;border:1px solid rgba(148, 163, 184, 0.14);border-radius:10px;padding:0 12px;font-size:13px;">
                 <button type="submit" class="btn-primary-report" style="height:40px;background:linear-gradient(135deg,#059669,#047857);">
                     <i class="fa-solid fa-bookmark"></i>
                     Catat Laporan ke History
@@ -551,7 +546,6 @@ $valuesStatus = [
                 <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
             </div>
             <h3><?= number_format($total) ?></h3>
-            <p>Dalam periode terpilih</p>
         </article>
 
         <article class="stat-card">
@@ -560,7 +554,6 @@ $valuesStatus = [
                 <div class="stat-icon"><i class="fa-regular fa-paper-plane"></i></div>
             </div>
             <h3><?= number_format((int) ($statusData['diajukan'] ?? 0)) ?></h3>
-            <p>Menunggu pemeriksaan admin</p>
             <div class="stat-progress">
                 <span style="width: <?= $total > 0 ? round(($statusData['diajukan'] / $total) * 100) : 0 ?>%"></span>
             </div>
@@ -572,7 +565,6 @@ $valuesStatus = [
                 <div class="stat-icon"><i class="fa-solid fa-spinner"></i></div>
             </div>
             <h3><?= number_format((int) ($statusData['diproses'] ?? 0)) ?></h3>
-            <p>Permohonan dalam pemeriksaan</p>
             <div class="stat-progress">
                 <span style="width: <?= $total > 0 ? round(($statusData['diproses'] / $total) * 100) : 0 ?>%"></span>
             </div>
@@ -596,7 +588,6 @@ $valuesStatus = [
             <div class="card-heading">
                 <div>
                     <h2>Distribusi Status</h2>
-                    <p>Jumlah permohonan pada setiap tahap proses.</p>
                 </div>
             </div>
             <div class="chart-wrap small">
@@ -608,7 +599,6 @@ $valuesStatus = [
             <div class="card-heading">
                 <div>
                     <h2>Volume per Tujuan</h2>
-                    <p>Layanan yang paling banyak diajukan.</p>
                 </div>
             </div>
             <div class="chart-wrap">
@@ -622,7 +612,6 @@ $valuesStatus = [
             <div class="card-heading">
                 <div>
                     <h2>Tren Permohonan</h2>
-                    <p>Pergerakan jumlah pengajuan dalam periode terpilih.</p>
                 </div>
             </div>
             <div class="chart-wrap">
@@ -635,7 +624,6 @@ $valuesStatus = [
                 <div class="card-heading" style="margin-bottom:0;">
                     <div>
                         <h2>Ringkasan Bulanan</h2>
-                        <p>Rekap jumlah pengajuan per bulan.</p>
                     </div>
                 </div>
             </div>
@@ -748,7 +736,6 @@ $valuesStatus = [
                 <div class="card-heading" style="margin-bottom:0;">
                     <div>
                         <h2>Rekap per Klasifikasi</h2>
-                        <p>Distribusi permohonan berdasarkan Master Klasifikasi.</p>
                     </div>
                 </div>
             </div>
@@ -778,7 +765,6 @@ $valuesStatus = [
                 <div class="card-heading" style="margin-bottom:0;">
                     <div>
                         <h2>History Pencatatan Laporan</h2>
-                        <p>Arsip laporan yang telah dicatat oleh admin.</p>
                     </div>
                 </div>
             </div>
@@ -799,7 +785,7 @@ $valuesStatus = [
                             <?php foreach ($riwayatLaporan as $rl): ?>
                                 <tr>
                                     <td>
-                                        <a href="<?= site_url('admin/laporan/riwayat/' . (int) $rl['id_riwayat_laporan']) ?>" title="Buka History Laporan" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:#EEF6FF;color:#2563EB;border:1px solid #DCE6F5;">
+                                        <a href="<?= site_url('admin/laporan/riwayat/' . (int) $rl['id_riwayat_laporan']) ?>" title="Buka History Laporan" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:#16223b;color:#2563EB;border:1px solid rgba(148, 163, 184, 0.14);">
                                             <i class="fa-regular fa-eye"></i>
                                         </a>
                                     </td>
@@ -824,7 +810,6 @@ $valuesStatus = [
             <div class="card-heading" style="margin-bottom:0;">
                 <div>
                     <h2>History Transaksi Permohonan</h2>
-                    <p>Catatan seluruh transaksi dan putaran (loop) permohonan dalam periode terpilih.</p>
                 </div>
             </div>
         </div>
@@ -868,16 +853,16 @@ $valuesStatus = [
                             ?>
                             <tr>
                                 <td>
-                                    <a href="<?= site_url('admin/permohonan/' . (int) $trx['id_permohonan']) ?>" title="Lihat Detail Permohonan" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:#EEF6FF;color:#2563EB;border:1px solid #DCE6F5;">
+                                    <a href="<?= site_url('admin/permohonan/' . (int) $trx['id_permohonan']) ?>" title="Lihat Detail Permohonan" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:#16223b;color:#2563EB;border:1px solid rgba(148, 163, 184, 0.14);">
                                         <i class="fa-regular fa-eye"></i>
                                     </a>
                                 </td>
                                 <td>
-                                    <span title="<?= esc($st ?: '-') ?>" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:#F8FAFC;color:<?= $stColor ?>;border:1px solid #E2E8F0;">
+                                    <span title="<?= esc($st ?: '-') ?>" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:#16223b;color:<?= $stColor ?>;border:1px solid rgba(148, 163, 184, 0.14);">
                                         <i class="<?= esc($stIcon) ?>"></i>
                                     </span>
                                 </td>
-                                <td><span style="padding:3px 8px;border-radius:999px;background:#EEF2FF;color:#4338CA;font-size:11px;font-weight:800;">Loop #<?= (int) ($trx['loop_ke'] ?? 1) ?></span></td>
+                                <td><span style="padding:3px 8px;border-radius:999px;background:rgba(99, 102, 241, 0.16);color:#818cf8;font-size:11px;font-weight:800;">Loop #<?= (int) ($trx['loop_ke'] ?? 1) ?></span></td>
                                 <td><strong>#REQ-<?= str_pad((string) $trx['id_permohonan'], 4, '0', STR_PAD_LEFT) ?></strong></td>
                                 <td><?= esc($trx['nama_mahasiswa'] ?? '-') ?></td>
                                 <td><?= esc($trx['nama_klasifikasi'] ?? '-') ?></td>

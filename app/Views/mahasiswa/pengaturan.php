@@ -13,18 +13,18 @@
 
     .page-heading h2 {
         font-size: 24px;
-        color: #1e293b;
+        color: #f1f5f9;
         margin-bottom: 6px;
     }
 
     .page-heading p {
-        color: #64748b;
+        color: #94a3b8;
         font-size: 13.5px;
     }
 
     .setting-card {
-        background: #fff;
-        border: 1px solid #e2e8f0;
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
         padding: 26px;
         box-shadow: 0 2px 8px rgba(15, 23, 42, .04);
@@ -42,7 +42,7 @@
         width: 38px;
         height: 38px;
         border-radius: 10px;
-        background: #eff6ff;
+        background: rgba(59, 130, 246, 0.16);
         color: #173F70;
         display: flex;
         align-items: center;
@@ -51,12 +51,12 @@
 
     .setting-title h3 {
         font-size: 16px;
-        color: #1e293b;
+        color: #f1f5f9;
     }
 
     .setting-desc {
         font-size: 12.5px;
-        color: #64748b;
+        color: #94a3b8;
         margin-bottom: 22px;
         line-height: 1.6;
     }
@@ -80,13 +80,13 @@
     .form-group label {
         font-size: 13px;
         font-weight: 600;
-        color: #334155;
+        color: #cbd5e1;
     }
 
     .form-group input {
         width: 100%;
         padding: 11px 13px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 9px;
         font: inherit;
         font-size: 13.5px;
@@ -124,11 +124,11 @@
     }
 
     .info-box {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #16223b;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 10px;
         padding: 14px 16px;
-        color: #64748b;
+        color: #94a3b8;
         font-size: 12.5px;
         line-height: 1.6;
     }
@@ -155,7 +155,6 @@
 <div class="settings-page">
     <div class="page-heading">
         <h2>Pengaturan</h2>
-        <p>Atur keamanan akun dan preferensi yang berkaitan dengan penggunaan sistem.</p>
     </div>
 
     <div class="setting-card">
@@ -169,7 +168,6 @@
             </div>
             <h3>Ubah Password</h3>
         </div>
-        <p class="setting-desc">Gunakan password yang kuat dan jangan membagikannya kepada orang lain.</p>
 
         <form action="<?= site_url('mahasiswa/pengaturan/password') ?>" method="post">
             <?= csrf_field() ?>

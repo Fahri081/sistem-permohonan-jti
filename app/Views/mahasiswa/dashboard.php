@@ -220,8 +220,8 @@
         border: none;
         border-radius: 11px;
 
-        background: #ffffff;
-        color: #142E52;
+        background: #0f172a;
+        color: #f1f5f9;
 
         font-size: 11.5px;
         font-weight: 800;
@@ -238,8 +238,8 @@
     }
 
     .dash-primary-btn:hover {
-        background: #f6f9ff;
-        color: #142E52;
+        background: #16223b;
+        color: #f1f5f9;
 
         transform: translateY(-1px);
 
@@ -267,10 +267,10 @@
 
         padding: 18px;
 
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 16px;
 
-        background: #ffffff;
+        background: #0f172a;
 
         box-shadow:
             0 4px 15px rgba(20,46,82,.045);
@@ -325,7 +325,7 @@
     }
 
     .dash-stat-label {
-        color: #667085;
+        color: #94a3b8;
         font-size: 10.5px;
         font-weight: 700;
         line-height: 1.4;
@@ -342,29 +342,29 @@
 
         border-radius: 11px;
 
-        background: #eaf1ff;
+        background: rgba(59, 130, 246, 0.16);
         color: #2563eb;
     }
 
     .dash-stat.diproses .dash-stat-icon {
-        background: #eeecff;
-        color: #4f46e5;
+        background: rgba(99, 102, 241, 0.16);
+        color: #818cf8;
     }
 
     .dash-stat.diajukan .dash-stat-icon {
-        background: #e7f6fe;
-        color: #0284c7;
+        background: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
     }
 
     .dash-stat.siap .dash-stat-icon {
-        background: #e8f8f2;
-        color: #059669;
+        background: rgba(16, 185, 129, 0.16);
+        color: #34d399;
     }
 
     .dash-stat-value {
         margin-top: 18px;
 
-        color: #172033;
+        color: #f1f5f9;
 
         font-size: 29px;
         font-weight: 800;
@@ -376,7 +376,7 @@
     .dash-stat-caption {
         margin-top: 7px;
 
-        color: #98a2b3;
+        color: #94a3b8;
 
         font-size: 9.5px;
         font-weight: 500;
@@ -401,11 +401,11 @@
         overflow: hidden;
 
         border:
-            1px solid #e2e8f0;
+            1px solid rgba(148, 163, 184, 0.14);
 
         border-radius: 16px;
 
-        background: #ffffff;
+        background: #0f172a;
 
         box-shadow:
             0 4px 15px rgba(20,46,82,.045);
@@ -421,7 +421,7 @@
 
         padding: 17px 19px;
 
-        border-bottom: 1px solid #edf1f6;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .dash-section-title-wrap {
@@ -445,7 +445,7 @@
     }
 
     .dash-section-title {
-        color: #172033;
+        color: #f1f5f9;
         font-size: 14px;
         font-weight: 800;
     }
@@ -453,7 +453,7 @@
     .dash-section-subtitle {
         margin-top: 3px;
 
-        color: #98a2b3;
+        color: #94a3b8;
 
         font-size: 9.5px;
         line-height: 1.4;
@@ -474,7 +474,7 @@
     }
 
     .dash-view-all:hover {
-        color: #1d4ed8;
+        color: #60a5fa;
     }
 
     /* =========================================================
@@ -497,11 +497,11 @@
     .dash-table th {
         padding: 11px 17px;
 
-        background: #f8faff;
+        background: #16223b;
 
-        border-bottom: 1px solid #edf1f6;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 
-        color: #7b8799;
+        color: #94a3b8;
 
         font-size: 9px;
         font-weight: 800;
@@ -516,9 +516,9 @@
     .dash-table td {
         padding: 14px 17px;
 
-        border-bottom: 1px solid #f0f3f7;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 
-        color: #344054;
+        color: #cbd5e1;
 
         font-size: 10.5px;
         line-height: 1.45;
@@ -531,7 +531,7 @@
     }
 
     .dash-table tbody tr:hover {
-        background: #fbfdff;
+        background: #16223b;
     }
 
     .dash-table tbody tr:last-child td {
@@ -539,21 +539,21 @@
     }
 
     .request-id {
-        color: #142E52;
+        color: #f1f5f9;
         font-size: 10.5px;
         font-weight: 800;
         white-space: nowrap;
     }
 
     .request-date {
-        color: #7b8799;
+        color: #94a3b8;
         white-space: nowrap;
     }
 
     .request-purpose {
         max-width: 170px;
 
-        color: #172033;
+        color: #f1f5f9;
         font-weight: 700;
 
         white-space: normal;
@@ -562,7 +562,7 @@
     .request-need {
         max-width: 270px;
 
-        color: #667085;
+        color: #94a3b8;
         line-height: 1.5;
 
         white-space: normal;
@@ -595,28 +595,28 @@
     }
 
     .status-diajukan {
-        background: #eaf1ff;
+        background: rgba(59, 130, 246, 0.16);
         color: #2563eb;
     }
 
     .status-diproses {
-        background: #eeecff;
-        color: #4f46e5;
+        background: rgba(99, 102, 241, 0.16);
+        color: #818cf8;
     }
 
     .status-ditolak {
-        background: #ffebeb;
-        color: #dc2626;
+        background: rgba(239, 68, 68, 0.16);
+        color: #f87171;
     }
 
     .status-selesai {
-        background: #e8f8f2;
-        color: #059669;
+        background: rgba(16, 185, 129, 0.16);
+        color: #34d399;
     }
 
     .status-diambil {
-        background: #eef0ff;
-        color: #4F46E5;
+        background: rgba(99, 102, 241, 0.16);
+        color: #818cf8;
     }
 
     .request-action {
@@ -631,8 +631,8 @@
         border: 1px solid #dce5f1;
         border-radius: 8px;
 
-        background: #ffffff;
-        color: #475467;
+        background: #0f172a;
+        color: #cbd5e1;
 
         font-size: 9.5px;
         font-weight: 800;
@@ -646,9 +646,9 @@
     }
 
     .request-action:hover {
-        color: #1d4ed8;
-        border-color: #C8D6F2;
-        background: #f5f8ff;
+        color: #60a5fa;
+        border-color: rgba(148, 163, 184, 0.14);
+        background: #16223b;
     }
 
     /* =========================================================
@@ -673,12 +673,12 @@
 
         border-radius: 16px;
 
-        background: #f1f5fb;
+        background: #16223b;
         color: #9aa8bb;
     }
 
     .dash-empty h3 {
-        color: #344054;
+        color: #cbd5e1;
         font-size: 13px;
         font-weight: 800;
     }
@@ -687,7 +687,7 @@
         max-width: 390px;
         margin: 6px auto 0;
 
-        color: #98a2b3;
+        color: #94a3b8;
 
         font-size: 10.5px;
         line-height: 1.6;
@@ -735,7 +735,7 @@
     }
 
     .dash-side-title {
-        color: #172033;
+        color: #f1f5f9;
         font-size: 13px;
         font-weight: 800;
     }
@@ -743,7 +743,7 @@
     .dash-side-description {
         margin-top: 4px;
 
-        color: #98a2b3;
+        color: #94a3b8;
 
         font-size: 9.5px;
         line-height: 1.5;
@@ -764,10 +764,10 @@
 
         padding: 10px 11px;
 
-        border: 1px solid #edf1f6;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 10px;
 
-        background: #fbfcfe;
+        background: #16223b;
     }
 
     .summary-left {
@@ -794,13 +794,13 @@
     }
 
     .summary-label {
-        color: #667085;
+        color: #94a3b8;
         font-size: 10px;
         font-weight: 600;
     }
 
     .summary-value {
-        color: #172033;
+        color: #f1f5f9;
         font-size: 12px;
         font-weight: 800;
     }
@@ -831,7 +831,7 @@
         border: 1px solid #dce7fa;
         border-radius: 11px;
 
-        background: #ffffff;
+        background: #0f172a;
 
         text-decoration: none;
 
@@ -861,19 +861,19 @@
 
         border-radius: 9px;
 
-        background: #eaf1ff;
+        background: rgba(59, 130, 246, 0.16);
         color: #2563eb;
     }
 
     .quick-action-title {
-        color: #172033;
+        color: #f1f5f9;
         font-size: 10.5px;
         font-weight: 800;
     }
 
     .quick-action-text {
         margin-top: 2px;
-        color: #98a2b3;
+        color: #94a3b8;
         font-size: 9px;
         line-height: 1.4;
     }
@@ -979,10 +979,6 @@
 
         <div class="dash-hero-content">
 
-            <div class="dash-eyebrow">
-                <span class="dash-eyebrow-dot"></span>
-                JTI Academic Services
-            </div>
 
             <h1>
                 Selamat datang, <?= esc($firstName) ?> 👋
@@ -1044,9 +1040,6 @@
                 <?= esc($totalPermohonan) ?>
             </div>
 
-            <div class="dash-stat-caption">
-                Semua pengajuanmu
-            </div>
 
         </div>
 
@@ -1072,9 +1065,6 @@
                 <?= esc($totalDiajukanValue) ?>
             </div>
 
-            <div class="dash-stat-caption">
-                Status Diajukan
-            </div>
 
         </div>
 
@@ -1107,9 +1097,6 @@
                 <?= esc($totalDiprosesValue) ?>
             </div>
 
-            <div class="dash-stat-caption">
-                Dalam proses admin
-            </div>
 
         </div>
 
@@ -1137,9 +1124,6 @@
                 <?= esc($totalSiapDiambilValue) ?>
             </div>
 
-            <div class="dash-stat-caption">
-                Selesai / siap diambil
-            </div>
 
         </div>
 
@@ -1166,9 +1150,6 @@
                             Permohonan Terbaru
                         </div>
 
-                        <div class="dash-section-subtitle">
-                            Enam pengajuan terakhir yang tercatat di sistem
-                        </div>
                     </div>
 
                 </div>
@@ -1323,7 +1304,7 @@
                                     <?php else: ?>
 
                                         <span
-                                            style="color:#98a2b3;font-size:10px;"
+                                            style="color:#94a3b8;font-size:10px;"
                                         >
                                             -
                                         </span>
@@ -1401,9 +1382,6 @@
                     Ringkasan Status
                 </div>
 
-                <div class="dash-side-description">
-                    Gambaran cepat posisi pengajuanmu saat ini.
-                </div>
 
                 <div class="summary-list">
 
@@ -1466,9 +1444,6 @@
                     Akses Cepat
                 </div>
 
-                <div class="dash-side-description">
-                    Menu yang paling sering digunakan.
-                </div>
 
                 <a
                     href="<?= site_url('mahasiswa/permohonan/create') ?>"
@@ -1497,7 +1472,7 @@
 
                     </div>
 
-                    <span style="margin-left:auto;color:#98a2b3;font-size:12px;">
+                    <span style="margin-left:auto;color:#94a3b8;font-size:12px;">
                         →
                     </span>
 
@@ -1510,7 +1485,7 @@
 
                     <div
                         class="quick-action-icon"
-                        style="background:#eeecff;color:#4f46e5;"
+                        style="background:rgba(99, 102, 241, 0.16);color:#818cf8;"
                     >
 
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1532,7 +1507,7 @@
 
                     </div>
 
-                    <span style="margin-left:auto;color:#98a2b3;font-size:12px;">
+                    <span style="margin-left:auto;color:#94a3b8;font-size:12px;">
                         →
                     </span>
 

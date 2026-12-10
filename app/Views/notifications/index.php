@@ -3,11 +3,11 @@
 
     $layout = in_array(
         $role,
-        ['admin', 'super_admin', 'sekjur', 'kajur', 'kps'],
+        ['sekjur', 'kajur', 'kps_sib', 'kps_ti'],
         true
     )
-        ? 'admin/layout'
-        : 'mahasiswa/layout';
+        ? 'pimpinan/layout'
+        : (in_array($role, ['admin', 'super_admin'], true) ? 'admin/layout' : 'mahasiswa/layout');
 ?>
 
 <?= $this->extend($layout) ?>
@@ -35,7 +35,7 @@
 
     .notifications-header-left h1 {
         margin: 0 0 5px;
-        color: #1e293b;
+        color: #f1f5f9;
         font-size: 24px;
         font-weight: 800;
         letter-spacing: -0.3px;
@@ -43,7 +43,7 @@
 
     .notifications-header-left p {
         margin: 0;
-        color: #64748b;
+        color: #94a3b8;
         font-size: 13px;
         line-height: 1.5;
     }
@@ -60,8 +60,8 @@
         border: 1px solid #dbe5f0;
         border-radius: 9px;
 
-        background: #ffffff;
-        color: #1d4e8c;
+        background: #0f172a;
+        color: #60a5fa;
 
         font-size: 12px;
         font-weight: 700;
@@ -75,7 +75,7 @@
     }
 
     .notifications-mark-all:hover {
-        background: #f0f7ff;
+        background: rgba(59, 130, 246, 0.16);
         border-color: #bfd3ec;
     }
 
@@ -105,10 +105,10 @@
 
         padding: 18px 20px;
 
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
 
-        background: #ffffff;
+        background: #0f172a;
 
         text-decoration: none;
 
@@ -122,15 +122,15 @@
     }
 
     .notification-card:hover {
-        border-color: #cbd9ea;
-        background: #fbfdff;
+        border-color: rgba(148, 163, 184, 0.14);
+        background: #16223b;
         transform: translateY(-1px);
         box-shadow: 0 6px 18px rgba(15, 23, 42, .06);
     }
 
     .notification-card.unread {
         border-color: #cfe0f5;
-        background: #f8fbff;
+        background: #16223b;
     }
 
 
@@ -148,8 +148,8 @@
         align-items: center;
         justify-content: center;
 
-        background: #eef4ff;
-        color: #1d4e8c;
+        background: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
 
         margin-top: 1px;
     }
@@ -175,7 +175,7 @@
 
         margin-bottom: 5px;
 
-        color: #1e293b;
+        color: #f1f5f9;
         font-size: 13.5px;
         font-weight: 800;
         line-height: 1.4;
@@ -184,7 +184,7 @@
     .notification-card-message {
         margin: 0 0 7px;
 
-        color: #64748b;
+        color: #94a3b8;
         font-size: 12.5px;
         line-height: 1.55;
     }
@@ -209,8 +209,8 @@
 
         border-radius: 999px;
 
-        background: #e0f2fe;
-        color: #0284c7;
+        background: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
 
         font-size: 9.5px;
         font-weight: 800;
@@ -242,10 +242,10 @@
 
         text-align: center;
 
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
 
-        background: #ffffff;
+        background: #0f172a;
     }
 
     .notifications-empty-icon {
@@ -260,8 +260,8 @@
 
         border-radius: 16px;
 
-        background: #eef4ff;
-        color: #1d4e8c;
+        background: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
     }
 
     .notifications-empty-icon svg {
@@ -272,7 +272,7 @@
     .notifications-empty h3 {
         margin: 0 0 5px;
 
-        color: #1e293b;
+        color: #f1f5f9;
         font-size: 15px;
         font-weight: 800;
     }
@@ -368,9 +368,6 @@
                 Notifikasi
             </h1>
 
-            <p>
-                Informasi terbaru mengenai permohonan Anda.
-            </p>
 
         </div>
 
@@ -412,9 +409,6 @@
                 Belum ada notifikasi
             </h3>
 
-            <p>
-                Notifikasi baru akan muncul di sini.
-            </p>
 
         </div>
 

@@ -21,7 +21,6 @@
         </div>
 
         <h1 class="auth-title">Buat Akun Mahasiswa</h1>
-        <p class="auth-sub">Lengkapi data di bawah ini untuk mendaftar.</p>
 
         <?php if (session()->getFlashdata('error')): ?>
             <div class="alert alert-error">

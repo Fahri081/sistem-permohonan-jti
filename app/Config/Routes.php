@@ -209,16 +209,16 @@ $routes->group(
 
 $routes->group(
     'admin',
-    ['filter' => 'role:admin,super_admin,sekjur,kajur,kps'],
+    ['filter' => 'role:admin,super_admin'],
     static function (RouteCollection $routes) {
 
-        // Dashboard Admin / Pimpinan
+        // Dashboard Administrator
         $routes->get(
             '/',
             'Admin::index'
         );
 
-        // Semua Permohonan (dapat dilihat admin, super_admin, sekjur, kajur, kps)
+        // Semua Permohonan
         $routes->get(
             'permohonan',
             'Admin::all'
@@ -230,7 +230,7 @@ $routes->group(
             'Admin::show/$1'
         );
 
-        // Foto bukti privat: admin, super admin, sekjur, kajur, kps.
+        // Foto bukti privat: admin dan super admin.
         $routes->get(
             'permohonan/(:num)/bukti-fisik/(:segment)',
             'PrivateEvidence::adminBuktiFisik/$1/$2'
@@ -241,7 +241,7 @@ $routes->group(
             'PrivateEvidence::adminBuktiPengambilan/$1/$2'
         );
 
-        // Komentar permohonan (admin, super_admin, sekjur, kajur, kps)
+        // Komentar permohonan
         $routes->post(
             'permohonan/(:num)/komentar',
             'Admin::postKomentar/$1'
@@ -350,6 +350,24 @@ $routes->group(
     }
 );
 
+/*
+|--------------------------------------------------------------------------
+| PIMPINAN
+|--------------------------------------------------------------------------
+*/
+
+$routes->group(
+    'pimpinan',
+    ['filter' => 'role:sekjur,kajur,kps_sib,kps_ti'],
+    static function (RouteCollection $routes) {
+        $routes->get('/', 'Pimpinan::index');
+        $routes->get('permohonan', 'Pimpinan::index');
+        $routes->get('permohonan/(:num)', 'Pimpinan::show/$1');
+        $routes->post('permohonan/(:num)/komentar', 'Pimpinan::postKomentar/$1');
+        $routes->get('permohonan/(:num)/bukti-fisik/(:segment)', 'PrivateEvidence::pimpinanBuktiFisik/$1/$2');
+        $routes->get('permohonan/(:num)/bukti-pengambilan/(:segment)', 'PrivateEvidence::pimpinanBuktiPengambilan/$1/$2');
+    }
+);
 
 /*
 |--------------------------------------------------------------------------
@@ -361,26 +379,26 @@ $routes->group(
 $routes->get(
     'notifications',
     'Notification::index',
-    ['filter' => 'role:mahasiswa,admin,super_admin,sekjur,kajur,kps']
+    ['filter' => 'role:mahasiswa,admin,super_admin,sekjur,kajur,kps_sib,kps_ti']
 );
 
 // Polling push notifikasi secara live
 $routes->get(
     'notifications/poll',
     'Notification::poll',
-    ['filter' => 'role:mahasiswa,admin,super_admin,sekjur,kajur,kps']
+    ['filter' => 'role:mahasiswa,admin,super_admin,sekjur,kajur,kps_sib,kps_ti']
 );
 
 // Tandai satu notifikasi sudah dibaca (POST + CSRF)
 $routes->post(
     'notifications/read/(:num)',
     'Notification::read/$1',
-    ['filter' => 'role:mahasiswa,admin,super_admin,sekjur,kajur,kps']
+    ['filter' => 'role:mahasiswa,admin,super_admin,sekjur,kajur,kps_sib,kps_ti']
 );
 
 // Tandai semua notifikasi sudah dibaca (POST + CSRF)
 $routes->post(
     'notifications/read-all',
     'Notification::readAll',
-    ['filter' => 'role:mahasiswa,admin,super_admin,sekjur,kajur,kps']
+    ['filter' => 'role:mahasiswa,admin,super_admin,sekjur,kajur,kps_sib,kps_ti']
 );

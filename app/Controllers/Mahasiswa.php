@@ -7,7 +7,6 @@ use App\Libraries\NotificationService;
 use App\Libraries\TransaksiService;
 use App\Models\BuktiFisikPermohonanModel;
 use App\Models\BuktiPengambilanPermohonanModel;
-use App\Models\KlasifikasiModel;
 use App\Models\KomentarPermohonanModel;
 use App\Models\PermohonanModel;
 use App\Models\TujuanModel;
@@ -241,11 +240,6 @@ class Mahasiswa extends Controller
             $data['tujuan'][] = $row;
         }
 
-        $data['klasifikasi'] = (new KlasifikasiModel())
-            ->where('is_active', 1)
-            ->orderBy('id_klasifikasi', 'ASC')
-            ->findAll();
-
         // Ambil data notifikasi agar icon/badge
         // notifikasi tetap muncul di halaman Ajukan Permohonan.
         $data = array_merge(
@@ -297,15 +291,11 @@ class Mahasiswa extends Controller
         $idTujuan = (int) $this->request
             ->getPost('id_tujuan');
 
-        $idKlasifikasi = (int) $this->request
-            ->getPost('id_klasifikasi');
-
         /*
          * Validasi data utama
          */
         if (
             $idTujuan <= 0 ||
-            $idKlasifikasi <= 0 ||
             $keperluan === ''
         ) {
             return redirect()
@@ -313,12 +303,12 @@ class Mahasiswa extends Controller
                 ->withInput()
                 ->with(
                     'error',
-                    'Tujuan, klasifikasi, dan keperluan wajib diisi.'
+                    'Tujuan dan keperluan wajib diisi.'
                 );
         }
 
         /*
-         * Pastikan tujuan dan klasifikasi benar-benar ada
+         * Pastikan tujuan benar-benar ada
          */
         $tujuanModel = new TujuanModel();
         $tujuanRow = $tujuanModel->find($idTujuan);
@@ -330,22 +320,6 @@ class Mahasiswa extends Controller
                 ->with(
                     'error',
                     'Tujuan permohonan tidak valid.'
-                );
-        }
-
-        $klasifikasiModel = new KlasifikasiModel();
-        $klasifikasiRow = $klasifikasiModel
-            ->where('id_klasifikasi', $idKlasifikasi)
-            ->where('is_active', 1)
-            ->first();
-
-        if (!$klasifikasiRow) {
-            return redirect()
-                ->back()
-                ->withInput()
-                ->with(
-                    'error',
-                    'Klasifikasi permohonan tidak valid atau sudah dinonaktifkan.'
                 );
         }
 
@@ -480,7 +454,7 @@ class Mahasiswa extends Controller
                 [
                     'id_user'        => $userId,
                     'id_tujuan'      => $idTujuan,
-                    'id_klasifikasi' => $idKlasifikasi,
+                    'id_klasifikasi' => null,
                     'id_status'      => 1,
                     'loop_ke'        => 1,
                     'keperluan'      => $keperluan,
@@ -644,7 +618,7 @@ class Mahasiswa extends Controller
             (int) $idPermohonan,
             $namaMahasiswa,
             $nimMahasiswa,
-            (string) ($klasifikasiRow['nama_klasifikasi'] ?? '-'),
+            '-',
             (string) ($tujuanRow['nama_tujuan'] ?? '-'),
             $keperluan
         );

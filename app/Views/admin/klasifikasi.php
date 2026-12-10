@@ -22,29 +22,29 @@ $totalNonaktif = $totalKlasifikasi - $totalAktif;
     }
     .klas-kicker { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin-bottom: 6px; }
     .klas-hero h1 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -.025em; }
-    .klas-hero p { margin: 6px 0 0; font-size: 13px; color: rgba(255,255,255,.84); max-width: 620px; }
+    .klas-hero p { margin: 6px 0 0; font-size: 13px; color: rgba(15, 23, 42, .84); max-width: 620px; }
     .klas-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .klas-stat {
-        background: #fff; border: 1px solid #E2E8F0; border-radius: 15px; padding: 18px;
+        background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 15px; padding: 18px;
         box-shadow: 0 6px 20px rgba(15,23,42,.04);
     }
-    .klas-stat span { display: block; font-size: 11.5px; font-weight: 700; color: #667085; }
-    .klas-stat strong { display: block; margin-top: 7px; font-size: 26px; font-weight: 800; color: #142E52; }
+    .klas-stat span { display: block; font-size: 11.5px; font-weight: 700; color: #94a3b8; }
+    .klas-stat strong { display: block; margin-top: 7px; font-size: 26px; font-weight: 800; color: #f1f5f9; }
     .klas-grid { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 18px; align-items: start; }
     .klas-card {
-        background: #fff; border: 1px solid #E2E8F0; border-radius: 16px;
+        background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 16px;
         box-shadow: 0 8px 24px rgba(15,23,42,.04); overflow: hidden;
     }
-    .klas-card-head { padding: 18px 20px; border-bottom: 1px solid #EEF2F7; }
-    .klas-card-head h2 { margin: 0; font-size: 16px; font-weight: 800; color: #172033; }
-    .klas-card-head p { margin: 4px 0 0; font-size: 12px; color: #667085; }
+    .klas-card-head { padding: 18px 20px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
+    .klas-card-head h2 { margin: 0; font-size: 16px; font-weight: 800; color: #f1f5f9; }
+    .klas-card-head p { margin: 4px 0 0; font-size: 12px; color: #94a3b8; }
     .klas-form { padding: 20px; display: grid; gap: 14px; }
-    .klas-field label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 800; color: #475467; text-transform: uppercase; letter-spacing: .04em; }
+    .klas-field label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 800; color: #cbd5e1; text-transform: uppercase; letter-spacing: .04em; }
     .klas-field input, .klas-field textarea {
-        width: 100%; border: 1px solid #D6DEEA; border-radius: 10px; padding: 10px 12px;
-        font-size: 13px; color: #172033; background: #FAFBFD; outline: none;
+        width: 100%; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 10px; padding: 10px 12px;
+        font-size: 13px; color: #f1f5f9; background: #16223b; outline: none;
     }
-    .klas-field input:focus, .klas-field textarea:focus { border-color: #2563EB; background: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,.08); }
+    .klas-field input:focus, .klas-field textarea:focus { border-color: #2563EB; background: #0f172a; box-shadow: 0 0 0 3px rgba(37,99,235,.08); }
     .klas-btn {
         border: 0; border-radius: 10px; padding: 11px 16px; font-size: 13px; font-weight: 800;
         cursor: pointer; background: linear-gradient(135deg, #2563EB, #4F46E5); color: #fff;
@@ -53,32 +53,32 @@ $totalNonaktif = $totalKlasifikasi - $totalAktif;
     .klas-table-wrap { overflow-x: auto; }
     .klas-table { width: 100%; border-collapse: collapse; min-width: 680px; }
     .klas-table th {
-        padding: 12px 16px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0;
-        font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #64748B; text-align: left;
+        padding: 12px 16px; background: #16223b; border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #94a3b8; text-align: left;
     }
-    .klas-table td { padding: 14px 16px; border-bottom: 1px solid #EEF2F7; font-size: 13px; vertical-align: middle; }
-    .klas-code { display: inline-block; padding: 4px 8px; border-radius: 7px; background: #EAF1FF; color: #1D4ED8; font-weight: 800; font-size: 11px; }
+    .klas-table td { padding: 14px 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); font-size: 13px; vertical-align: middle; }
+    .klas-code { display: inline-block; padding: 4px 8px; border-radius: 7px; background: rgba(59, 130, 246, 0.16); color: #60a5fa; font-weight: 800; font-size: 11px; }
     .klas-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .klas-badge.active { background: #ECFDF5; color: #047857; }
-    .klas-badge.inactive { background: #FEF2F2; color: #B91C1C; }
+    .klas-badge.active { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .klas-badge.inactive { background: rgba(239, 68, 68, 0.16); color: #f87171; }
     .klas-actions { display: flex; align-items: center; gap: 6px; }
     .klas-icon-btn {
-        width: 34px; height: 34px; border-radius: 9px; border: 1px solid #DCE6F5; background: #EEF6FF;
+        width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(148, 163, 184, 0.14); background: #16223b;
         color: #2563EB; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .klas-icon-btn:hover { background: #DBEAFE; }
-    .klas-icon-btn.toggle { background: #FFF7ED; border-color: #FED7AA; color: #C2410C; }
-    .klas-icon-btn.toggle-on { background: #ECFDF5; border-color: #A7F3D0; color: #047857; }
+    .klas-icon-btn.toggle { background: rgba(245, 158, 11, 0.16); border-color: rgba(148, 163, 184, 0.14); color: #fbbf24; }
+    .klas-icon-btn.toggle-on { background: rgba(16, 185, 129, 0.16); border-color: #A7F3D0; color: #34d399; }
     .klas-alert { padding: 12px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; }
-    .klas-alert.success { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
-    .klas-alert.error { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .klas-alert.success { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid #A7F3D0; }
+    .klas-alert.error { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(148, 163, 184, 0.14); }
     .klas-modal {
         position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none;
         align-items: center; justify-content: center; padding: 20px; z-index: 2000;
     }
     .klas-modal.open { display: flex; }
     .klas-modal-box {
-        width: min(460px, 100%); background: #fff; border-radius: 16px; padding: 22px;
+        width: min(460px, 100%); background: #0f172a; border-radius: 16px; padding: 22px;
         box-shadow: 0 24px 60px rgba(15,23,42,.2);
     }
     @media (max-width: 960px) { .klas-grid { grid-template-columns: 1fr; } }
@@ -88,9 +88,7 @@ $totalNonaktif = $totalKlasifikasi - $totalAktif;
 <div class="klas-page">
     <section class="klas-hero">
         <div>
-            <div class="klas-kicker">Master Data Layanan</div>
             <h1>Master Klasifikasi Permohonan</h1>
-            <p>Kelola kategori klasifikasi permohonan mahasiswa agar pengelompokan dan pencatatan histori laporan lebih terstruktur.</p>
         </div>
     </section>
 
@@ -120,7 +118,6 @@ $totalNonaktif = $totalKlasifikasi - $totalAktif;
         <section class="klas-card">
             <div class="klas-card-head">
                 <h2>Tambah Klasifikasi</h2>
-                <p>Buat kategori klasifikasi baru untuk form mahasiswa.</p>
             </div>
             <form method="post" action="<?= site_url('admin/klasifikasi') ?>" class="klas-form">
                 <?= csrf_field() ?>
@@ -146,7 +143,6 @@ $totalNonaktif = $totalKlasifikasi - $totalAktif;
         <section class="klas-card">
             <div class="klas-card-head">
                 <h2>Daftar Master Klasifikasi</h2>
-                <p>Aksi dan status berada di kolom kiri dengan ikon untuk akses cepat.</p>
             </div>
             <div class="klas-table-wrap">
                 <table class="klas-table">
@@ -162,7 +158,7 @@ $totalNonaktif = $totalKlasifikasi - $totalAktif;
                     <tbody>
                         <?php if (empty($rows)): ?>
                             <tr>
-                                <td colspan="5" style="text-align:center;color:#64748b;padding:28px;">Belum ada data klasifikasi.</td>
+                                <td colspan="5" style="text-align:center;color:#94a3b8;padding:28px;">Belum ada data klasifikasi.</td>
                             </tr>
                         <?php else: ?>
                             <?php foreach ($rows as $row): ?>
@@ -199,9 +195,9 @@ $totalNonaktif = $totalKlasifikasi - $totalAktif;
                                         <span class="klas-code"><?= esc($row['kode_klasifikasi'] ?: '-') ?></span>
                                     </td>
                                     <td>
-                                        <div style="font-weight:800;color:#172033;"><?= esc($row['nama_klasifikasi']) ?></div>
+                                        <div style="font-weight:800;color:#f1f5f9;"><?= esc($row['nama_klasifikasi']) ?></div>
                                         <?php if (! empty($row['keterangan'])): ?>
-                                            <div style="font-size:11.5px;color:#667085;margin-top:3px;"><?= esc($row['keterangan']) ?></div>
+                                            <div style="font-size:11.5px;color:#94a3b8;margin-top:3px;"><?= esc($row['keterangan']) ?></div>
                                         <?php endif; ?>
                                     </td>
                                     <td>
@@ -220,8 +216,8 @@ $totalNonaktif = $totalKlasifikasi - $totalAktif;
 <div class="klas-modal" id="editKlasModal">
     <div class="klas-modal-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-            <h3 style="margin:0;font-size:16px;font-weight:800;color:#142E52;">Edit Klasifikasi</h3>
-            <button type="button" onclick="closeEditKlasifikasi()" style="border:0;background:transparent;font-size:20px;cursor:pointer;color:#64748b;">&times;</button>
+            <h3 style="margin:0;font-size:16px;font-weight:800;color:#f1f5f9;">Edit Klasifikasi</h3>
+            <button type="button" onclick="closeEditKlasifikasi()" style="border:0;background:transparent;font-size:20px;cursor:pointer;color:#94a3b8;">&times;</button>
         </div>
         <form method="post" id="editKlasForm" class="klas-form" style="padding:0;">
             <?= csrf_field() ?>
@@ -238,7 +234,7 @@ $totalNonaktif = $totalKlasifikasi - $totalAktif;
                 <textarea id="edit_keterangan" name="keterangan" rows="3"></textarea>
             </div>
             <div style="display:flex;justify-content:flex-end;gap:8px;">
-                <button type="button" onclick="closeEditKlasifikasi()" style="padding:10px 14px;border:1px solid #D6DEEA;border-radius:10px;background:#fff;cursor:pointer;font-weight:700;">Batal</button>
+                <button type="button" onclick="closeEditKlasifikasi()" style="padding:10px 14px;border:1px solid rgba(148, 163, 184, 0.14);border-radius:10px;background:#0f172a;cursor:pointer;font-weight:700;">Batal</button>
                 <button type="submit" class="klas-btn">Simpan Perubahan</button>
             </div>
         </form>

@@ -10,7 +10,8 @@ $roleLabel = match ($role) {
     'admin'       => 'Admin Jurusan',
     'sekjur'      => 'Sekretaris Jurusan (Sekjur)',
     'kajur'       => 'Ketua Jurusan (Kajur)',
-    'kps'         => 'Ketua Program Studi (KPS)',
+    'kps_sib'     => 'Ketua Program Studi SIB (KPS SIB)',
+    'kps_ti'      => 'Ketua Program Studi TI (KPS TI)',
     default       => 'Mahasiswa',
 };
 ?>
@@ -29,7 +30,7 @@ $roleLabel = match ($role) {
         align-items: center;
         gap: 7px;
         margin-bottom: 12px;
-        color: #667085;
+        color: #94a3b8;
         font-size: 11px;
         text-decoration: none;
     }
@@ -40,7 +41,7 @@ $roleLabel = match ($role) {
 
     .edit-header h1 {
         margin: 0;
-        color: #142e52;
+        color: #f1f5f9;
         font-size: 28px;
         font-weight: 800;
         letter-spacing: -.025em;
@@ -48,34 +49,34 @@ $roleLabel = match ($role) {
 
     .edit-header p {
         margin: 6px 0 0;
-        color: #667085;
+        color: #94a3b8;
         font-size: 13px;
     }
 
     .edit-card {
         max-width: 850px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 15px;
-        background: #fff;
+        background: #0f172a;
         box-shadow: 0 10px 28px rgba(20, 46, 82, .07);
         overflow: hidden;
     }
 
     .edit-card-header {
         padding: 19px 22px;
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .edit-card-header h2 {
         margin: 0;
-        color: #172033;
+        color: #f1f5f9;
         font-size: 16px;
         font-weight: 800;
     }
 
     .edit-card-header p {
         margin: 5px 0 0;
-        color: #98a2b3;
+        color: #94a3b8;
         font-size: 11px;
     }
 
@@ -100,32 +101,32 @@ $roleLabel = match ($role) {
     }
 
     .form-label {
-        color: #344054;
+        color: #cbd5e1;
         font-size: 11px;
         font-weight: 800;
     }
 
     .form-label span {
-        color: #dc2626;
+        color: #f87171;
     }
 
     .form-control {
         width: 100%;
         min-height: 42px;
         padding: 0 12px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 9px;
         outline: none;
-        background: #fbfcfe;
-        color: #344054;
+        background: #16223b;
+        color: #cbd5e1;
         font-family: inherit;
         font-size: 12px;
         transition: .18s ease;
     }
 
     .form-control:focus {
-        border-color: #b6c8f5;
-        background: #fff;
+        border-color: rgba(148, 163, 184, 0.14);
+        background: #0f172a;
         box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
     }
 
@@ -134,7 +135,7 @@ $roleLabel = match ($role) {
     }
 
     .form-help {
-        color: #98a2b3;
+        color: #94a3b8;
         font-size: 10px;
         line-height: 1.5;
     }
@@ -145,9 +146,9 @@ $roleLabel = match ($role) {
         gap: 11px;
         padding: 12px 13px;
         margin-bottom: 22px;
-        border: 1px solid #dbe7ff;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 11px;
-        background: #f6f9ff;
+        background: #16223b;
     }
 
     .account-info-icon {
@@ -158,14 +159,14 @@ $roleLabel = match ($role) {
         align-items: center;
         justify-content: center;
         border-radius: 9px;
-        background: #eaf1ff;
+        background: rgba(59, 130, 246, 0.16);
         color: #2563eb;
         font-size: 13px;
     }
 
     .account-info-text strong {
         display: block;
-        color: #344054;
+        color: #cbd5e1;
         font-size: 11px;
         font-weight: 800;
     }
@@ -173,7 +174,7 @@ $roleLabel = match ($role) {
     .account-info-text span {
         display: block;
         margin-top: 3px;
-        color: #667085;
+        color: #94a3b8;
         font-size: 10px;
     }
 
@@ -184,7 +185,7 @@ $roleLabel = match ($role) {
         gap: 9px;
         margin-top: 24px;
         padding-top: 18px;
-        border-top: 1px solid #eef2f7;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .btn-secondary,
@@ -204,14 +205,14 @@ $roleLabel = match ($role) {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        border: 1px solid #e2e8f0;
-        background: #fff;
-        color: #475467;
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        background: #0f172a;
+        color: #cbd5e1;
     }
 
     .btn-secondary:hover {
-        border-color: #c8d6f2;
-        background: #f8faff;
+        border-color: rgba(148, 163, 184, 0.14);
+        background: #16223b;
         color: #2563eb;
     }
 
@@ -268,10 +269,6 @@ $roleLabel = match ($role) {
         </a>
 
         <h1>Edit User</h1>
-
-        <p>
-            Perbarui informasi akun pengguna JTI Signature.
-        </p>
 
     </div>
 
@@ -472,10 +469,17 @@ $roleLabel = match ($role) {
                         </option>
 
                         <option
-                            value="kps"
-                            <?= $role === 'kps' ? 'selected' : '' ?>
+                            value="kps_sib"
+                            <?= $role === 'kps_sib' ? 'selected' : '' ?>
                         >
-                            Ketua Program Studi (KPS)
+                            Ketua Program Studi SIB (KPS SIB)
+                        </option>
+
+                        <option
+                            value="kps_ti"
+                            <?= $role === 'kps_ti' ? 'selected' : '' ?>
+                        >
+                            Ketua Program Studi TI (KPS TI)
                         </option>
 
                     </select>

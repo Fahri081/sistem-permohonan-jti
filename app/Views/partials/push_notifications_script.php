@@ -26,8 +26,8 @@ if (! empty($notifications) && is_array($notifications)) {
         gap: 11px;
         padding: 13px 15px;
         border-radius: 14px;
-        background: #ffffff;
-        border: 1px solid #dbe5f5;
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         box-shadow: 0 18px 42px rgba(20, 46, 82, .18);
         animation: jtiToastSlideIn .22s ease-out;
     }
@@ -37,7 +37,7 @@ if (! empty($notifications) && is_array($notifications)) {
         height: 34px;
         flex: 0 0 34px;
         border-radius: 10px;
-        background: #eaf1ff;
+        background: rgba(59, 130, 246, 0.16);
         color: #2563eb;
         display: flex;
         align-items: center;
@@ -52,7 +52,7 @@ if (! empty($notifications) && is_array($notifications)) {
 
     .jti-push-toast-body strong {
         display: block;
-        color: #142e52;
+        color: #f1f5f9;
         font-size: 12px;
         font-weight: 800;
         margin-bottom: 3px;
@@ -60,7 +60,7 @@ if (! empty($notifications) && is_array($notifications)) {
 
     .jti-push-toast-body p {
         margin: 0;
-        color: #475467;
+        color: #cbd5e1;
         font-size: 11px;
         line-height: 1.45;
     }
@@ -94,16 +94,16 @@ if (! empty($notifications) && is_array($notifications)) {
         justify-content: space-between;
         gap: 8px;
         padding: 8px 16px;
-        background: #f8faff;
-        border-bottom: 1px solid #eef2f7;
+        background: #16223b;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
         font-size: 10.5px;
-        color: #475467;
+        color: #cbd5e1;
     }
 
     .jti-push-enable-btn {
-        border: 1px solid #cfe0ff;
-        background: #eaf1ff;
-        color: #1d4ed8;
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        background: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
         border-radius: 7px;
         padding: 4px 9px;
         font-size: 10px;

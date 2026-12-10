@@ -187,8 +187,8 @@
 
         border-radius: 10px;
 
-        background: #fff;
-        color: #142E52;
+        background: #0f172a;
+        color: #f1f5f9;
 
         font-size: 10.5px;
         font-weight: 800;
@@ -205,8 +205,8 @@
     }
 
     .requests-hero-action:hover {
-        background: #f7faff;
-        color: #142E52;
+        background: #16223b;
+        color: #f1f5f9;
         transform: translateY(-1px);
 
         box-shadow:
@@ -233,10 +233,10 @@
 
         padding: 14px;
 
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 13px;
 
-        background: #fff;
+        background: #0f172a;
 
         box-shadow:
             0 3px 12px rgba(20,46,82,.04);
@@ -252,7 +252,7 @@
     .summary-card-value {
         margin-top: 8px;
 
-        color: #172033;
+        color: #f1f5f9;
 
         font-size: 22px;
         font-weight: 800;
@@ -302,14 +302,14 @@
     }
 
     .requests-heading h2 {
-        color: #172033;
+        color: #f1f5f9;
         font-size: 15px;
         font-weight: 800;
     }
 
     .requests-heading p {
         margin-top: 3px;
-        color: #98a2b3;
+        color: #94a3b8;
         font-size: 9.5px;
         line-height: 1.5;
     }
@@ -324,9 +324,9 @@
         border: 1px solid #dce5f2;
         border-radius: 999px;
 
-        background: #fff;
+        background: #0f172a;
 
-        color: #667085;
+        color: #94a3b8;
 
         font-size: 9.5px;
         font-weight: 700;
@@ -345,11 +345,11 @@
         overflow: hidden;
 
         border:
-            1px solid #e2e8f0;
+            1px solid rgba(148, 163, 184, 0.14);
 
         border-radius: 16px;
 
-        background: #fff;
+        background: #0f172a;
 
         box-shadow:
             0 4px 15px rgba(20,46,82,.045);
@@ -380,7 +380,7 @@
 
         border-bottom: 1px solid #e6ebf2;
 
-        color: #7b8799;
+        color: #94a3b8;
 
         font-size: 9px;
         font-weight: 800;
@@ -394,9 +394,9 @@
     .requests-table td {
         padding: 14px 17px;
 
-        border-bottom: 1px solid #eef2f6;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 
-        color: #475467;
+        color: #cbd5e1;
 
         font-size: 10.5px;
         vertical-align: middle;
@@ -407,7 +407,7 @@
     }
 
     .requests-table tbody tr:hover {
-        background: #fbfdff;
+        background: #16223b;
     }
 
     .requests-table tbody tr:last-child td {
@@ -419,21 +419,21 @@
     ========================================================== */
 
     .request-code {
-        color: #142E52;
+        color: #f1f5f9;
         font-size: 10.5px;
         font-weight: 800;
         white-space: nowrap;
     }
 
     .request-date-cell {
-        color: #7b8799;
+        color: #94a3b8;
         white-space: nowrap;
     }
 
     .request-destination {
         max-width: 190px;
 
-        color: #172033;
+        color: #f1f5f9;
         font-weight: 700;
         line-height: 1.45;
     }
@@ -441,7 +441,7 @@
     .request-purpose {
         max-width: 300px;
 
-        color: #667085;
+        color: #94a3b8;
         line-height: 1.5;
     }
 
@@ -473,27 +473,27 @@
 
     .status-diajukan {
         color: #2563eb;
-        background: #eaf1ff;
+        background: rgba(59, 130, 246, 0.16);
     }
 
     .status-diproses {
-        color: #4f46e5;
-        background: #eeecff;
+        color: #818cf8;
+        background: rgba(99, 102, 241, 0.16);
     }
 
     .status-ditolak {
-        color: #dc2626;
-        background: #ffebeb;
+        color: #f87171;
+        background: rgba(239, 68, 68, 0.16);
     }
 
     .status-selesai {
-        color: #059669;
-        background: #e8f8f2;
+        color: #34d399;
+        background: rgba(16, 185, 129, 0.16);
     }
 
     .status-diambil {
         color: #6d28d9;
-        background: #f0ebff;
+        background: rgba(99, 102, 241, 0.16);
     }
 
     /* =========================================================
@@ -512,8 +512,8 @@
         border: 1px solid #dce5f2;
         border-radius: 8px;
 
-        background: #fff;
-        color: #475467;
+        background: #0f172a;
+        color: #cbd5e1;
 
         font-size: 9.5px;
         font-weight: 800;
@@ -527,9 +527,9 @@
     }
 
     .detail-btn:hover {
-        color: #1d4ed8;
-        border-color: #C8D6F2;
-        background: #f4f8ff;
+        color: #60a5fa;
+        border-color: rgba(148, 163, 184, 0.14);
+        background: #16223b;
     }
 
     /* =========================================================
@@ -560,11 +560,11 @@
                 #f1efff
             );
 
-        color: #667085;
+        color: #94a3b8;
     }
 
     .requests-empty h3 {
-        color: #344054;
+        color: #cbd5e1;
         font-size: 13px;
         font-weight: 800;
     }
@@ -574,7 +574,7 @@
 
         margin: 6px auto 0;
 
-        color: #98a2b3;
+        color: #94a3b8;
 
         font-size: 10px;
         line-height: 1.65;
@@ -674,11 +674,6 @@
     <section class="requests-hero">
 
         <div class="requests-hero-copy">
-
-            <div class="requests-kicker">
-                <span class="requests-kicker-dot"></span>
-                Riwayat Pengajuan
-            </div>
 
             <h1>
                 Permohonan Saya
@@ -918,7 +913,7 @@
 
                                 <?php else: ?>
 
-                                    <span style="color:#98a2b3;">-</span>
+                                    <span style="color:#94a3b8;">-</span>
 
                                 <?php endif; ?>
 
@@ -940,7 +935,7 @@
                                     <?= esc($requestCode) ?>
                                 </span>
                                 <?php if ($loopKe > 1): ?>
-                                    <div style="font-size:9px;font-weight:800;color:#4f46e5;margin-top:2px;">Loop #<?= $loopKe ?></div>
+                                    <div style="font-size:9px;font-weight:800;color:#818cf8;margin-top:2px;">Loop #<?= $loopKe ?></div>
                                 <?php endif; ?>
                             </td>
 

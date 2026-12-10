@@ -3,7 +3,6 @@
     <div class="side-heading">
         <div>
             <h2>Foto Bukti Pengumpulan</h2>
-            <p>Bukti penyerahan berkas fisik ke admin jurusan.</p>
         </div>
         <i class="fa-regular fa-images"></i>
     </div>
@@ -61,9 +60,9 @@
     position: relative;
     display: block;
     overflow: hidden;
-    border: 1px solid #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.14);
     border-radius: 10px;
-    background: #f8fafc;
+    background: #16223b;
     text-decoration: none;
 }
 .physical-proof-item img {
@@ -77,8 +76,8 @@
     padding: 7px 9px;
     font-size: 11px;
     font-weight: 700;
-    color: #334155;
-    background: #fff;
+    color: #cbd5e1;
+    background: #0f172a;
 }
 .physical-proof-item:hover img {
     opacity: .88;
@@ -86,7 +85,7 @@
 .physical-proof-count {
     margin-top: 10px;
     font-size: 12px;
-    color: #64748b;
+    color: #94a3b8;
 }
 @media (max-width: 480px) {
     .physical-proof-gallery { grid-template-columns: 1fr; }

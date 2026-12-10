@@ -14,11 +14,12 @@ if ($role === 'super_admin') {
     $roleLabel = 'Admin Jurusan';
     $roleClass = 'detail-role-admin';
     $roleIcon = 'fa-user-shield';
-} elseif (in_array($role, ['sekjur', 'kajur', 'kps'], true)) {
+} elseif (in_array($role, ['sekjur', 'kajur', 'kps_sib', 'kps_ti'], true)) {
     $roleLabel = match ($role) {
         'sekjur' => 'Sekretaris Jurusan (Sekjur)',
         'kajur'  => 'Ketua Jurusan (Kajur)',
-        default  => 'Ketua Program Studi (KPS)',
+        'kps_sib' => 'Ketua Program Studi SIB (KPS SIB)',
+        'kps_ti'  => 'Ketua Program Studi TI (KPS TI)',
     };
     $roleClass = 'detail-role-admin';
     $roleIcon = 'fa-user-tie';
@@ -52,7 +53,7 @@ $initial = $nama !== ''
         align-items: center;
         gap: 7px;
         margin-bottom: 12px;
-        color: #667085;
+        color: #94a3b8;
         font-size: 11px;
         text-decoration: none;
     }
@@ -63,7 +64,7 @@ $initial = $nama !== ''
 
     .detail-header h1 {
         margin: 0;
-        color: #142e52;
+        color: #f1f5f9;
         font-size: 28px;
         font-weight: 800;
         letter-spacing: -.025em;
@@ -71,7 +72,7 @@ $initial = $nama !== ''
 
     .detail-header p {
         margin: 6px 0 0;
-        color: #667085;
+        color: #94a3b8;
         font-size: 13px;
     }
 
@@ -84,9 +85,9 @@ $initial = $nama !== ''
 
     .profile-card,
     .info-card {
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 15px;
-        background: #fff;
+        background: #0f172a;
         box-shadow: 0 10px 28px rgba(20, 46, 82, .07);
     }
 
@@ -105,7 +106,7 @@ $initial = $nama !== ''
         align-items: center;
         justify-content: center;
         border-radius: 22px;
-        background: #eaf1ff;
+        background: rgba(59, 130, 246, 0.16);
         color: #2563eb;
         font-size: 27px;
         font-weight: 800;
@@ -113,14 +114,14 @@ $initial = $nama !== ''
 
     .profile-name {
         margin: 0;
-        color: #142e52;
+        color: #f1f5f9;
         font-size: 19px;
         font-weight: 800;
     }
 
     .profile-id {
         margin-top: 6px;
-        color: #98a2b3;
+        color: #94a3b8;
         font-size: 11px;
     }
 
@@ -139,24 +140,24 @@ $initial = $nama !== ''
     }
 
     .detail-role-mahasiswa {
-        background: #f2f4f7;
-        color: #667085;
+        background: #16223b;
+        color: #94a3b8;
     }
 
     .detail-role-admin {
-        background: #eaf1ff;
+        background: rgba(59, 130, 246, 0.16);
         color: #2563eb;
     }
 
     .detail-role-super {
-        background: #efedff;
-        color: #5b4bc4;
+        background: rgba(99, 102, 241, 0.16);
+        color: #a5b4fc;
     }
 
     .profile-divider {
         height: 1px;
         margin: 22px 0;
-        background: #eef2f7;
+        background: #16223b;
     }
 
     .profile-note {
@@ -164,7 +165,7 @@ $initial = $nama !== ''
     }
 
     .profile-note-label {
-        color: #98a2b3;
+        color: #94a3b8;
         font-size: 10px;
         font-weight: 700;
         text-transform: uppercase;
@@ -173,7 +174,7 @@ $initial = $nama !== ''
 
     .profile-note-text {
         margin-top: 6px;
-        color: #475467;
+        color: #cbd5e1;
         font-size: 11px;
         line-height: 1.6;
     }
@@ -182,19 +183,19 @@ $initial = $nama !== ''
 
     .info-card-header {
         padding: 18px 20px;
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .info-card-header h2 {
         margin: 0;
-        color: #172033;
+        color: #f1f5f9;
         font-size: 16px;
         font-weight: 800;
     }
 
     .info-card-header p {
         margin: 5px 0 0;
-        color: #98a2b3;
+        color: #94a3b8;
         font-size: 11px;
     }
 
@@ -207,7 +208,7 @@ $initial = $nama !== ''
         grid-template-columns: 180px minmax(0, 1fr);
         gap: 20px;
         padding: 16px 0;
-        border-bottom: 1px solid #eef2f7;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .info-row:last-child {
@@ -215,20 +216,20 @@ $initial = $nama !== ''
     }
 
     .info-label {
-        color: #667085;
+        color: #94a3b8;
         font-size: 11px;
         font-weight: 700;
     }
 
     .info-value {
-        color: #344054;
+        color: #cbd5e1;
         font-size: 12px;
         font-weight: 600;
         word-break: break-word;
     }
 
     .info-value.muted {
-        color: #98a2b3;
+        color: #94a3b8;
         font-weight: 500;
     }
 
@@ -244,10 +245,10 @@ $initial = $nama !== ''
         gap: 8px;
         min-height: 39px;
         padding: 0 14px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 9px;
-        background: #fff;
-        color: #475467;
+        background: #0f172a;
+        color: #cbd5e1;
         font-size: 12px;
         font-weight: 700;
         text-decoration: none;
@@ -255,8 +256,8 @@ $initial = $nama !== ''
     }
 
     .btn-back:hover {
-        border-color: #c8d6f2;
-        background: #f6f9ff;
+        border-color: rgba(148, 163, 184, 0.14);
+        background: #16223b;
         color: #2563eb;
     }
 
@@ -290,10 +291,6 @@ $initial = $nama !== ''
         </a>
 
         <h1>Detail User</h1>
-
-        <p>
-            Informasi lengkap akun pengguna JTI Signature.
-        </p>
 
     </div>
 
@@ -350,7 +347,7 @@ $initial = $nama !== ''
                         Pengguna memiliki akses Administrator
                         untuk mengelola permohonan jurusan.
 
-                    <?php elseif (in_array($role, ['sekjur', 'kajur', 'kps'], true)): ?>
+                    <?php elseif (in_array($role, ['sekjur', 'kajur', 'kps_sib', 'kps_ti'], true)): ?>
 
                         Pengguna memiliki akses pimpinan untuk melihat daftar permohonan, laporan, dan memberikan komentar.
 

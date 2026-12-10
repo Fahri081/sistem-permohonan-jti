@@ -58,8 +58,18 @@ class Notification extends BaseController
             (int) $userId
         );
 
-        if (!empty($notification['link'])) {
-            return redirect()->to($notification['link']);
+        if (! empty($notification['link'])) {
+            $link = ltrim((string) $notification['link'], '/');
+            $role = (string) $session->get('role');
+
+            if (
+                in_array($role, ['sekjur', 'kajur', 'kps_sib', 'kps_ti'], true)
+                && preg_match('~\Aadmin/permohonan(?:/|$)~', $link)
+            ) {
+                $link = 'pimpinan/' . substr($link, strlen('admin/'));
+            }
+
+            return redirect()->to(site_url($link));
         }
 
         return redirect()->to('/notifications');

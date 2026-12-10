@@ -18,14 +18,14 @@
     .detail-header-left h1 {
         font-size: 22px;
         font-weight: 700;
-        color: #1e293b;
+        color: #f1f5f9;
         letter-spacing: -0.3px;
         margin-bottom: 4px;
     }
 
     .detail-header-left p {
         font-size: 13.5px;
-        color: #64748b;
+        color: #94a3b8;
         font-weight: 500;
     }
 
@@ -41,27 +41,27 @@
     }
 
     .badge-diproses-lg {
-        background-color: #fef3c7;
-        color: #b45309;
-        border: 1px solid #fde68a;
+        background-color: rgba(245, 158, 11, 0.16);
+        color: #fbbf24;
+        border: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .badge-selesai-lg {
-        background-color: #d1fae5;
-        color: #047857;
+        background-color: rgba(16, 185, 129, 0.16);
+        color: #34d399;
         border: 1px solid #a7f3d0;
     }
 
     .badge-diajukan-lg {
-        background-color: #e0f2fe;
-        color: #0284c7;
+        background-color: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
         border: 1px solid #bae6fd;
     }
 
     .badge-ditolak-lg {
-        background-color: #fee2e2;
-        color: #b91c1c;
-        border: 1px solid #fecaca;
+        background-color: rgba(239, 68, 68, 0.16);
+        color: #f87171;
+        border: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     /* 2-COLUMN DETAIL LAYOUT */
@@ -74,8 +74,8 @@
 
     /* CARD STYLES */
     .detail-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
         padding: 24px 28px;
         box-shadow: 0 1px 3px rgba(0,0,0,0.02);
@@ -89,7 +89,7 @@
     .detail-card-title {
         font-size: 16px;
         font-weight: 700;
-        color: #1e293b;
+        color: #f1f5f9;
         margin-bottom: 20px;
     }
 
@@ -103,7 +103,7 @@
     .info-item-label {
         font-size: 11px;
         font-weight: 700;
-        color: #64748b;
+        color: #94a3b8;
         letter-spacing: 0.5px;
         text-transform: uppercase;
         margin-bottom: 6px;
@@ -111,7 +111,7 @@
 
     .info-item-value {
         font-size: 13.5px;
-        color: #1e293b;
+        color: #f1f5f9;
         font-weight: 500;
         line-height: 1.45;
     }
@@ -135,21 +135,21 @@
     .progress-bar-container {
         width: 100px;
         height: 6px;
-        background-color: #e2e8f0;
+        background-color: #16223b;
         border-radius: 999px;
         overflow: hidden;
     }
 
     .progress-bar-fill {
         height: 100%;
-        background-color: #133863;
+        background-color: #dbeafe;
         border-radius: 999px;
     }
 
     .progress-label {
         font-size: 12px;
         font-weight: 600;
-        color: #1e293b;
+        color: #f1f5f9;
     }
 
     /* BERKAS LIST */
@@ -160,18 +160,18 @@
     }
 
     .berkas-row-item {
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 10px;
         padding: 14px 18px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: #ffffff;
+        background: #0f172a;
         transition: border-color 0.15s;
     }
 
     .berkas-row-item:hover {
-        border-color: #cbd5e1;
+        border-color: rgba(148, 163, 184, 0.14);
     }
 
     .berkas-file-meta {
@@ -184,8 +184,8 @@
         width: 38px;
         height: 38px;
         border-radius: 8px;
-        background-color: #f1f5f9;
-        color: #475569;
+        background-color: #16223b;
+        color: #cbd5e1;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -195,13 +195,13 @@
     .berkas-file-name {
         font-size: 13.5px;
         font-weight: 600;
-        color: #1e293b;
+        color: #f1f5f9;
         margin-bottom: 2px;
     }
 
     .berkas-file-subtext {
         font-size: 11.5px;
-        color: #64748b;
+        color: #94a3b8;
     }
 
     /* STATUS PILL ON FILE */
@@ -216,23 +216,23 @@
     }
 
     .pill-selesai {
-        background-color: #d1fae5;
-        color: #047857;
+        background-color: rgba(16, 185, 129, 0.16);
+        color: #34d399;
     }
 
     .pill-diproses {
-        background-color: #fef3c7;
-        color: #b45309;
+        background-color: rgba(245, 158, 11, 0.16);
+        color: #fbbf24;
     }
 
     .pill-ditolak {
-        background-color: #fee2e2;
-        color: #b91c1c;
+        background-color: rgba(239, 68, 68, 0.16);
+        color: #f87171;
     }
 
     /* REJECTION ALERT CARD */
     .rejection-alert-card {
-        background-color: #fef2f2;
+        background-color: rgba(239, 68, 68, 0.16);
         border: 1px solid #fee2e2;
         border-radius: 12px;
         padding: 18px 22px;
@@ -243,7 +243,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        color: #991b1b;
+        color: #f87171;
         font-size: 13.5px;
         font-weight: 700;
         margin-bottom: 8px;
@@ -257,7 +257,7 @@
     }
 
     .btn-reupload {
-        background-color: #b91c1c;
+        background-color: #f87171;
         color: #ffffff;
         border: none;
         padding: 8px 16px;
@@ -273,14 +273,14 @@
     }
 
     .btn-reupload:hover {
-        background-color: #991b1b;
+        background-color: #f87171;
     }
 
 
     /* STATUS PROSES TIMELINE */
     .status-timeline-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
         padding: 24px 28px;
         box-shadow: 0 1px 3px rgba(0,0,0,0.02);
@@ -318,7 +318,7 @@
         top: 25px;
         bottom: 0;
         width: 2px;
-        background: #e2e8f0;
+        background: #16223b;
     }
 
     .status-step.completed:not(:last-child) .status-step-marker-wrap::after,
@@ -332,8 +332,8 @@
         width: 24px;
         height: 24px;
         border-radius: 50%;
-        border: 2px solid #cbd5e1;
-        background: #ffffff;
+        border: 2px solid rgba(148, 163, 184, 0.14);
+        background: #0f172a;
         color: #94a3b8;
         display: flex;
         align-items: center;
@@ -345,7 +345,7 @@
 
     .status-step.completed .status-step-marker,
     .status-step.current .status-step-marker {
-        border-color: #133863;
+        border-color: #dbeafe;
         background: #133863;
         color: #ffffff;
     }
@@ -361,13 +361,13 @@
     .status-step-title {
         font-size: 13px;
         font-weight: 700;
-        color: #64748b;
+        color: #94a3b8;
         line-height: 1.3;
     }
 
     .status-step.completed .status-step-title,
     .status-step.current .status-step-title {
-        color: #133863;
+        color: #dbeafe;
     }
 
     .status-step-description {
@@ -378,7 +378,7 @@
     }
 
     .status-step.current .status-step-description {
-        color: #64748b;
+        color: #94a3b8;
     }
 
     .status-current-badge {
@@ -387,8 +387,8 @@
         margin-left: 6px;
         padding: 2px 7px;
         border-radius: 999px;
-        background: #e0f2fe;
-        color: #0284c7;
+        background: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
         font-size: 10px;
         font-weight: 700;
         vertical-align: 1px;
@@ -396,8 +396,8 @@
 
     /* BUKTI FISIK RIGHT CARD */
     .bukti-fisik-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
         padding: 24px;
         box-shadow: 0 1px 3px rgba(0,0,0,0.02);
@@ -406,13 +406,13 @@
     .bukti-fisik-title {
         font-size: 16px;
         font-weight: 700;
-        color: #1e293b;
+        color: #f1f5f9;
         margin-bottom: 4px;
     }
 
     .bukti-fisik-subtext {
         font-size: 12px;
-        color: #64748b;
+        color: #94a3b8;
         line-height: 1.4;
         margin-bottom: 16px;
     }
@@ -420,7 +420,7 @@
     .bukti-fisik-img-wrapper {
         border-radius: 10px;
         overflow: hidden;
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         box-shadow: 0 2px 6px rgba(0,0,0,0.04);
         cursor: pointer;
         transition: transform 0.15s ease;
@@ -454,7 +454,7 @@
     }
 
     .modal-content {
-        background: #ffffff;
+        background: #0f172a;
         border-radius: 14px;
         max-width: 600px;
         width: 100%;
@@ -470,7 +470,7 @@
         background: none;
         border: none;
         font-size: 20px;
-        color: #64748b;
+        color: #94a3b8;
         cursor: pointer;
     }
 
@@ -485,9 +485,9 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        border: 1px solid #cbd5e1;
-        background: #ffffff;
-        color: #133863;
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        background: #0f172a;
+        color: #dbeafe;
         padding: 9px 14px;
         border-radius: 8px;
         font-size: 12.5px;
@@ -496,7 +496,7 @@
     }
 
     .btn-edit-bukti:hover {
-        background: #f8fafc;
+        background: #16223b;
         border-color: #94a3b8;
     }
 
@@ -508,16 +508,16 @@
     }
 
     .edit-bukti-card {
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 10px;
         padding: 8px;
-        background: #ffffff;
+        background: #0f172a;
         transition: opacity .15s ease, border-color .15s ease;
     }
 
     .edit-bukti-card.is-removed {
         opacity: .45;
-        border-color: #fecaca;
+        border-color: rgba(148, 163, 184, 0.14);
     }
 
     .edit-bukti-card img {
@@ -526,7 +526,7 @@
         object-fit: cover;
         border-radius: 8px;
         display: block;
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         margin-bottom: 8px;
     }
 
@@ -540,7 +540,7 @@
     .edit-bukti-label {
         min-width: 0;
         font-size: 11.5px;
-        color: #475569;
+        color: #cbd5e1;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -548,8 +548,8 @@
 
     .btn-remove-existing {
         border: 0;
-        background: #fff1f2;
-        color: #dc2626;
+        background: rgba(239, 68, 68, 0.16);
+        color: #f87171;
         padding: 5px 8px;
         border-radius: 6px;
         font-size: 11px;
@@ -569,10 +569,10 @@
 
     min-height: 120px;
 
-    border: 2px dashed #cbd5e1;
+    border: 2px dashed rgba(148, 163, 184, 0.14);
     border-radius: 10px;
 
-    background: #f8fafc;
+    background: #16223b;
 
     padding: 22px 16px;
 
@@ -586,8 +586,8 @@
 }
 
 .edit-upload-box:hover {
-    border-color: #1d4e8c;
-    background: #f0f7ff;
+    border-color: #60a5fa;
+    background: rgba(59, 130, 246, 0.16);
 }
 
 .edit-upload-box strong,
@@ -596,7 +596,7 @@
 }
 
 .edit-upload-box strong {
-    color: #334155;
+    color: #cbd5e1;
     font-size: 13px;
     margin-bottom: 4px;
 }
@@ -609,7 +609,7 @@
 
 .edit-upload-box span:last-child {
     margin-top: 8px;
-    color: #64748b;
+    color: #94a3b8;
 }
 
 .edit-upload-box input {
@@ -619,7 +619,7 @@
 
     .edit-bukti-counter {
         font-size: 12px;
-        color: #64748b;
+        color: #94a3b8;
         margin-top: 10px;
     }
 
@@ -636,10 +636,10 @@
 
     .pickup-upload-area {
         margin-top: 14px;
-        border: 2px dashed #cbd5e1;
+        border: 2px dashed rgba(148, 163, 184, 0.14);
         border-radius: 14px;
         padding: 20px 18px;
-        background: #f8fafc;
+        background: #16223b;
         text-align: center;
         cursor: pointer;
         transition: .18s ease;
@@ -648,8 +648,8 @@
 
     .pickup-upload-area:hover,
     .pickup-upload-area:focus {
-        border-color: #1d4e8c;
-        background: #f0f7ff;
+        border-color: #60a5fa;
+        background: rgba(59, 130, 246, 0.16);
     }
 
     .pickup-upload-icon {
@@ -657,8 +657,8 @@
         height: 34px;
         margin: 0 auto 8px;
         border-radius: 10px;
-        background: #eaf2ff;
-        color: #1d4e8c;
+        background: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -668,7 +668,7 @@
 
     .pickup-upload-area strong {
         display: block;
-        color: #334155;
+        color: #cbd5e1;
         font-size: 13px;
         margin-bottom: 5px;
     }
@@ -683,7 +683,7 @@
 
     .pickup-upload-area small {
         margin-top: 7px;
-        color: #64748b;
+        color: #94a3b8;
     }
 
     .pickup-selection-summary {
@@ -695,7 +695,7 @@
         padding: 11px 12px;
         border: 1px solid #dbe5f0;
         border-radius: 10px;
-        background: #fff;
+        background: #0f172a;
     }
 
     .pickup-selection-summary strong,
@@ -704,7 +704,7 @@
     }
 
     .pickup-selection-summary strong {
-        color: #334155;
+        color: #cbd5e1;
         font-size: 12.5px;
     }
 
@@ -726,7 +726,7 @@
         overflow: hidden;
         border: 1px solid #dbe5f0;
         border-radius: 11px;
-        background: #fff;
+        background: #0f172a;
     }
 
     .pickup-preview-card img {
@@ -734,7 +734,7 @@
         aspect-ratio: 1 / 1;
         display: block;
         object-fit: cover;
-        background: #eef2f7;
+        background: #16223b;
     }
 
     .pickup-preview-meta {
@@ -742,7 +742,7 @@
     }
 
     .pickup-preview-name {
-        color: #475569;
+        color: #cbd5e1;
         font-size: 10.5px;
         white-space: nowrap;
         overflow: hidden;
@@ -766,13 +766,13 @@
     }
 
     .pickup-preview-btn {
-        background: #eef4ff;
-        color: #1d4e8c;
+        background: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
     }
 
     .pickup-replace-btn {
-        background: #f1f5f9;
-        color: #475569;
+        background: #16223b;
+        color: #cbd5e1;
     }
 
     .pickup-preview-remove {
@@ -808,12 +808,12 @@
     }
 
     .pickup-secondary-btn {
-        background: #eef4ff;
-        color: #1d4e8c;
+        background: rgba(59, 130, 246, 0.16);
+        color: #60a5fa;
     }
 
     .pickup-danger-btn {
-        background: #fff1f2;
+        background: rgba(239, 68, 68, 0.16);
         color: #be123c;
     }
 
@@ -837,7 +837,7 @@
         max-height: 92vh;
         overflow: hidden;
         border-radius: 16px;
-        background: #fff;
+        background: #0f172a;
         box-shadow: 0 20px 50px rgba(15, 23, 42, .24);
     }
 
@@ -847,18 +847,18 @@
         justify-content: space-between;
         gap: 12px;
         padding: 14px 16px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .pickup-modal-header strong {
-        color: #1e293b;
+        color: #f1f5f9;
         font-size: 13px;
     }
 
     .pickup-modal-close {
         border: 0;
         background: transparent;
-        color: #64748b;
+        color: #94a3b8;
         font-size: 22px;
         cursor: pointer;
         line-height: 1;
@@ -890,7 +890,7 @@
     .pickup-modal-footer span {
         min-width: 52px;
         text-align: center;
-        color: #64748b;
+        color: #94a3b8;
         font-size: 11.5px;
         font-weight: 700;
     }
@@ -1010,7 +1010,7 @@
         : '-';
 
     $klasifikasiDisplay = !empty($permohonan['nama_klasifikasi'])
-        ? (($permohonan['kode_klasifikasi'] ? $permohonan['kode_klasifikasi'] . ' - ' : '') . $permohonan['nama_klasifikasi'])
+        ? (((string) ($permohonan['kode_klasifikasi'] ?? '') !== '' ? $permohonan['kode_klasifikasi'] . ' - ' : '') . $permohonan['nama_klasifikasi'])
         : '-';
 
     $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
@@ -1172,18 +1172,18 @@
         </div>
 
         <?php if (in_array($statusRaw, ['SELESAI', 'MENUNGGU VERIFIKASI PENGAMBILAN', 'DIAMBIL'], true)): ?>
-            <div class="detail-card" style="margin-top:18px;border:1px solid #dbe5f0;background:#fbfdff;">
+            <div class="detail-card" style="margin-top:18px;border:1px solid #dbe5f0;background:#16223b;">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;">
                     <div>
                         <h2 class="detail-card-title" style="margin-bottom:6px;">Pengambilan Dokumen</h2>
-                        <p style="margin:0;color:#64748b;font-size:12.5px;line-height:1.55;">
+                        <p style="margin:0;color:#94a3b8;font-size:12.5px;line-height:1.55;">
                             Konfirmasi pengambilan dokumen dengan mengunggah foto sebagai bukti.
                         </p>
                     </div>
                     <?php if ($statusRaw === 'DIAMBIL'): ?>
-                        <span style="display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:#ecfdf3;color:#047857;font-size:11px;font-weight:700;white-space:nowrap;">✓ Sudah diambil</span>
+                        <span style="display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:rgba(16, 185, 129, 0.16);color:#34d399;font-size:11px;font-weight:700;white-space:nowrap;">✓ Sudah diambil</span>
                     <?php elseif ($statusRaw === 'MENUNGGU VERIFIKASI PENGAMBILAN'): ?>
-                        <span style="display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:#fff7ed;color:#b45309;font-size:11px;font-weight:700;white-space:nowrap;">⏳ Menunggu verifikasi</span>
+                        <span style="display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:rgba(245, 158, 11, 0.16);color:#fbbf24;font-size:11px;font-weight:700;white-space:nowrap;">⏳ Menunggu verifikasi</span>
                     <?php endif; ?>
                 </div>
 
@@ -1191,9 +1191,9 @@
 
                 <?php if ($buktiPengambilan && ! empty($buktiPengambilan['nama_file'])): ?>
                     <div style="margin-top:14px;">
-                        <img src="<?= esc(site_url('mahasiswa/permohonan/' . $idPermohonan . '/bukti-pengambilan/' . rawurlencode((string) $buktiPengambilan['nama_file']))) ?>" alt="Bukti Pengambilan" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;border:1px solid #e2e8f0;display:block;">
+                        <img src="<?= esc(site_url('mahasiswa/permohonan/' . $idPermohonan . '/bukti-pengambilan/' . rawurlencode((string) $buktiPengambilan['nama_file']))) ?>" alt="Bukti Pengambilan" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;border:1px solid rgba(148, 163, 184, 0.14);display:block;">
                         <?php if (($buktiPengambilan['status_verifikasi'] ?? '') === 'ditolak'): ?>
-                            <div style="margin-top:10px;padding:10px 12px;border-radius:9px;background:#fff1f2;color:#991b1b;font-size:12px;line-height:1.5;">
+                            <div style="margin-top:10px;padding:10px 12px;border-radius:9px;background:rgba(239, 68, 68, 0.16);color:#f87171;font-size:12px;line-height:1.5;">
                                 <strong>Bukti sebelumnya ditolak.</strong>
                                 <?php if (! empty($buktiPengambilan['keterangan'])): ?><?= nl2br(esc($buktiPengambilan['keterangan'])) ?><?php endif; ?>
                             </div>
@@ -1267,7 +1267,7 @@
                         </div>
                     </form>
                 <?php elseif ($statusRaw === 'MENUNGGU VERIFIKASI PENGAMBILAN'): ?>
-                    <div style="margin-top:14px;padding:11px 12px;border-radius:9px;background:#fffbeb;color:#92400e;font-size:12px;line-height:1.5;">Bukti pengambilan sudah dikirim. Tunggu verifikasi admin sebelum status berubah menjadi <strong>Diambil</strong>.</div>
+                    <div style="margin-top:14px;padding:11px 12px;border-radius:9px;background:rgba(245, 158, 11, 0.16);color:#fbbf24;font-size:12px;line-height:1.5;">Bukti pengambilan sudah dikirim. Tunggu verifikasi admin sebelum status berubah menjadi <strong>Diambil</strong>.</div>
                 <?php endif; ?>
             </div>
         <?php endif; ?>
@@ -1352,10 +1352,10 @@
                     <?php endforeach; ?>
                 </div>
             <?php else: ?>
-                <div style="padding:28px 12px;text-align:center;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc;">
+                <div style="padding:28px 12px;text-align:center;border:1px dashed rgba(148, 163, 184, 0.14);border-radius:10px;background:#16223b;">
                     <div style="font-size:26px;margin-bottom:8px;">📷</div>
-                    <strong style="display:block;color:#334155;font-size:13px;margin-bottom:4px;">Foto belum tersedia</strong>
-                    <span style="font-size:12px;color:#64748b;">Mahasiswa belum mengunggah bukti fisik.</span>
+                    <strong style="display:block;color:#cbd5e1;font-size:13px;margin-bottom:4px;">Foto belum tersedia</strong>
+                    <span style="font-size:12px;color:#94a3b8;">Mahasiswa belum mengunggah bukti fisik.</span>
                 </div>
             <?php endif; ?>
 
@@ -1375,7 +1375,7 @@
 <div class="modal-overlay" id="imageModal">
     <div class="modal-content" style="max-width: 900px; text-align: center; padding: 18px;">
         <button type="button" class="modal-close-btn" id="closeImageModal">&times;</button>
-        <h3 id="imageModalTitle" style="font-size: 15px; font-weight:700; color:#1e293b; margin-bottom: 12px; text-align: left;">
+        <h3 id="imageModalTitle" style="font-size: 15px; font-weight:700; color:#f1f5f9; margin-bottom: 12px; text-align: left;">
             Foto Bukti Penyerahan Berkas Fisik
         </h3>
         <img id="imageModalPreview" src="" alt="Bukti Fisik" style="width: 100%; max-height: 70vh; object-fit: contain; border-radius: 8px;">
@@ -1389,11 +1389,11 @@
     <div class="modal-content" style="max-width:760px;">
         <button type="button" class="modal-close-btn" id="closeEditBuktiModal" onclick="document.getElementById('editBuktiModal').classList.remove('active');">&times;</button>
 
-        <h3 style="font-size:16px;font-weight:700;color:#1e293b;margin-bottom:8px;">
+        <h3 style="font-size:16px;font-weight:700;color:#f1f5f9;margin-bottom:8px;">
             Ubah Bukti Fisik
         </h3>
 
-        <p style="font-size:13px;color:#64748b;line-height:1.45;margin-bottom:16px;">
+        <p style="font-size:13px;color:#94a3b8;line-height:1.45;margin-bottom:16px;">
             Hapus foto yang salah, pertahankan foto yang benar, atau tambahkan foto yang kurang.
         </p>
 
@@ -1446,13 +1446,13 @@
             <?php endif; ?>
 
             <label for="fotoBuktiTambahan" class="edit-upload-box">
-                <strong style="display:block;color:#334155;font-size:13px;margin-bottom:4px;">
+                <strong style="display:block;color:#cbd5e1;font-size:13px;margin-bottom:4px;">
                     Tambahkan foto
                 </strong>
                 <span style="display:block;color:#94a3b8;font-size:11.5px;">
                     JPG, JPEG, PNG atau WEBP • maksimal 5 MB per foto
                 </span>
-                <span style="display:block;color:#64748b;font-size:11.5px;margin-top:8px;">
+                <span style="display:block;color:#94a3b8;font-size:11.5px;margin-top:8px;">
                     Klik area ini untuk memilih foto
                 </span>
             </label>
@@ -1472,7 +1472,7 @@
                     type="button"
                     id="cancelEditBuktiBtn"
                     onclick="document.getElementById('editBuktiModal').classList.remove('active');"
-                    style="padding:9px 15px;border:0;background:#f1f5f9;color:#64748b;border-radius:7px;cursor:pointer;font-weight:600;"
+                    style="padding:9px 15px;border:0;background:#16223b;color:#94a3b8;border-radius:7px;cursor:pointer;font-weight:600;"
                 >
                     Batal
                 </button>

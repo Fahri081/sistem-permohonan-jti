@@ -133,11 +133,13 @@ body {
 .report-hero,
 .dash-hero,
 .requests-hero,
-.apply-hero {
+.apply-hero,
+.leader-hero,
+.leader-detail-hero {
     background:
         radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.16), transparent 36%),
         radial-gradient(circle at 14% 88%, rgba(79, 70, 229, 0.32), transparent 44%),
-        linear-gradient(135deg, #142e52 0%, #2563eb 58%, #4f46e5 100%) !important;
+        var(--jti-primary-gradient) !important;
     border: 1px solid rgba(255, 255, 255, 0.22) !important;
     box-shadow:
         0 18px 40px rgba(20, 46, 82, 0.16),
@@ -337,7 +339,7 @@ textarea:focus,
 .klas-btn,
 .btn-primary,
 .jti-comment-submit {
-    background: linear-gradient(135deg, var(--glass-royal) 0%, var(--glass-indigo) 100%) !important;
+    background: var(--jti-primary-gradient) !important;
     border: 1px solid rgba(255, 255, 255, 0.25) !important;
     border-radius: 12px !important;
     box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22) !important;
@@ -411,4 +413,453 @@ textarea:focus,
 
 .stat-card.dark .stat-helper {
     color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* Midnight Navy-Slate overrides */
+:root {
+    color-scheme: dark;
+    --glass-navy: #142e52;
+    --glass-navy-deep: #070d18;
+    --glass-royal: #2563eb;
+    --glass-royal-dark: #1d4ed8;
+    --glass-indigo: #4f46e5;
+    --glass-bg: #0f172a;
+    --glass-bg-strong: #111c33;
+    --glass-bg-soft: #16223b;
+    --glass-border: rgba(148, 163, 184, 0.14);
+    --glass-border-subtle: rgba(148, 163, 184, 0.12);
+    --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    --glass-shadow-hover: 0 20px 46px rgba(0, 0, 0, 0.42);
+    --glass-blur: blur(18px) saturate(125%);
+    --jti-bg: #070d18;
+    --jti-surface: #0f172a;
+    --jti-surface-raised: #111c33;
+    --jti-surface-muted: #16223b;
+    --jti-border: rgba(148, 163, 184, 0.14);
+    --jti-text: #f1f5f9;
+    --jti-muted: #94a3b8;
+    --jti-label: #64748b;
+    --jti-blue: #3b82f6;
+    --jti-primary-gradient: linear-gradient(135deg, #142e52 0%, #2563eb 55%, #4f46e5 100%);
+}
+
+html,
+body {
+    color-scheme: dark;
+}
+
+body {
+    color: var(--jti-text) !important;
+    background:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.12), transparent 34%),
+        radial-gradient(circle at 88% 0%, rgba(79, 70, 229, 0.10), transparent 32%),
+        #070d18 !important;
+    background-attachment: fixed !important;
+}
+
+.admin-topbar,
+.topbar,
+.admin-footer,
+.footer,
+.leader-topbar,
+.leader-footer {
+    color: var(--jti-text) !important;
+    background: rgba(15, 23, 42, 0.92) !important;
+    border-color: var(--jti-border) !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.22) !important;
+}
+
+.notification-popup,
+#notificationPanel,
+.leader-notification-popup,
+.preview-modal-content,
+.klas-modal-box,
+.modal-card,
+.modal-box,
+.leader-detail-card,
+.leader-card,
+.admin-detail-header,
+.stat-card:not(.dark),
+.panel,
+.request-stat,
+.request-panel,
+.klas-stat,
+.klas-card,
+.hist-card,
+.admin-card,
+.profile-card,
+.info-card,
+.edit-card,
+.user-stat-card,
+.users-card,
+.filter-card,
+.chart-card,
+.report-card,
+.dash-stat,
+.dash-section,
+.summary-card,
+.requests-card,
+.detail-card,
+.status-timeline-card,
+.side-card,
+.card,
+.setting-card,
+.notification-card,
+.notifications-empty,
+.jti-extra-card,
+.jti-push-toast,
+[class*="-card"] {
+    color: var(--jti-text);
+    background-color: var(--jti-surface) !important;
+    border-color: var(--jti-border) !important;
+    box-shadow: var(--glass-shadow) !important;
+}
+
+.hist-box,
+.info-box,
+.detail-box,
+.jti-comment-item,
+.timeline-item,
+.summary-item,
+.notice,
+.leader-info,
+.leader-gallery a,
+.admin-detail-box,
+.admin-field,
+.user-info-box {
+    color: var(--jti-text) !important;
+    background: var(--jti-surface-muted) !important;
+    border-color: var(--jti-border) !important;
+}
+
+.leader-title,
+.leader-user-name,
+.leader-notification-head strong,
+.leader-notification-item strong,
+.leader-detail-card h2,
+.leader-info strong,
+.leader-description,
+.admin-detail-page,
+.admin-detail-page h1,
+.admin-detail-page h2,
+.admin-detail-page h3,
+.admin-card h1,
+.admin-card h2,
+.admin-card h3,
+.users-card h1,
+.users-card h2,
+.users-card h3,
+.klas-card-head h2,
+.request-panel h2,
+.report-card h2,
+.dash-section h2,
+table td,
+table th {
+    color: var(--jti-text) !important;
+}
+
+.leader-page,
+.leader-detail,
+.leader-content,
+.admin-content,
+.content,
+.dashboard,
+.report-page,
+.notifications-page {
+    color: var(--jti-text);
+}
+
+.leader-role,
+.leader-detail-back,
+.leader-stat-card span,
+.leader-info span,
+.leader-notification-item span,
+.leader-notification-empty,
+.admin-detail-subtitle,
+.admin-student-role,
+.admin-description,
+.card-subtitle,
+.helper,
+.empty-copy,
+.panel-subtitle,
+.dash-section-subtitle,
+.dash-side-description,
+.stat-helper,
+.user-stat-caption,
+.status-step-description {
+    color: var(--jti-muted) !important;
+}
+
+.leader-stat-card,
+.leader-detail-card,
+.leader-card,
+.leader-notification-popup,
+.leader-notification-item,
+.leader-notification-item.unread,
+.leader-avatar,
+.leader-notification-button,
+.topbar-icon-button,
+.icon-btn,
+.mobile-sidebar-toggle,
+.mobile-menu-btn,
+.btn-reset,
+.pagination-btn,
+.notifications-mark-all,
+.action-link,
+.klas-icon-btn {
+    color: var(--jti-text) !important;
+    background: var(--jti-surface-muted) !important;
+    border-color: var(--jti-border) !important;
+}
+
+input,
+select,
+textarea,
+option,
+.request-input,
+.request-select,
+.control,
+.form-control,
+.admin-control input,
+.admin-control select,
+.admin-control textarea {
+    color: var(--jti-text) !important;
+    background-color: #16223b !important;
+    border-color: var(--jti-border) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #64748b !important;
+    opacity: 1;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.request-input:focus,
+.request-select:focus {
+    background-color: #1b2947 !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18) !important;
+    outline: none;
+}
+
+select option {
+    color: #f1f5f9;
+    background: #16223b;
+}
+
+table thead th,
+.request-table th,
+.klas-table th,
+.hist-table th,
+.jti-hist-table th,
+.data-table th,
+.users-table th,
+.leader-table th {
+    color: #94a3b8 !important;
+    background: #16223b !important;
+    border-color: var(--jti-border) !important;
+}
+
+table tbody td,
+.request-table td,
+.klas-table td,
+.hist-table td,
+.jti-hist-table td,
+.data-table td,
+.users-table td,
+.leader-table td {
+    color: var(--jti-text);
+    border-color: var(--jti-border) !important;
+}
+
+table tbody tr:hover,
+.request-table tbody tr:hover,
+.klas-table tbody tr:hover,
+.data-table tbody tr:hover,
+.users-table tbody tr:hover,
+.leader-table tbody tr:hover {
+    background: #1b2947 !important;
+}
+
+.leader-notification-item:hover,
+.action-link:hover,
+.klas-icon-btn:hover,
+.btn-reset:hover,
+.pagination-btn:hover {
+    background: #1b2947 !important;
+}
+
+.jti-push-toast {
+    color: var(--jti-text) !important;
+    background: #111c33 !important;
+    border-color: var(--jti-border) !important;
+}
+
+.jti-push-toast-body strong,
+.jti-push-toast-body p {
+    color: var(--jti-text) !important;
+}
+
+.jti-push-enable-bar {
+    color: var(--jti-muted) !important;
+    background: #16223b !important;
+    border-color: var(--jti-border) !important;
+}
+
+.leader-alert,
+.alert-success {
+    color: #6ee7b7 !important;
+    background: rgba(16, 185, 129, 0.12) !important;
+    border-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+.leader-alert.error,
+.alert-error {
+    color: #fca5a5 !important;
+    background: rgba(239, 68, 68, 0.12) !important;
+    border-color: rgba(239, 68, 68, 0.25) !important;
+}
+
+main :is(h1, h2, h3, h4, h5, h6, strong, label, th) {
+    color: var(--jti-text) !important;
+}
+
+main :is(p, small, .muted, .text-muted, .form-text, .helper, .hint) {
+    color: var(--jti-muted) !important;
+}
+
+.status-badge,
+.leader-status,
+.badge,
+[class*="status-"],
+[class*="-badge"] {
+    color: inherit;
+}
+
+.status-diajukan,
+.badge-diajukan,
+.status-badge-diajukan,
+.leader-status.diajukan {
+    color: #60a5fa !important;
+    background: rgba(59, 130, 246, 0.16) !important;
+}
+
+.status-diproses,
+.badge-diproses,
+.status-badge-diproses,
+.leader-status.diproses {
+    color: #fbbf24 !important;
+    background: rgba(245, 158, 11, 0.16) !important;
+}
+
+.status-ditolak,
+.badge-ditolak,
+.status-badge-ditolak,
+.leader-status.ditolak {
+    color: #f87171 !important;
+    background: rgba(239, 68, 68, 0.16) !important;
+}
+
+.status-selesai,
+.badge-selesai,
+.status-badge-selesai,
+.leader-status.selesai {
+    color: #34d399 !important;
+    background: rgba(16, 185, 129, 0.16) !important;
+}
+
+.status-diambil,
+.badge-diambil,
+.status-badge-diambil,
+.leader-status.diambil {
+    color: #818cf8 !important;
+    background: rgba(99, 102, 241, 0.16) !important;
+}
+
+.status-menunggu-verifikasi,
+.badge-menunggu-verifikasi,
+.status-menunggu,
+.badge-menunggu,
+.leader-status.menunggu-verifikasi {
+    color: #cbd5e1 !important;
+    background: rgba(148, 163, 184, 0.16) !important;
+}
+
+.status-badge.submitted,
+.request-status.status-diajukan,
+.admin-status-badge.diajukan {
+    color: #60a5fa !important;
+    background: rgba(59, 130, 246, 0.16) !important;
+}
+
+.status-badge.processing,
+.request-status.status-diproses,
+.admin-status-badge.diproses {
+    color: #fbbf24 !important;
+    background: rgba(245, 158, 11, 0.16) !important;
+}
+
+.status-badge.rejected,
+.request-status.status-ditolak,
+.admin-status-badge.ditolak {
+    color: #f87171 !important;
+    background: rgba(239, 68, 68, 0.16) !important;
+}
+
+.status-badge.done,
+.request-status.status-selesai,
+.admin-status-badge.selesai {
+    color: #34d399 !important;
+    background: rgba(16, 185, 129, 0.16) !important;
+}
+
+.status-badge.picked,
+.request-status.status-diambil,
+.admin-status-badge.diambil {
+    color: #818cf8 !important;
+    background: rgba(99, 102, 241, 0.16) !important;
+}
+
+.status-badge.pending {
+    color: #cbd5e1 !important;
+    background: rgba(148, 163, 184, 0.16) !important;
+}
+
+.status-badge,
+.jti-st-icon,
+.klas-badge {
+    border-color: rgba(148, 163, 184, 0.16) !important;
+    box-shadow: none !important;
+}
+
+a {
+    color: #60a5fa;
+}
+
+a:hover {
+    color: #93c5fd;
+}
+
+::selection {
+    color: #fff;
+    background: rgba(59, 130, 246, 0.45);
+}
+
+@media (max-width: 760px) {
+    .leader-topbar {
+        gap: 10px;
+    }
+
+    .leader-actions {
+        min-width: 0;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .leader-content {
+        overflow-x: hidden;
+    }
 }

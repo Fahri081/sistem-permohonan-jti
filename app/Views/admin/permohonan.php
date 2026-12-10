@@ -110,13 +110,13 @@ $initials = static function ($name): string {
 ?>
 
 <style>
-    .admin-requests-page { --navy:#142E52; --blue:#2563EB; --soft:#EAF1FF; --indigo:#4F46E5; --success:#059669; --warning:#D97706; --danger:#DC2626; --text:#172033; --muted:#667085; --border:#E2E8F0; --bg:#F4F7FC; color:var(--text); }
+    .admin-requests-page { --navy:#142E52; --blue:#2563EB; --soft:#EAF1FF; --indigo:#4F46E5; --success:#059669; --warning:#D97706; --danger:#DC2626; --text:#172033; --muted:#667085; --border:rgba(148, 163, 184, 0.14); --bg:#F4F7FC; color:var(--text); }
     .admin-requests-page * { box-sizing:border-box; }
     .admin-requests-hero { background:linear-gradient(135deg,#142E52 0%,#1f4380 55%,#4F46E5 100%); color:#fff; border-radius:22px; padding:30px; position:relative; overflow:hidden; box-shadow:0 16px 36px rgba(20,46,82,.16); }
     .admin-requests-hero::after { content:""; position:absolute; width:260px; height:260px; border-radius:50%; right:-80px; top:-110px; background:rgba(255,255,255,.10); }
     .hero-eyebrow { font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; opacity:.75; margin-bottom:10px; }
     .hero-title { margin:0; font-size:30px; line-height:1.2; font-weight:800; letter-spacing:-.03em; position:relative; z-index:1; }
-    .hero-copy { margin:9px 0 0; max-width:720px; color:rgba(255,255,255,.80); font-size:14px; line-height:1.7; position:relative; z-index:1; }
+    .hero-copy { margin:9px 0 0; max-width:720px; color:rgba(15, 23, 42, .80); font-size:14px; line-height:1.7; position:relative; z-index:1; }
 
     .request-stats {
     display: grid;
@@ -144,7 +144,7 @@ $initials = static function ($name): string {
     font-weight: 800;
     margin-top: 7px;
 }
-    .request-stat { background:#fff; border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 8px 24px rgba(15,23,42,.05); }
+    .request-stat { background:#0f172a; border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 8px 24px rgba(15,23,42,.05); }
     .request-stat-top { display:flex; justify-content:space-between; gap:10px; align-items:center; }
     .request-stat-label { color:var(--muted); font-size:12px; font-weight:700; }
     .request-stat-value { font-size:25px; font-weight:800; margin-top:7px; }
@@ -173,27 +173,27 @@ $initials = static function ($name): string {
     background: #64748B;
 }
 
-    .request-panel { background:#fff; border:1px solid var(--border); border-radius:18px; overflow:hidden; box-shadow:0 10px 28px rgba(15,23,42,.05); }
+    .request-panel { background:#0f172a; border:1px solid var(--border); border-radius:18px; overflow:hidden; box-shadow:0 10px 28px rgba(15,23,42,.05); }
     .request-panel-head { padding:20px 20px 16px; border-bottom:1px solid var(--border); }
     .request-panel-title-row { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; margin-bottom:16px; }
     .request-panel-title { margin:0; font-size:19px; font-weight:800; }
     .request-panel-subtitle { margin:5px 0 0; color:var(--muted); font-size:13px; }
     .request-count { font-size:12px; font-weight:800; color:var(--navy); background:var(--soft); padding:8px 11px; border-radius:999px; white-space:nowrap; }
     .request-filters { display:grid; grid-template-columns:minmax(0,1fr) 180px 190px auto; gap:10px; }
-    .request-input, .request-select { width:100%; border:1px solid var(--border); background:#fff; border-radius:11px; padding:11px 13px; font:inherit; font-size:13px; color:var(--text); outline:none; transition:.18s ease; }
+    .request-input, .request-select { width:100%; border:1px solid var(--border); background:#0f172a; border-radius:11px; padding:11px 13px; font:inherit; font-size:13px; color:var(--text); outline:none; transition:.18s ease; }
     .request-input:focus, .request-select:focus { border-color:#93C5FD; box-shadow:0 0 0 4px rgba(37,99,235,.10); }
     .request-search-wrap { position:relative; }
     .request-search-wrap svg { position:absolute; width:16px; height:16px; left:13px; top:50%; transform:translateY(-50%); color:#94A3B8; pointer-events:none; }
     .request-search-wrap .request-input { padding-left:39px; }
     .btn-filter { border:0; border-radius:11px; padding:11px 16px; font-weight:800; font-size:13px; cursor:pointer; background:linear-gradient(135deg,#2563EB,#4F46E5); color:#fff; box-shadow:0 8px 16px rgba(37,99,235,.18); }
-    .btn-reset { display:inline-flex; align-items:center; justify-content:center; padding:11px 14px; border:1px solid var(--border); border-radius:11px; background:#fff; color:var(--muted); text-decoration:none; font-size:13px; font-weight:700; }
+    .btn-reset { display:inline-flex; align-items:center; justify-content:center; padding:11px 14px; border:1px solid var(--border); border-radius:11px; background:#0f172a; color:var(--muted); text-decoration:none; font-size:13px; font-weight:700; }
     .filter-actions { display:flex; gap:8px; }
 
     .table-wrap { width:100%; overflow:auto; }
     .request-table { width:100%; border-collapse:collapse; min-width:900px; }
-    .request-table th { padding:13px 18px; background:#F8FAFC; border-bottom:1px solid var(--border); color:#7B8798; font-size:10px; text-transform:uppercase; letter-spacing:.08em; font-weight:800; text-align:left; }
-    .request-table td { padding:16px 18px; border-bottom:1px solid #EEF2F7; vertical-align:middle; font-size:13px; }
-    .request-table tbody tr:hover { background:#FBFDFF; }
+    .request-table th { padding:13px 18px; background:#16223b; border-bottom:1px solid var(--border); color:#94a3b8; font-size:10px; text-transform:uppercase; letter-spacing:.08em; font-weight:800; text-align:left; }
+    .request-table td { padding:16px 18px; border-bottom:1px solid rgba(148, 163, 184, 0.14); vertical-align:middle; font-size:13px; }
+    .request-table tbody tr:hover { background:#16223b; }
     .request-table tbody tr:last-child td { border-bottom:0; }
     .req-id { font-weight:800; color:var(--navy); white-space:nowrap; }
     .student-cell { display:flex; align-items:center; gap:11px; min-width:190px; }
@@ -202,42 +202,42 @@ $initials = static function ($name): string {
     .student-nim { margin-top:3px; color:var(--muted); font-size:11px; }
     .purpose-cell { max-width:270px; }
     .purpose-title { font-weight:700; line-height:1.45; }
-    .date-cell { white-space:nowrap; color:#475467; }
+    .date-cell { white-space:nowrap; color:#cbd5e1; }
     .status-badge { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; font-size:14px; }
     .status-badge::before { display:none; }
     .status-badge.submitted {
-    color: #1D4ED8;
-    background: #EEF4FF;
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.16);
 }
 
 .status-badge.processing {
-    color: #B45309;
-    background: #FFF7E8;
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.16);
 }
 
 .status-badge.rejected {
-    color: #B91C1C;
-    background: #FFF0F0;
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.16);
 }
 
 .status-badge.done {
-    color: #047857;
-    background: #ECFDF5;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.16);
 }
 
 .status-badge.picked {
-    color: #4338CA;
-    background: #EEF2FF;
+    color: #818cf8;
+    background: rgba(99, 102, 241, 0.16);
 }
 
 .status-badge.pending {
-    color: #475569;
-    background: #F1F5F9;
+    color: #cbd5e1;
+    background: #16223b;
 }
 
 .status-badge.unknown {
-    color: #475467;
-    background: #F2F4F7;
+    color: #cbd5e1;
+    background: #16223b;
 }
     .action-link {
     display: inline-flex;
@@ -249,11 +249,11 @@ $initials = static function ($name): string {
 
     padding: 0;
 
-    border: 1px solid #DCE6F5;
+    border: 1px solid rgba(148, 163, 184, 0.14);
     border-radius: 10px;
 
     color: var(--blue);
-    background: #EEF6FF;
+    background: #16223b;
 
     font-size: 14px;
     font-weight: 800;
@@ -270,18 +270,18 @@ $initials = static function ($name): string {
 }
 
     .empty-state { padding:52px 24px; text-align:center; }
-    .empty-icon { width:56px; height:56px; margin:0 auto 14px; border-radius:18px; background:#F1F5F9; color:#64748B; display:grid; place-items:center; }
+    .empty-icon { width:56px; height:56px; margin:0 auto 14px; border-radius:18px; background:#16223b; color:#94a3b8; display:grid; place-items:center; }
     .empty-title { font-size:17px; font-weight:800; margin-bottom:6px; }
     .empty-copy { max-width:440px; margin:0 auto; color:var(--muted); font-size:13px; line-height:1.7; }
     .pagination-wrap { padding:15px 18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; gap:16px; align-items:center; color:var(--muted); font-size:12px; flex-wrap:wrap; }
     .pagination-info { line-height:1.5; }
     .pagination-info strong { color:var(--text); font-weight:800; }
     .pagination-controls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-    .pagination-btn { min-width:34px; height:34px; padding:0 10px; border:1px solid var(--border); border-radius:10px; display:inline-flex; align-items:center; justify-content:center; color:#475467; background:#fff; text-decoration:none; font-size:12px; font-weight:800; transition:.15s ease; }
-    .pagination-btn:hover { background:#F8FAFC; border-color:#CBD5E1; color:var(--navy); }
+    .pagination-btn { min-width:34px; height:34px; padding:0 10px; border:1px solid var(--border); border-radius:10px; display:inline-flex; align-items:center; justify-content:center; color:#cbd5e1; background:#0f172a; text-decoration:none; font-size:12px; font-weight:800; transition:.15s ease; }
+    .pagination-btn:hover { background:#16223b; border-color:rgba(148, 163, 184, 0.14); color:var(--navy); }
     .pagination-btn.active { background:var(--blue); border-color:var(--blue); color:#fff; }
-    .pagination-btn.disabled { color:#98A2B3; background:#F8FAFC; pointer-events:none; }
-    .pagination-ellipsis { padding:0 3px; color:#98A2B3; font-weight:800; }
+    .pagination-btn.disabled { color:#94a3b8; background:#16223b; pointer-events:none; }
+    .pagination-ellipsis { padding:0 3px; color:#94a3b8; font-weight:800; }
 
 
    @media (max-width: 700px) {
@@ -353,9 +353,7 @@ $initials = static function ($name): string {
 
 <div class="admin-requests-page">
     <section class="admin-requests-hero">
-        <div class="hero-eyebrow">Manajemen Layanan Akademik</div>
         <h1 class="hero-title">Semua Permohonan</h1>
-        <p class="hero-copy">Kelola, periksa, dan pantau seluruh permohonan mahasiswa dalam satu tampilan yang rapi.</p>
     </section>
 
     <section class="request-stats" aria-label="Ringkasan permohonan">
@@ -458,7 +456,6 @@ $initials = static function ($name): string {
             <div class="request-panel-title-row">
                 <div>
                     <h2 class="request-panel-title">Daftar Permohonan</h2>
-                    <p class="request-panel-subtitle">Cari berdasarkan mahasiswa, NIM, tujuan, status, atau ID permohonan.</p>
                 </div>
                 <div class="request-count"><?= $jumlahHasil ?> permohonan</div>
             </div>
@@ -532,7 +529,7 @@ $initials = static function ($name): string {
                             <td>
                                 <div class="req-id">#REQ-<?= str_pad((string) $id, 4, '0', STR_PAD_LEFT) ?></div>
                                 <?php if ($loopKe > 1): ?>
-                                    <div style="margin-top:4px;font-size:10px;font-weight:800;color:#4338CA;">Loop #<?= $loopKe ?></div>
+                                    <div style="margin-top:4px;font-size:10px;font-weight:800;color:#818cf8;">Loop #<?= $loopKe ?></div>
                                 <?php endif; ?>
                             </td>
                             <td>
@@ -545,7 +542,7 @@ $initials = static function ($name): string {
                                 </div>
                             </td>
                             <td class="purpose-cell">
-                                <div style="display:inline-block;margin-bottom:4px;padding:2px 7px;border-radius:6px;background:#EEF4FF;color:#1D4ED8;font-size:10px;font-weight:800;"><?= esc($klasifikasiNama) ?></div>
+                                <div style="display:inline-block;margin-bottom:4px;padding:2px 7px;border-radius:6px;background:rgba(59, 130, 246, 0.16);color:#60a5fa;font-size:10px;font-weight:800;"><?= esc($klasifikasiNama) ?></div>
                                 <div class="purpose-title"><?= esc($target) ?></div>
                                 <div class="student-nim"><?= esc(mb_strimwidth((string) $purpose, 0, 60, '…', 'UTF-8')) ?></div>
                             </td>

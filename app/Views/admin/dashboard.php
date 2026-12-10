@@ -224,7 +224,7 @@ function adminFormatDate(?string $date): string
         padding: 18px;
         border: 1px solid var(--border);
         border-radius: 16px;
-        background: #fff;
+        background: #0f172a;
         box-shadow: var(--shadow-sm);
 
         transition:
@@ -298,17 +298,17 @@ function adminFormatDate(?string $date): string
     }
 
     .stat-icon.blue {
-        background: #eaf1ff;
+        background: rgba(59, 130, 246, 0.16);
         color: var(--royal);
     }
 
     .stat-icon.indigo {
-        background: #eeedff;
+        background: rgba(99, 102, 241, 0.16);
         color: var(--indigo);
     }
 
     .stat-icon.amber {
-        background: #fff7e8;
+        background: rgba(245, 158, 11, 0.16);
         color: var(--warning);
     }
 
@@ -358,7 +358,7 @@ function adminFormatDate(?string $date): string
     .panel {
         border: 1px solid var(--border);
         border-radius: 17px;
-        background: #fff;
+        background: #0f172a;
         box-shadow: var(--shadow-sm);
         overflow: hidden;
     }
@@ -433,8 +433,8 @@ function adminFormatDate(?string $date): string
         padding: 11px 14px;
         border-bottom: 1px solid var(--border-light);
 
-        color: #98a2b3;
-        background: #fbfcfe;
+        color: #94a3b8;
+        background: #16223b;
 
         font-size: 8.5px;
         line-height: 1.3;
@@ -462,7 +462,7 @@ function adminFormatDate(?string $date): string
     }
 
     .requests-table tbody tr:hover {
-        background: #fbfdff;
+        background: #16223b;
     }
 
     .request-id {
@@ -484,7 +484,7 @@ function adminFormatDate(?string $date): string
         height: 30px;
         border-radius: 10px;
 
-        background: #edf4ff;
+        background: rgba(59, 130, 246, 0.16);
         color: var(--royal);
 
         display: flex;
@@ -504,7 +504,7 @@ function adminFormatDate(?string $date): string
     .student-name strong {
         display: block;
 
-        color: #344054;
+        color: #cbd5e1;
         font-size: 10.5px;
         font-weight: 800;
 
@@ -523,14 +523,14 @@ function adminFormatDate(?string $date): string
     }
 
     .destination-cell {
-        color: #475467;
+        color: #cbd5e1;
         font-size: 10px;
         font-weight: 600;
         max-width: 170px;
     }
 
     .date-cell {
-        color: #667085;
+        color: #94a3b8;
         font-size: 9.5px;
         white-space: nowrap;
     }
@@ -556,37 +556,37 @@ function adminFormatDate(?string $date): string
 
     .status-diajukan {
         color: #1769aa;
-        background: #edf7ff;
+        background: rgba(59, 130, 246, 0.16);
         border: 1px solid #d7ecff;
     }
 
     .status-diproses {
         color: #a15c00;
-        background: #fff8e8;
+        background: rgba(245, 158, 11, 0.16);
         border: 1px solid #fce7b2;
     }
 
     .status-ditolak {
         color: #b42318;
-        background: #fff1f0;
+        background: rgba(239, 68, 68, 0.16);
         border: 1px solid #ffd8d4;
     }
 
     .status-selesai {
         color: #087443;
-        background: #ecfdf5;
+        background: rgba(16, 185, 129, 0.16);
         border: 1px solid #d4f7e8;
     }
 
     .status-diambil {
         color: #4c4f69;
-        background: #f4f3ff;
+        background: rgba(99, 102, 241, 0.16);
         border: 1px solid #e8e6ff;
     }
 
     .status-menunggu {
         color: #9a6700;
-        background: #fff8e6;
+        background: rgba(245, 158, 11, 0.16);
         border: 1px solid #f5df9a;
     }
 
@@ -602,10 +602,10 @@ function adminFormatDate(?string $date): string
 
         padding: 7px 9px;
 
-        border: 1px solid #dce6f5;
+        border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 9px;
 
-        background: #fff;
+        background: #0f172a;
         color: var(--navy);
 
         text-decoration: none;
@@ -619,7 +619,7 @@ function adminFormatDate(?string $date): string
     .detail-btn:hover {
         color: var(--royal);
         border-color: #c6d9fb;
-        background: #f8fbff;
+        background: #16223b;
     }
 
 
@@ -638,8 +638,8 @@ function adminFormatDate(?string $date): string
         margin: 0 auto 11px;
 
         border-radius: 14px;
-        background: #f4f7fc;
-        color: #98a2b3;
+        background: #070d18;
+        color: #94a3b8;
 
         display: flex;
         align-items: center;
@@ -650,14 +650,14 @@ function adminFormatDate(?string $date): string
 
     .empty-table strong {
         display: block;
-        color: #344054;
+        color: #cbd5e1;
         font-size: 11.5px;
         font-weight: 800;
     }
 
     .empty-table p {
         margin-top: 4px;
-        color: #98a2b3;
+        color: #94a3b8;
         font-size: 10px;
     }
 
@@ -753,7 +753,7 @@ function adminFormatDate(?string $date): string
     }
 
     .attention-item:hover {
-        background: #fbfdff;
+        background: #16223b;
     }
 
     .attention-icon {
@@ -766,8 +766,8 @@ function adminFormatDate(?string $date): string
         justify-content: center;
 
         border-radius: 10px;
-        background: #fff7e8;
-        color: #d97706;
+        background: rgba(245, 158, 11, 0.16);
+        color: #fbbf24;
     }
 
     .attention-content {
@@ -791,7 +791,7 @@ function adminFormatDate(?string $date): string
 
     .attention-name {
         margin-top: 2px;
-        color: #667085;
+        color: #94a3b8;
         font-size: 9.5px;
     }
 
@@ -822,12 +822,12 @@ function adminFormatDate(?string $date): string
         justify-content: center;
 
         border-radius: 12px;
-        background: #f4f7fc;
+        background: #070d18;
         color: #94a3b8;
     }
 
     .attention-empty strong {
-        color: #344054;
+        color: #cbd5e1;
         font-size: 11px;
         font-weight: 800;
     }
@@ -862,7 +862,7 @@ function adminFormatDate(?string $date): string
         border: 1px solid var(--border-light);
         border-radius: 11px;
 
-        background: #fbfcfe;
+        background: #16223b;
     }
 
     .summary-dot {
@@ -894,7 +894,7 @@ function adminFormatDate(?string $date): string
 
     .summary-label {
         flex: 1;
-        color: #667085;
+        color: #94a3b8;
         font-size: 9.5px;
         font-weight: 600;
     }
@@ -923,7 +923,7 @@ function adminFormatDate(?string $date): string
                 #eef2ff 100%
             );
 
-        border: 1px solid #e1e8ff;
+        border: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .completion-top {
@@ -1006,7 +1006,7 @@ function adminFormatDate(?string $date): string
         border: 1px solid var(--border);
         border-radius: 12px;
 
-        background: #fff;
+        background: #0f172a;
 
         text-decoration: none;
 
@@ -1015,7 +1015,7 @@ function adminFormatDate(?string $date): string
 
     .action-card:hover {
         border-color: #cdddf7;
-        background: #f9fbff;
+        background: #16223b;
         transform: translateY(-1px);
     }
 
@@ -1030,7 +1030,7 @@ function adminFormatDate(?string $date): string
         align-items: center;
         justify-content: center;
 
-        background: #eaf1ff;
+        background: rgba(59, 130, 246, 0.16);
         color: var(--royal);
 
         font-size: 12px;
@@ -1038,7 +1038,7 @@ function adminFormatDate(?string $date): string
 
     .action-card strong {
         display: block;
-        color: #344054;
+        color: #cbd5e1;
         font-size: 9.5px;
         font-weight: 800;
     }
@@ -1047,7 +1047,7 @@ function adminFormatDate(?string $date): string
         display: block;
         margin-top: 2px;
 
-        color: #98a2b3;
+        color: #94a3b8;
         font-size: 8.5px;
         line-height: 1.35;
     }
@@ -1376,19 +1376,10 @@ function adminFormatDate(?string $date): string
 
             <div>
 
-                <div class="hero-kicker">
-                    JTI Signature · Panel Administrator
-                </div>
-
                 <h1 class="hero-title">
                     Selamat datang, <?= esc($firstName) ?> 👋
                 </h1>
 
-                <p class="hero-description">
-                    Pantau pengajuan mahasiswa,
-                    periksa bukti pengumpulan berkas fisik,
-                    dan kelola status permohonan dari satu tempat.
-                </p>
 
             </div>
 
@@ -1436,10 +1427,6 @@ function adminFormatDate(?string $date): string
                 <?= number_format($total) ?>
             </div>
 
-            <div class="stat-helper">
-                Seluruh pengajuan
-            </div>
-
         </article>
 
 
@@ -1461,10 +1448,6 @@ function adminFormatDate(?string $date): string
 
             <div class="stat-value">
                 <?= number_format($diajukan) ?>
-            </div>
-
-            <div class="stat-helper">
-                Menunggu pemeriksaan
             </div>
 
         </article>
@@ -1490,10 +1473,6 @@ function adminFormatDate(?string $date): string
                 <?= number_format($diproses) ?>
             </div>
 
-            <div class="stat-helper">
-                Sedang ditangani
-            </div>
-
         </article>
 
 
@@ -1515,10 +1494,6 @@ function adminFormatDate(?string $date): string
 
             <div class="stat-value">
                 <?= number_format($ditolak) ?>
-            </div>
-
-            <div class="stat-helper">
-                Perlu perbaikan
             </div>
 
         </article>
@@ -1544,10 +1519,6 @@ function adminFormatDate(?string $date): string
                 <?= number_format($selesai) ?>
             </div>
 
-            <div class="stat-helper">
-                Dokumen selesai
-            </div>
-
         </article>
 
 
@@ -1571,10 +1542,6 @@ function adminFormatDate(?string $date): string
                 <?= number_format($diambil) ?>
             </div>
 
-            <div class="stat-helper">
-                Sudah diambil
-            </div>
-
         </article>
 
 
@@ -1596,10 +1563,6 @@ function adminFormatDate(?string $date): string
 
             <div class="stat-value">
                 <?= number_format($menungguPengambilan) ?>
-            </div>
-
-            <div class="stat-helper">
-                Bukti pengambilan
             </div>
 
         </article>
@@ -1626,16 +1589,8 @@ function adminFormatDate(?string $date): string
 
                 <div class="panel-heading">
 
-                    <div class="panel-kicker">
-                        Aktivitas
-                    </div>
-
                     <div class="panel-title">
                         Permohonan Terbaru
-                    </div>
-
-                    <div class="panel-subtitle">
-                        Lima pengajuan terakhir yang masuk ke sistem.
                     </div>
 
                 </div>
@@ -1889,16 +1844,8 @@ function adminFormatDate(?string $date): string
 
                     <div class="panel-heading">
 
-                        <div class="panel-kicker">
-                            Tindakan
-                        </div>
-
                         <div class="panel-title">
                             Permohonan Perlu Perhatian
-                        </div>
-
-                        <div class="panel-subtitle">
-                            Pengajuan yang membutuhkan tindakan admin.
                         </div>
 
                     </div>
@@ -2106,16 +2053,8 @@ function adminFormatDate(?string $date): string
 
                     <div class="panel-heading">
 
-                        <div class="panel-kicker">
-                            Ringkasan
-                        </div>
-
                         <div class="panel-title">
                             Distribusi Status
-                        </div>
-
-                        <div class="panel-subtitle">
-                            Kondisi seluruh permohonan saat ini.
                         </div>
 
                     </div>

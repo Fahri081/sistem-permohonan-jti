@@ -21,7 +21,6 @@
         </div>
 
         <h1 class="auth-title">Lengkapi Data Akun</h1>
-        <p class="auth-sub">Akun Google terverifikasi. Lengkapi NIM dan password Anda.</p>
 
         <?php if (session()->getFlashdata('error')): ?>
             <div class="alert alert-error">

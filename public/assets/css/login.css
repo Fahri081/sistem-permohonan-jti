@@ -639,3 +639,74 @@ body {
     }
 
 }
+
+body {
+    color: #f1f5f9;
+    background:
+        radial-gradient(circle at 12% 0%, rgba(37, 99, 235, .12), transparent 36%),
+        radial-gradient(circle at 88% 0%, rgba(79, 70, 229, .10), transparent 34%),
+        #070d18;
+}
+
+.login-panel {
+    background: #070d18;
+}
+
+.brand-name,
+.welcome h2,
+.form-group label {
+    color: #f1f5f9;
+}
+
+.welcome p,
+.help-text,
+.login-footer {
+    color: #94a3b8;
+}
+
+.password-label a,
+.help-text a {
+    color: #60a5fa;
+}
+
+.input-wrapper input {
+    color: #f1f5f9;
+    background: #16223b;
+    border-color: rgba(148, 163, 184, .18);
+}
+
+.input-wrapper input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, .18);
+}
+
+.input-wrapper input::placeholder,
+.input-icon,
+.show-password {
+    color: #64748b;
+}
+
+.show-password:hover {
+    color: #60a5fa;
+    background: #1b2947;
+}
+
+.login-button {
+    background: linear-gradient(135deg, #142e52 0%, #2563eb 55%, #4f46e5 100%);
+}
+
+.login-button:hover {
+    background: linear-gradient(135deg, #1a3b69 0%, #3b82f6 55%, #625cf0 100%);
+}
+
+.alert-error {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, .12);
+    border-color: rgba(239, 68, 68, .25);
+}
+
+.alert-success {
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, .12);
+    border-color: rgba(16, 185, 129, .25);
+}

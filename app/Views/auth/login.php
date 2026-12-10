@@ -21,7 +21,6 @@
         </div>
 
         <h1 class="auth-title">Masuk ke Sistem</h1>
-        <p class="auth-sub">Gunakan NIM atau email dan password akun Anda.</p>
 
         <?php if (session()->getFlashdata('error')): ?>
             <div class="alert alert-error">

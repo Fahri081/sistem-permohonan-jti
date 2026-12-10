@@ -70,25 +70,25 @@ class JtiSeeder extends Seeder
         $this->db->table('tujuan')->insertBatch([
             [
                 'id_tujuan' => 1,
-                'nama_tujuan' => 'Ketua Program Studi (KPS TI)',
+                'nama_tujuan' => 'KPS TI',
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
             [
                 'id_tujuan' => 2,
-                'nama_tujuan' => 'Ketua Program Studi (KPS SIB)',
+                'nama_tujuan' => 'KPS SIB',
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
             [
                 'id_tujuan' => 3,
-                'nama_tujuan' => 'Sekretaris Jurusan Teknologi Informasi',
+                'nama_tujuan' => 'Sekjur',
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
             [
                 'id_tujuan' => 4,
-                'nama_tujuan' => 'Ketua Jurusan Teknologi Informasi',
+                'nama_tujuan' => 'Kajur',
                 'created_at' => $now,
                 'updated_at' => $now,
             ],

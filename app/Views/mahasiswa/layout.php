@@ -46,18 +46,13 @@
 
     <style>
         :root {
+            color-scheme: dark;
 
+            --bg: #070d18;
 
+            --surface: #0f172a;
 
-            --bg: #f4f7fc;
-
-
-
-            --surface: #ffffff;
-
-
-
-            --surface-soft: #f8faff;
+            --surface-soft: #16223b;
 
 
 
@@ -85,7 +80,7 @@
 
 
 
-            --blue-soft: #eaf1ff;
+            --blue-soft: rgba(59, 130, 246, 0.16);
 
 
 
@@ -97,7 +92,7 @@
 
 
 
-            --indigo-soft: #eeecff;
+            --indigo-soft: rgba(99, 102, 241, 0.16);
 
 
 
@@ -109,7 +104,7 @@
 
 
 
-            --success-soft: #e8f8f2;
+            --success-soft: rgba(16, 185, 129, 0.16);
 
 
 
@@ -121,7 +116,7 @@
 
 
 
-            --warning-soft: #fff4df;
+            --warning-soft: rgba(245, 158, 11, 0.16);
 
 
 
@@ -133,7 +128,7 @@
 
 
 
-            --danger-soft: #ffebeb;
+            --danger-soft: rgba(239, 68, 68, 0.16);
 
 
 
@@ -141,27 +136,15 @@
 
 
 
-            --text: #172033;
+            --text: #f1f5f9;
 
+            --muted: #94a3b8;
 
+            --faint: #64748b;
 
-            --muted: #667085;
+            --border: rgba(148, 163, 184, 0.14);
 
-
-
-            --faint: #98a2b3;
-
-
-
-
-
-
-
-            --border: #e2e8f0;
-
-
-
-            --border-soft: #edf1f6;
+            --border-soft: rgba(148, 163, 184, 0.1);
 
 
 
@@ -569,7 +552,7 @@
 
 
 
-            background: #fff;
+            background: #0f172a;
 
 
 
@@ -1089,7 +1072,7 @@
 
 
 
-            background: rgba(255, 255, 255, .88);
+            background: rgba(15, 23, 42, .88);
 
 
 
@@ -1289,7 +1272,7 @@
 
 
 
-            background: rgba(255, 255, 255, .92);
+            background: rgba(15, 23, 42, .92);
 
 
 
@@ -1341,7 +1324,7 @@
 
 
 
-            background: #fff;
+            background: #0f172a;
 
 
 
@@ -1505,7 +1488,7 @@
 
 
 
-            background: #fff;
+            background: #0f172a;
 
 
 
@@ -1793,7 +1776,7 @@
 
 
 
-            color: #172033;
+            color: #f1f5f9;
 
 
 
@@ -1809,7 +1792,7 @@
 
 
 
-            color: #667085;
+            color: #94a3b8;
 
 
 
@@ -1897,7 +1880,7 @@
 
 
 
-            background: #fff;
+            background: #0f172a;
 
 
 
@@ -2250,7 +2233,7 @@
 
 
 
-            background: #f8fbff;
+            background: #16223b;
 
 
 
@@ -2266,7 +2249,7 @@
 
 
 
-            background: #f5f9ff;
+            background: #16223b;
 
 
 
@@ -2562,7 +2545,7 @@
 
 
 
-            background: #f4f6fa;
+            background: #16223b;
 
 
 
@@ -2582,7 +2565,7 @@
 
 
 
-            color: #475467;
+            color: #cbd5e1;
 
 
 
@@ -2634,7 +2617,7 @@
 
 
 
-            background: #fbfcfe;
+            background: #16223b;
 
 
 
@@ -2686,7 +2669,7 @@
 
 
 
-            background: #f1f5ff;
+            background: #16223b;
 
 
 
@@ -2722,7 +2705,7 @@
 
 
 
-            background: #e7eeff;
+            background: rgba(99, 102, 241, 0.16);
 
 
 
@@ -3290,7 +3273,7 @@
 
 
 
-            background: rgba(255, 255, 255, .66);
+            background: rgba(15, 23, 42, .66);
 
 
 
@@ -3450,7 +3433,7 @@
 
 
 
-            background: #fff;
+            background: #0f172a;
 
 
 

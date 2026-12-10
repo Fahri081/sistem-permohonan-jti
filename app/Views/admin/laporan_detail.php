@@ -15,14 +15,14 @@ $klasifikasi = is_array($snapshot['klasifikasi'] ?? null) ? $snapshot['klasifika
 
 <style>
     .hist-detail { max-width: 1120px; margin: 0 auto; display: grid; gap: 18px; }
-    .hist-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(15,23,42,.04); }
+    .hist-card { background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(15,23,42,.04); }
     .hist-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .hist-box { padding: 14px; border-radius: 12px; background: #F8FAFC; border: 1px solid #E2E8F0; }
-    .hist-box span { display: block; font-size: 11px; color: #64748B; font-weight: 700; }
-    .hist-box strong { display: block; margin-top: 6px; font-size: 22px; color: #142E52; font-weight: 800; }
+    .hist-box { padding: 14px; border-radius: 12px; background: #16223b; border: 1px solid rgba(148, 163, 184, 0.14); }
+    .hist-box span { display: block; font-size: 11px; color: #94a3b8; font-weight: 700; }
+    .hist-box strong { display: block; margin-top: 6px; font-size: 22px; color: #f1f5f9; font-weight: 800; }
     .hist-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-    .hist-table th, .hist-table td { padding: 11px 14px; border-bottom: 1px solid #EEF2F7; text-align: left; font-size: 13px; }
-    .hist-table th { font-size: 11px; text-transform: uppercase; color: #64748B; background: #F8FAFC; }
+    .hist-table th, .hist-table td { padding: 11px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); text-align: left; font-size: 13px; }
+    .hist-table th { font-size: 11px; text-transform: uppercase; color: #94a3b8; background: #16223b; }
     @media (max-width: 760px) { .hist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 
@@ -35,8 +35,8 @@ $klasifikasi = is_array($snapshot['klasifikasi'] ?? null) ? $snapshot['klasifika
 
     <section class="hist-card">
         <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#2563EB;letter-spacing:.08em;">Arsip History Laporan</div>
-        <h1 style="margin:6px 0 8px;font-size:24px;color:#142E52;"><?= esc($riwayat['judul_laporan'] ?? 'Laporan') ?></h1>
-        <p style="margin:0;color:#64748B;font-size:13px;">
+        <h1 style="margin:6px 0 8px;font-size:24px;color:#f1f5f9;"><?= esc($riwayat['judul_laporan'] ?? 'Laporan') ?></h1>
+        <p style="margin:0;color:#94a3b8;font-size:13px;">
             Periode: <strong><?= esc(date('d M Y', strtotime((string) $riwayat['tanggal_mulai']))) ?></strong>
             — <strong><?= esc(date('d M Y', strtotime((string) $riwayat['tanggal_akhir']))) ?></strong>
             • Klasifikasi: <strong><?= esc($riwayat['nama_klasifikasi'] ?? 'Semua Klasifikasi') ?></strong>
@@ -53,14 +53,14 @@ $klasifikasi = is_array($snapshot['klasifikasi'] ?? null) ? $snapshot['klasifika
     </section>
 
     <section class="hist-card">
-        <h2 style="margin:0 0 12px;font-size:16px;color:#142E52;">Rekap per Klasifikasi</h2>
+        <h2 style="margin:0 0 12px;font-size:16px;color:#f1f5f9;">Rekap per Klasifikasi</h2>
         <table class="hist-table">
             <thead>
                 <tr><th>Klasifikasi</th><th>Jumlah Permohonan</th></tr>
             </thead>
             <tbody>
                 <?php if (empty($klasifikasi)): ?>
-                    <tr><td colspan="2" style="color:#64748B;">Tidak ada data klasifikasi pada periode ini.</td></tr>
+                    <tr><td colspan="2" style="color:#94a3b8;">Tidak ada data klasifikasi pada periode ini.</td></tr>
                 <?php else: ?>
                     <?php foreach ($klasifikasi as $row): ?>
                         <tr>
@@ -74,14 +74,14 @@ $klasifikasi = is_array($snapshot['klasifikasi'] ?? null) ? $snapshot['klasifika
     </section>
 
     <section class="hist-card">
-        <h2 style="margin:0 0 12px;font-size:16px;color:#142E52;">Rekap per Tujuan</h2>
+        <h2 style="margin:0 0 12px;font-size:16px;color:#f1f5f9;">Rekap per Tujuan</h2>
         <table class="hist-table">
             <thead>
                 <tr><th>Tujuan</th><th>Jumlah Permohonan</th></tr>
             </thead>
             <tbody>
                 <?php if (empty($tujuan)): ?>
-                    <tr><td colspan="2" style="color:#64748B;">Tidak ada data tujuan pada periode ini.</td></tr>
+                    <tr><td colspan="2" style="color:#94a3b8;">Tidak ada data tujuan pada periode ini.</td></tr>
                 <?php else: ?>
                     <?php foreach ($tujuan as $row): ?>
                         <tr>

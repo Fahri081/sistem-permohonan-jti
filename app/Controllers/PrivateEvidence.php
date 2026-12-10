@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Libraries\PimpinanRole;
 use App\Models\BuktiFisikPermohonanModel;
 use App\Models\BuktiPengambilanPermohonanModel;
 use App\Models\PermohonanModel;
@@ -61,6 +62,28 @@ class PrivateEvidence extends Controller
         );
     }
 
+    public function pimpinanBuktiFisik(int $idPermohonan, string $filename)
+    {
+        $permohonan = $this->findPimpinanPermohonan($idPermohonan);
+
+        if (! $permohonan) {
+            return $this->notFound();
+        }
+
+        return $this->serveEvidence($idPermohonan, $filename, 'bukti_fisik', $permohonan);
+    }
+
+    public function pimpinanBuktiPengambilan(int $idPermohonan, string $filename)
+    {
+        $permohonan = $this->findPimpinanPermohonan($idPermohonan);
+
+        if (! $permohonan) {
+            return $this->notFound();
+        }
+
+        return $this->serveEvidence($idPermohonan, $filename, 'bukti_pengambilan', $permohonan);
+    }
+
     public function adminBuktiPengambilan(int $idPermohonan, string $filename)
     {
         $permohonan = $this->findAdminPermohonan($idPermohonan);
@@ -95,12 +118,35 @@ class PrivateEvidence extends Controller
     {
         if (
             ! session('logged_in')
-            || ! in_array((string) session('role'), ['admin', 'super_admin', 'sekjur', 'kajur', 'kps'], true)
+            || ! in_array((string) session('role'), ['admin', 'super_admin'], true)
         ) {
             return null;
         }
 
         return (new PermohonanModel())->find($idPermohonan);
+    }
+
+    private function findPimpinanPermohonan(int $idPermohonan): ?array
+    {
+        $role = (string) session('role');
+        $targetName = PimpinanRole::targetName($role);
+
+        if (! session('logged_in') || $targetName === null) {
+            return null;
+        }
+
+        return db_connect()
+            ->table('permohonan')
+            ->select('permohonan.*')
+            ->join('tujuan', 'tujuan.id_tujuan = permohonan.id_tujuan')
+            ->where('permohonan.id_permohonan', $idPermohonan)
+            ->where(
+                'LOWER(TRIM(tujuan.nama_tujuan)) = ' . db_connect()->escape(strtolower($targetName)),
+                null,
+                false
+            )
+            ->get()
+            ->getRowArray() ?: null;
     }
 
     private function serveEvidence(
