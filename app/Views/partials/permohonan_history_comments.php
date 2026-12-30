@@ -61,7 +61,7 @@ $roleBadgeLabel = static function (string $role): string {
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
         padding: 20px 22px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, .03);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
     }
 
     .jti-extra-head {
@@ -212,7 +212,7 @@ $roleBadgeLabel = static function (string $role): string {
         align-items: center;
         gap: 7px;
         font-size: 12px;
-        font-weight: 800;
+        font-weight: 700;
         color: #f1f5f9;
     }
 
@@ -232,7 +232,7 @@ $roleBadgeLabel = static function (string $role): string {
 
     .jti-comment-body {
         font-size: 12.5px;
-        color: #cbd5e1;
+        color: #e2e8f0;
         line-height: 1.55;
     }
 

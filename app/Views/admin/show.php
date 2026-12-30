@@ -72,14 +72,14 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        color: #94a3b8;
+        color: var(--muted);
         text-decoration: none;
         font-size: 12px;
         font-weight: 600;
     }
 
     .admin-back:hover {
-        color: #dbeafe;
+        color: var(--royal);
     }
 
     .admin-detail-main-row {
@@ -98,7 +98,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         font-size: 10px;
         font-weight: 800;
         letter-spacing: .09em;
-        color: #94a3b8;
+        color: var(--muted);
         text-transform: uppercase;
         margin-bottom: 4px;
     }
@@ -107,12 +107,12 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         margin: 0;
         font-size: 23px;
         line-height: 1.2;
-        color: #f1f5f9;
+        color: var(--text);
     }
 
     .admin-detail-subtitle {
         margin: 5px 0 0;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 12px;
     }
 
@@ -123,7 +123,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         padding: 7px 12px;
         border-radius: 999px;
         border: 1px solid rgba(148, 163, 184, 0.14);
-        background: #0f172a;
+        background: var(--surface);
         font-size: 11.5px;
         font-weight: 700;
         white-space: nowrap;
@@ -194,7 +194,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-card {
         position: relative;
         z-index: 1;
-        background: #0f172a;
+        background: var(--surface);
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
         padding: 20px 22px;
@@ -234,8 +234,8 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     }
 
     .admin-card-icon.navy {
-        background: #16223b;
-        color: #dbeafe;
+        background: var(--surface-soft);
+        color: var(--text);
     }
 
     .admin-card-icon.green {
@@ -246,13 +246,13 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-card-title h2 {
         margin: 0;
         font-size: 15px;
-        color: #f1f5f9;
+        color: var(--text);
     }
 
     .admin-card-title p {
         margin: 3px 0 0;
         font-size: 11px;
-        color: #94a3b8;
+        color: var(--muted);
         line-height: 1.4;
     }
 
@@ -269,8 +269,8 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         border-radius: 12px;
         display: grid;
         place-items: center;
-        background: #16223b;
-        color: #dbeafe;
+        background: var(--surface-soft);
+        color: var(--text);
         font-size: 17px;
         font-weight: 800;
     }
@@ -278,13 +278,13 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-student-name {
         margin: 0;
         font-size: 16px;
-        color: #f1f5f9;
+        color: var(--text);
     }
 
     .admin-student-role {
         margin: 3px 0 0;
         font-size: 11px;
-        color: #94a3b8;
+        color: var(--muted);
     }
 
     .admin-contact-grid {
@@ -293,13 +293,13 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         gap: 12px;
         margin-top: 16px;
         padding-top: 16px;
-        border-top: 1px solid #f1f5f9;
+        border-top: 1px solid var(--border);
     }
 
     .admin-field-label {
         display: block;
         margin-bottom: 5px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 10px;
         font-weight: 800;
         letter-spacing: .07em;
@@ -308,7 +308,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 
     .admin-field-value {
         display: block;
-        color: #cbd5e1;
+        color: var(--text);
         font-size: 12px;
         line-height: 1.45;
         overflow-wrap: anywhere;
@@ -325,16 +325,16 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     }
 
     .admin-request-item .admin-field-value.highlight {
-        color: #dbeafe;
+        color: var(--text);
         font-weight: 700;
     }
 
     .admin-description {
-        background: #16223b;
+        background: var(--surface-soft);
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 9px;
         padding: 10px 12px;
-        color: #cbd5e1;
+        color: var(--muted);
         min-height: 48px;
         font-size: 12px;
         line-height: 1.5;
@@ -347,19 +347,19 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-side-status {
         padding: 13px;
         border-radius: 10px;
-        background: #16223b;
+        background: var(--surface-soft);
         border: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     .admin-side-status strong {
         display: block;
-        color: #f1f5f9;
+        color: var(--text);
         font-size: 15px;
         margin-bottom: 3px;
     }
 
     .admin-side-status span {
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 11px;
         line-height: 1.45;
     }
@@ -367,9 +367,9 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-photo-count {
         padding: 5px 8px;
         border-radius: 8px;
-        background: #16223b;
+        background: var(--surface-soft);
         border: 1px solid rgba(148, 163, 184, 0.14);
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 10.5px;
         font-weight: 700;
         white-space: nowrap;
@@ -387,7 +387,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         overflow: hidden;
         border-radius: 10px;
         border: 1px solid rgba(148, 163, 184, 0.14);
-        background: #16223b;
+        background: var(--surface-soft);
         aspect-ratio: 4 / 3;
     }
 
@@ -420,25 +420,25 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         border: 1px dashed rgba(148, 163, 184, 0.14);
         border-radius: 10px;
         text-align: center;
-        background: #16223b;
+        background: var(--surface-soft);
     }
 
     .admin-photo-empty i {
         font-size: 22px;
-        color: #94a3b8;
+        color: var(--muted);
         margin-bottom: 8px;
     }
 
     .admin-photo-empty strong {
         display: block;
         font-size: 12px;
-        color: #cbd5e1;
+        color: var(--text);
     }
 
     .admin-photo-empty span {
         display: block;
         margin-top: 4px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 11px;
         line-height: 1.4;
     }
@@ -458,7 +458,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-control label {
         display: block;
         margin-bottom: 6px;
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 10px;
         font-weight: 800;
         letter-spacing: .07em;
@@ -470,8 +470,8 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         width: 100%;
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 8px;
-        background: #0f172a;
-        color: #cbd5e1;
+        background: var(--surface);
+        color: var(--text);
         font: inherit;
         font-size: 12px;
         box-sizing: border-box;
@@ -500,7 +500,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     .admin-decision-note {
         margin-top: -2px;
         margin-bottom: 13px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 10.5px;
         line-height: 1.45;
     }
@@ -600,6 +600,14 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
         border-radius: 10px;
     }
 
+}
+
+html[data-theme="light"] .admin-description,
+html[data-theme="light"] .admin-side-status,
+html[data-theme="light"] .admin-photo-count,
+html[data-theme="light"] .admin-photo-empty {
+    background: var(--surface-soft);
+    border-color: var(--border);
 }
 </style>
 
@@ -736,7 +744,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                             <?php if (! empty($permohonan['deskripsi'])): ?>
                                 <?= nl2br(esc($permohonan['deskripsi'])) ?>
                             <?php else: ?>
-                                <span style="color:#94a3b8;">Tidak ada deskripsi tambahan.</span>
+                                <span style="color:var(--muted);">Tidak ada deskripsi tambahan.</span>
                             <?php endif; ?>     
                         </div>
                     </div>
@@ -859,7 +867,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                         border:1px solid rgba(148, 163, 184, 0.14);
                         border-radius:10px;
                         overflow:hidden;
-                        background:#0f172a;
+                        background:var(--surface);
                     ">
 
                         <a
@@ -889,7 +897,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                         <div style="
                             padding:10px 12px;
                             font-size:11px;
-                            color:#94a3b8;
+                            color:var(--muted);
                         ">
 
                             Status:
@@ -952,7 +960,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
                         display:block;
                         font-size:12px;
                         font-weight:700;
-                        color:#cbd5e1;
+                        color:var(--muted);
                         margin-bottom:6px;
                     "
                 >
@@ -1338,7 +1346,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
     padding: 28px 26px 24px !important;
     border: 1px solid rgba(148, 163, 184, 0.14) !important;
     border-radius: 20px !important;
-    background: #0f172a !important;
+    background: var(--surface) !important;
     box-shadow: 0 24px 70px rgba(20, 46, 82, .18) !important;
 }
 
@@ -1366,7 +1374,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 
 .jti-swal-title {
     margin: 0 !important;
-    color: #f1f5f9 !important;
+    color: var(--text) !important;
     font-size: 18px !important;
     line-height: 1.3 !important;
     font-weight: 800 !important;
@@ -1376,7 +1384,7 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 .jti-swal-text {
     margin: 9px auto 0 !important;
     max-width: 340px;
-    color: #94a3b8 !important;
+    color: var(--muted) !important;
     font-size: 12px !important;
     line-height: 1.6 !important;
 }
@@ -1409,13 +1417,13 @@ $loopKe = max(1, (int) ($permohonan['loop_ke'] ?? 1));
 }
 
 .jti-swal-cancel {
-    background: #070d18 !important;
-    color: #cbd5e1 !important;
+    background: var(--surface-soft) !important;
+    color: var(--muted) !important;
     border: 1px solid rgba(148, 163, 184, 0.14) !important;
 }
 
 .jti-swal-cancel:hover {
-    background: #16223b !important;
+    background: var(--surface-soft) !important;
 }
 </style>
 

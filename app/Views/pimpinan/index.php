@@ -34,13 +34,13 @@ $statusIconMeta = static function ($statusName): array {
         'DITOLAK' => ['icon' => 'fa-solid fa-circle-xmark', 'label' => 'Ditolak', 'color' => '#f87171', 'background' => 'rgba(239, 68, 68, 0.16)'],
         'SELESAI' => ['icon' => 'fa-regular fa-circle-check', 'label' => 'Selesai', 'color' => '#34d399', 'background' => 'rgba(16, 185, 129, 0.16)'],
         'DIAMBIL' => ['icon' => 'fa-solid fa-box-open', 'label' => 'Diambil', 'color' => '#818cf8', 'background' => 'rgba(99, 102, 241, 0.16)'],
-        'MENUNGGU VERIFIKASI PENGAMBILAN' => ['icon' => 'fa-solid fa-clock', 'label' => 'Menunggu Verifikasi Pengambilan', 'color' => '#cbd5e1', 'background' => 'rgba(148, 163, 184, 0.16)'],
-        default => ['icon' => 'fa-solid fa-circle-question', 'label' => trim((string) $statusName) ?: 'Status tidak diketahui', 'color' => '#cbd5e1', 'background' => 'rgba(148, 163, 184, 0.16)'],
+        'MENUNGGU VERIFIKASI PENGAMBILAN' => ['icon' => 'fa-solid fa-clock', 'label' => 'Menunggu Verifikasi Pengambilan', 'color' => 'var(--muted)', 'background' => 'rgba(148, 163, 184, 0.16)'],
+        default => ['icon' => 'fa-solid fa-circle-question', 'label' => trim((string) $statusName) ?: 'Status tidak diketahui', 'color' => 'var(--muted)', 'background' => 'rgba(148, 163, 184, 0.16)'],
     };
 };
 ?>
 <style>
-    .leader-page { color: #f1f5f9; }
+    .leader-page { color: var(--text); }
     .leader-hero {
         margin-bottom: 20px;
         padding: 25px 28px;
@@ -53,24 +53,24 @@ $statusIconMeta = static function ($statusName): array {
     .leader-hero h1 { margin: 7px 0 5px; font-size: 25px; letter-spacing: -.03em; }
     .leader-hero p { margin: 0; color: #dce8f8; font-size: 12px; }
     .leader-stat-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; margin-bottom: 18px; }
-    .leader-stat-card { padding: 16px; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 13px; background: #0f172a; }
-    .leader-stat-card span { display: block; color: #94a3b8; font-size: 10px; font-weight: 700; }
-    .leader-stat-card strong { display: block; margin-top: 6px; color: #f1f5f9; font-size: 23px; }
-    .leader-card { border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 15px; background: #0f172a; box-shadow: 0 3px 12px rgba(20,46,82,.03); }
+    .leader-stat-card { padding: 16px; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 13px; background: var(--surface); }
+    .leader-stat-card span { display: block; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .leader-stat-card strong { display: block; margin-top: 6px; color: var(--text); font-size: 23px; }
+    .leader-card { border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 15px; background: var(--surface); box-shadow: 0 3px 12px rgba(20,46,82,.03); }
     .leader-filter { display: flex; align-items: end; gap: 10px; padding: 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
-    .leader-filter label { display: grid; flex: 1; gap: 6px; color: #cbd5e1; font-size: 10px; font-weight: 800; }
-    .leader-filter input, .leader-filter select { height: 39px; padding: 0 11px; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 8px; background: #0f172a; color: #f1f5f9; font-size: 11px; }
+    .leader-filter label { display: grid; flex: 1; gap: 6px; color: var(--muted); font-size: 10px; font-weight: 800; }
+    .leader-filter input, .leader-filter select { height: 39px; padding: 0 11px; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 8px; background: var(--surface); color: var(--text); font-size: 11px; }
     .leader-filter button { height: 39px; padding: 0 15px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font-size: 11px; font-weight: 800; cursor: pointer; }
     .leader-table-wrap { overflow-x: auto; }
     .leader-table { width: 100%; min-width: 820px; border-collapse: collapse; }
-    .leader-table th { padding: 12px 14px; background: #16223b; color: #94a3b8; font-size: 9px; letter-spacing: .06em; text-align: left; text-transform: uppercase; }
-    .leader-table td { padding: 13px 14px; border-top: 1px solid rgba(148, 163, 184, 0.14); color: #cbd5e1; font-size: 11px; vertical-align: middle; }
+    .leader-table th { padding: 12px 14px; background: var(--surface-soft); color: var(--muted); font-size: 9px; letter-spacing: .06em; text-align: left; text-transform: uppercase; }
+    .leader-table td { padding: 13px 14px; border-top: 1px solid rgba(148, 163, 184, 0.14); color: var(--muted); font-size: 11px; vertical-align: middle; }
     .leader-student strong, .leader-student span { display: block; }
-    .leader-student strong { color: #f1f5f9; font-size: 11px; }
-    .leader-student span { margin-top: 3px; color: #94a3b8; font-size: 10px; }
+    .leader-student strong { color: var(--text); font-size: 11px; }
+    .leader-student span { margin-top: 3px; color: var(--muted); font-size: 10px; }
     .leader-status { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; font-size: 13px; }
     .leader-open { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 8px; background: rgba(59, 130, 246, 0.16); color: #60a5fa; font-size: 14px; text-decoration: none; }
-    .leader-empty { padding: 32px 16px; color: #94a3b8; font-size: 12px; text-align: center; }
+    .leader-empty { padding: 32px 16px; color: var(--muted); font-size: 12px; text-align: center; }
     @media (max-width: 900px) { .leader-stat-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
     @media (max-width: 600px) {
         .leader-hero { padding: 20px; }

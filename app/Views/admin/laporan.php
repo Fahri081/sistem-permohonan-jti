@@ -117,7 +117,7 @@ $valuesStatus = [
         font-weight: 800;
         letter-spacing: .12em;
         text-transform: uppercase;
-        color: rgba(15, 23, 42, .72);
+        color: rgba(255, 255, 255, .85);
     }
 
     .report-hero h1 {
@@ -129,7 +129,7 @@ $valuesStatus = [
 
     .report-hero p {
         margin: 9px 0 0;
-        color: rgba(15, 23, 42, .82);
+        color: rgba(255, 255, 255, .85);
         font-size: 14px;
         max-width: 620px;
     }
@@ -150,7 +150,7 @@ $valuesStatus = [
     .stat-card,
     .chart-card,
     .table-card {
-        background: #0f172a;
+        background: var(--surface);
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 18px;
         box-shadow: 0 10px 28px rgba(15, 23, 42, .05);
@@ -174,8 +174,8 @@ $valuesStatus = [
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 12px;
         padding: 0 13px;
-        color: #f1f5f9;
-        background: #16223b;
+        color: var(--text);
+        background: var(--surface-soft);
         outline: none;
         font: inherit;
     }
@@ -183,7 +183,7 @@ $valuesStatus = [
     .filter-group label {
         display: block;
         margin: 0 0 7px;
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 12px;
         font-weight: 800;
         text-transform: uppercase;
@@ -197,8 +197,8 @@ $valuesStatus = [
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 12px;
         padding: 0 13px;
-        color: #f1f5f9;
-        background: #16223b;
+        color: var(--text);
+        background: var(--surface-soft);
         outline: none;
         font: inherit;
     }
@@ -206,7 +206,7 @@ $valuesStatus = [
     .filter-group input:focus {
         border-color: #2563EB;
         box-shadow: 0 0 0 4px rgba(37, 99, 235, .08);
-        background: #0f172a;
+        background: var(--surface);
     }
 
     .filter-actions {
@@ -237,8 +237,8 @@ $valuesStatus = [
 
     .btn-reset-report {
         border: 1px solid rgba(148, 163, 184, 0.14);
-        color: #cbd5e1;
-        background: #0f172a;
+        color: var(--muted);
+        background: var(--surface);
     }
 
     .stats-grid {
@@ -273,12 +273,12 @@ $valuesStatus = [
         margin: 18px 0 5px;
         font-size: 30px;
         letter-spacing: -.03em;
-        color: #f1f5f9;
+        color: var(--text);
     }
 
     .stat-card p {
         margin: 0;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 13px;
         font-weight: 700;
     }
@@ -286,7 +286,7 @@ $valuesStatus = [
     .stat-progress {
         margin-top: 14px;
         height: 7px;
-        background: #16223b;
+        background: var(--surface-soft);
         border-radius: 999px;
         overflow: hidden;
     }
@@ -319,13 +319,13 @@ $valuesStatus = [
 
     .card-heading h2 {
         margin: 0;
-        color: #f1f5f9;
+        color: var(--text);
         font-size: 16px;
     }
 
     .card-heading p {
         margin: 5px 0 0;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 12px;
     }
 
@@ -380,15 +380,15 @@ $valuesStatus = [
     }
 
     .report-table th {
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 11px;
         letter-spacing: .07em;
         text-transform: uppercase;
-        background: #16223b;
+        background: var(--surface-soft);
     }
 
     .report-table td {
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 13px;
     }
 
@@ -399,21 +399,21 @@ $valuesStatus = [
     .empty-report {
         padding: 30px 20px;
         text-align: center;
-        color: #94a3b8;
+        color: var(--muted);
     }
 
     .empty-report i {
         font-size: 25px;
         margin-bottom: 9px;
-        color: #94a3b8;
+        color: var(--muted);
     }
 
     .report-note {
         padding: 14px 16px;
         border-radius: 14px;
         border: 1px dashed rgba(148, 163, 184, 0.14);
-        background: #16223b;
-        color: #cbd5e1;
+        background: var(--surface-soft);
+        color: var(--muted);
         font-size: 12px;
         line-height: 1.6;
     }
@@ -785,7 +785,7 @@ $valuesStatus = [
                             <?php foreach ($riwayatLaporan as $rl): ?>
                                 <tr>
                                     <td>
-                                        <a href="<?= site_url('admin/laporan/riwayat/' . (int) $rl['id_riwayat_laporan']) ?>" title="Buka History Laporan" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:#16223b;color:#2563EB;border:1px solid rgba(148, 163, 184, 0.14);">
+                                        <a href="<?= site_url('admin/laporan/riwayat/' . (int) $rl['id_riwayat_laporan']) ?>" title="Buka History Laporan" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--surface-soft);color:#2563EB;border:1px solid rgba(148, 163, 184, 0.14);">
                                             <i class="fa-regular fa-eye"></i>
                                         </a>
                                     </td>
@@ -853,12 +853,12 @@ $valuesStatus = [
                             ?>
                             <tr>
                                 <td>
-                                    <a href="<?= site_url('admin/permohonan/' . (int) $trx['id_permohonan']) ?>" title="Lihat Detail Permohonan" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:#16223b;color:#2563EB;border:1px solid rgba(148, 163, 184, 0.14);">
+                                    <a href="<?= site_url('admin/permohonan/' . (int) $trx['id_permohonan']) ?>" title="Lihat Detail Permohonan" style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--surface-soft);color:#2563EB;border:1px solid rgba(148, 163, 184, 0.14);">
                                         <i class="fa-regular fa-eye"></i>
                                     </a>
                                 </td>
                                 <td>
-                                    <span title="<?= esc($st ?: '-') ?>" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:#16223b;color:<?= $stColor ?>;border:1px solid rgba(148, 163, 184, 0.14);">
+                                    <span title="<?= esc($st ?: '-') ?>" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:var(--surface-soft);color:<?= $stColor ?>;border:1px solid rgba(148, 163, 184, 0.14);">
                                         <i class="<?= esc($stIcon) ?>"></i>
                                     </span>
                                 </td>
@@ -893,6 +893,74 @@ document.addEventListener('DOMContentLoaded', function () {
     const trendLabels = <?= json_encode($trenLabels, JSON_UNESCAPED_UNICODE) ?>;
     const trendValues = <?= json_encode($trenValues) ?>;
 
+    const reportCharts = [];
+    function getChartTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+        return isDark
+            ? {
+                grid: 'rgba(148, 163, 184, 0.22)',
+                border: 'rgba(148, 163, 184, 0.35)',
+                text: '#cbd5e1',
+                legendText: '#f1f5f9',
+                tooltipBackground: '#0f172a',
+                tooltipBorder: 'rgba(148, 163, 184, 0.35)',
+                tooltipText: '#f1f5f9'
+            }
+            : {
+                grid: 'rgba(148, 163, 184, 0.30)',
+                border: '#cbd5e1',
+                text: '#475569',
+                legendText: '#475569',
+                tooltipBackground: '#ffffff',
+                tooltipBorder: '#cbd5e1',
+                tooltipText: '#1e293b'
+            };
+    }
+
+    function applyChartTheme(chart) {
+        const theme = getChartTheme();
+        const plugins = chart.options.plugins;
+
+        if (plugins) {
+            const legend = plugins.legend;
+            if (legend && typeof legend === 'object' && legend.labels) {
+                legend.labels.color = theme.legendText;
+            }
+
+            const tooltip = plugins.tooltip && typeof plugins.tooltip === 'object'
+                ? plugins.tooltip
+                : {};
+            plugins.tooltip = {
+                ...tooltip,
+                backgroundColor: theme.tooltipBackground,
+                borderColor: theme.tooltipBorder,
+                borderWidth: 1,
+                titleColor: theme.tooltipText,
+                bodyColor: theme.tooltipText
+            };
+        }
+
+        Object.values(chart.options.scales || {}).forEach(function (scale) {
+            if (!scale || typeof scale !== 'object') {
+                return;
+            }
+
+            scale.ticks = { ...(scale.ticks || {}), color: theme.text };
+            scale.grid = { ...(scale.grid || {}), color: theme.grid };
+            scale.border = { ...(scale.border || {}), color: theme.border };
+        });
+
+        chart.update('none');
+    }
+
+    function createReportChart(canvas, config) {
+        const chart = new Chart(canvas, config);
+        reportCharts.push(chart);
+        applyChartTheme(chart);
+        return chart;
+    }
+
     const commonOptions = {
         responsive: true,
         maintainAspectRatio: false,
@@ -909,7 +977,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const statusCanvas = document.getElementById('statusChart');
     if (statusCanvas) {
-        new Chart(statusCanvas, {
+        createReportChart(statusCanvas, {
             type: 'doughnut',
             data: {
                 labels: statusLabels,
@@ -945,7 +1013,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const tujuanCanvas = document.getElementById('tujuanChart');
     if (tujuanCanvas) {
-        new Chart(tujuanCanvas, {
+        createReportChart(tujuanCanvas, {
             type: 'bar',
             data: {
                 labels: tujuanLabels,
@@ -978,7 +1046,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const trendCanvas = document.getElementById('trendChart');
     if (trendCanvas) {
-        new Chart(trendCanvas, {
+        createReportChart(trendCanvas, {
             type: 'line',
             data: {
                 labels: trendLabels,
@@ -1007,6 +1075,14 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
+
+    const chartThemeObserver = new MutationObserver(function () {
+        reportCharts.forEach(applyChartTheme);
+    });
+    chartThemeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+    });
 
     const mulai = document.getElementById('mulai');
     const akhir = document.getElementById('akhir');

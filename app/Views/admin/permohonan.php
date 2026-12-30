@@ -110,13 +110,13 @@ $initials = static function ($name): string {
 ?>
 
 <style>
-    .admin-requests-page { --navy:#142E52; --blue:#2563EB; --soft:#EAF1FF; --indigo:#4F46E5; --success:#059669; --warning:#D97706; --danger:#DC2626; --text:#172033; --muted:#667085; --border:rgba(148, 163, 184, 0.14); --bg:#F4F7FC; color:var(--text); }
+    .admin-requests-page { --navy:#142E52; --blue:#2563EB; --soft:#EAF1FF; --indigo:#4F46E5; --success:#059669; --warning:#D97706; --danger:#DC2626; color:var(--text); }
     .admin-requests-page * { box-sizing:border-box; }
     .admin-requests-hero { background:linear-gradient(135deg,#142E52 0%,#1f4380 55%,#4F46E5 100%); color:#fff; border-radius:22px; padding:30px; position:relative; overflow:hidden; box-shadow:0 16px 36px rgba(20,46,82,.16); }
     .admin-requests-hero::after { content:""; position:absolute; width:260px; height:260px; border-radius:50%; right:-80px; top:-110px; background:rgba(255,255,255,.10); }
     .hero-eyebrow { font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; opacity:.75; margin-bottom:10px; }
     .hero-title { margin:0; font-size:30px; line-height:1.2; font-weight:800; letter-spacing:-.03em; position:relative; z-index:1; }
-    .hero-copy { margin:9px 0 0; max-width:720px; color:rgba(15, 23, 42, .80); font-size:14px; line-height:1.7; position:relative; z-index:1; }
+    .hero-copy { margin:9px 0 0; max-width:720px; color:rgba(255,255,255,.85); font-size:14px; line-height:1.7; position:relative; z-index:1; }
 
     .request-stats {
     display: grid;
@@ -144,10 +144,10 @@ $initials = static function ($name): string {
     font-weight: 800;
     margin-top: 7px;
 }
-    .request-stat { background:#0f172a; border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 8px 24px rgba(15,23,42,.05); }
+    .request-stat { background:var(--surface, #0f172a); border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:none; }
     .request-stat-top { display:flex; justify-content:space-between; gap:10px; align-items:center; }
     .request-stat-label { color:var(--muted); font-size:12px; font-weight:700; }
-    .request-stat-value { font-size:25px; font-weight:800; margin-top:7px; }
+    .request-stat-value { color:var(--text); font-size:25px; font-weight:800; margin-top:7px; }
     .request-dot { width:9px; height:9px; border-radius:50%; background:#94A3B8; flex:0 0 auto; }
     .request-stat.submitted .request-dot {
     background: #2563EB;
@@ -173,36 +173,36 @@ $initials = static function ($name): string {
     background: #64748B;
 }
 
-    .request-panel { background:#0f172a; border:1px solid var(--border); border-radius:18px; overflow:hidden; box-shadow:0 10px 28px rgba(15,23,42,.05); }
+    .request-panel { background:var(--surface); border:1px solid var(--border); border-radius:18px; overflow:hidden; box-shadow:0 10px 28px rgba(15,23,42,.05); }
     .request-panel-head { padding:20px 20px 16px; border-bottom:1px solid var(--border); }
     .request-panel-title-row { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; margin-bottom:16px; }
     .request-panel-title { margin:0; font-size:19px; font-weight:800; }
     .request-panel-subtitle { margin:5px 0 0; color:var(--muted); font-size:13px; }
     .request-count { font-size:12px; font-weight:800; color:var(--navy); background:var(--soft); padding:8px 11px; border-radius:999px; white-space:nowrap; }
     .request-filters { display:grid; grid-template-columns:minmax(0,1fr) 180px 190px auto; gap:10px; }
-    .request-input, .request-select { width:100%; border:1px solid var(--border); background:#0f172a; border-radius:11px; padding:11px 13px; font:inherit; font-size:13px; color:var(--text); outline:none; transition:.18s ease; }
+    .request-input, .request-select { width:100%; border:1px solid var(--border); background:var(--surface); border-radius:11px; padding:11px 13px; font:inherit; font-size:13px; color:var(--text); outline:none; transition:.18s ease; }
     .request-input:focus, .request-select:focus { border-color:#93C5FD; box-shadow:0 0 0 4px rgba(37,99,235,.10); }
     .request-search-wrap { position:relative; }
-    .request-search-wrap svg { position:absolute; width:16px; height:16px; left:13px; top:50%; transform:translateY(-50%); color:#94A3B8; pointer-events:none; }
+    .request-search-wrap svg { position:absolute; width:16px; height:16px; left:13px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
     .request-search-wrap .request-input { padding-left:39px; }
     .btn-filter { border:0; border-radius:11px; padding:11px 16px; font-weight:800; font-size:13px; cursor:pointer; background:linear-gradient(135deg,#2563EB,#4F46E5); color:#fff; box-shadow:0 8px 16px rgba(37,99,235,.18); }
-    .btn-reset { display:inline-flex; align-items:center; justify-content:center; padding:11px 14px; border:1px solid var(--border); border-radius:11px; background:#0f172a; color:var(--muted); text-decoration:none; font-size:13px; font-weight:700; }
+    .btn-reset { display:inline-flex; align-items:center; justify-content:center; padding:11px 14px; border:1px solid var(--border); border-radius:11px; background:var(--surface); color:var(--muted); text-decoration:none; font-size:13px; font-weight:700; }
     .filter-actions { display:flex; gap:8px; }
 
     .table-wrap { width:100%; overflow:auto; }
     .request-table { width:100%; border-collapse:collapse; min-width:900px; }
-    .request-table th { padding:13px 18px; background:#16223b; border-bottom:1px solid var(--border); color:#94a3b8; font-size:10px; text-transform:uppercase; letter-spacing:.08em; font-weight:800; text-align:left; }
+    .request-table th { padding:13px 18px; background:var(--surface-soft); border-bottom:1px solid var(--border); color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.08em; font-weight:800; text-align:left; }
     .request-table td { padding:16px 18px; border-bottom:1px solid rgba(148, 163, 184, 0.14); vertical-align:middle; font-size:13px; }
-    .request-table tbody tr:hover { background:#16223b; }
+    .request-table tbody tr:hover { background:var(--surface-soft); }
     .request-table tbody tr:last-child td { border-bottom:0; }
-    .req-id { font-weight:800; color:var(--navy); white-space:nowrap; }
+    .req-id { font-weight:800; color:var(--text); white-space:nowrap; }
     .student-cell { display:flex; align-items:center; gap:11px; min-width:190px; }
     .student-avatar { width:36px; height:36px; border-radius:12px; background:var(--soft); color:var(--blue); display:grid; place-items:center; font-weight:800; font-size:12px; flex:0 0 auto; }
     .student-name { font-weight:800; color:var(--text); }
     .student-nim { margin-top:3px; color:var(--muted); font-size:11px; }
     .purpose-cell { max-width:270px; }
     .purpose-title { font-weight:700; line-height:1.45; }
-    .date-cell { white-space:nowrap; color:#cbd5e1; }
+    .date-cell { white-space:nowrap; color:var(--muted); }
     .status-badge { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; font-size:14px; }
     .status-badge::before { display:none; }
     .status-badge.submitted {
@@ -231,13 +231,13 @@ $initials = static function ($name): string {
 }
 
 .status-badge.pending {
-    color: #cbd5e1;
-    background: #16223b;
+    color: var(--muted);
+    background: var(--surface-soft);
 }
 
 .status-badge.unknown {
-    color: #cbd5e1;
-    background: #16223b;
+    color: var(--muted);
+    background: var(--surface-soft);
 }
     .action-link {
     display: inline-flex;
@@ -253,7 +253,7 @@ $initials = static function ($name): string {
     border-radius: 10px;
 
     color: var(--blue);
-    background: #16223b;
+    background: var(--surface-soft);
 
     font-size: 14px;
     font-weight: 800;
@@ -269,19 +269,40 @@ $initials = static function ($name): string {
     background: #DBEAFE;
 }
 
+    .action-group { display:flex; align-items:center; gap:7px; }
+    .classification-modal { width:min(460px, calc(100vw - 32px)); border:1px solid var(--border); border-radius:16px; padding:0; background:var(--surface); color:var(--text); box-shadow:0 24px 64px rgba(15,23,42,.30); }
+    .classification-modal::backdrop { background:rgba(2,6,23,.72); backdrop-filter:blur(4px); }
+    .classification-modal-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; border-bottom:1px solid var(--border); }
+    .classification-modal-header h3 { margin:0; font-size:17px; }
+    .classification-modal-close { width:34px; height:34px; border:0; border-radius:9px; background:transparent; color:var(--muted); cursor:pointer; }
+    .classification-modal-body { padding:20px; }
+    .classification-modal-body label { display:block; margin-bottom:8px; color:var(--text); font-size:12px; font-weight:800; }
+    .classification-modal-select { width:100%; height:42px; border:1px solid var(--border); border-radius:10px; background:var(--surface-soft); color:var(--text); padding:0 12px; }
+    .classification-modal-select option { background:var(--surface); color:var(--text); }
+    .classification-modal-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
+    .classification-modal-cancel, .classification-modal-save { height:40px; border-radius:10px; padding:0 14px; font-weight:800; cursor:pointer; }
+    .classification-modal-cancel { border:1px solid var(--border); background:transparent; color:var(--text); }
+    .classification-modal-save { border:0; background:var(--blue); color:#fff; }
+    [data-theme="light"] .admin-requests-page { --text:#172033; --muted:#667085; --border:#e2e8f0; --bg:#f4f7fc; }
+    [data-theme="light"] .request-stat, [data-theme="light"] .request-panel, [data-theme="light"] .request-table th, [data-theme="light"] .request-table tbody tr:hover, [data-theme="light"] .btn-reset, [data-theme="light"] .action-link, [data-theme="light"] .empty-icon, [data-theme="light"] .pagination-btn { background:#ffffff; }
+    [data-theme="light"] .request-table th { color:#667085; }
+    [data-theme="light"] .date-cell { color:#475467; }
+    [data-theme="light"] .pagination-btn { color:#475467; }
+    [data-theme="light"] .pagination-btn:hover, [data-theme="light"] .pagination-btn.disabled { background:#f1f5f9; color:#475467; }
+
     .empty-state { padding:52px 24px; text-align:center; }
-    .empty-icon { width:56px; height:56px; margin:0 auto 14px; border-radius:18px; background:#16223b; color:#94a3b8; display:grid; place-items:center; }
+    .empty-icon { width:56px; height:56px; margin:0 auto 14px; border-radius:18px; background:var(--surface-soft); color:var(--muted); display:grid; place-items:center; }
     .empty-title { font-size:17px; font-weight:800; margin-bottom:6px; }
     .empty-copy { max-width:440px; margin:0 auto; color:var(--muted); font-size:13px; line-height:1.7; }
     .pagination-wrap { padding:15px 18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; gap:16px; align-items:center; color:var(--muted); font-size:12px; flex-wrap:wrap; }
     .pagination-info { line-height:1.5; }
     .pagination-info strong { color:var(--text); font-weight:800; }
     .pagination-controls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-    .pagination-btn { min-width:34px; height:34px; padding:0 10px; border:1px solid var(--border); border-radius:10px; display:inline-flex; align-items:center; justify-content:center; color:#cbd5e1; background:#0f172a; text-decoration:none; font-size:12px; font-weight:800; transition:.15s ease; }
-    .pagination-btn:hover { background:#16223b; border-color:rgba(148, 163, 184, 0.14); color:var(--navy); }
+    .pagination-btn { min-width:34px; height:34px; padding:0 10px; border:1px solid var(--border); border-radius:10px; display:inline-flex; align-items:center; justify-content:center; color:var(--muted); background:var(--surface); text-decoration:none; font-size:12px; font-weight:800; transition:.15s ease; }
+    .pagination-btn:hover { background:var(--surface-soft); border-color:rgba(148, 163, 184, 0.14); color:var(--text); }
     .pagination-btn.active { background:var(--blue); border-color:var(--blue); color:#fff; }
-    .pagination-btn.disabled { color:#94a3b8; background:#16223b; pointer-events:none; }
-    .pagination-ellipsis { padding:0 3px; color:#94a3b8; font-weight:800; }
+    .pagination-btn.disabled { color:var(--muted); background:var(--surface-soft); pointer-events:none; }
+    .pagination-ellipsis { padding:0 3px; color:var(--muted); font-weight:800; }
 
 
    @media (max-width: 700px) {
@@ -508,7 +529,7 @@ $initials = static function ($name): string {
                         $statusIcon = $statusMeta['icon'] ?? 'fa-solid fa-circle-dot';
                         $studentName = $item['nama_lengkap'] ?? $item['nama_mahasiswa'] ?? $item['nama_user'] ?? $item['nama'] ?? 'Mahasiswa';
                         $nim = $item['nim'] ?? '-';
-                        $klasifikasiNama = $item['nama_klasifikasi'] ?? 'Umum';
+                        $klasifikasiNama = trim((string) ($item['nama_klasifikasi'] ?? '')) ?: 'Belum diklasifikasi';
                         $target = $item['nama_tujuan'] ?? $item['tujuan'] ?? 'Tidak diketahui';
                         $purpose = $item['keperluan'] ?? $item['deskripsi'] ?? '-';
                         $id = $item['id_permohonan'] ?? $item['id'] ?? '-';
@@ -517,9 +538,23 @@ $initials = static function ($name): string {
                         ?>
                         <tr>
                             <td>
-                                <a class="action-link" href="<?= site_url('admin/permohonan/' . $id) ?>" title="Lihat Detail &amp; Komentar" aria-label="Detail Permohonan">
-                                    <i class="fa-regular fa-eye"></i>
-                                </a>
+                                <div class="action-group">
+                                    <a class="action-link" href="<?= site_url('admin/permohonan/' . $id) ?>" title="Lihat Detail &amp; Komentar" aria-label="Detail Permohonan">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </a>
+                                    <?php if (! $isReadOnly): ?>
+                                        <button
+                                            type="button"
+                                            class="action-link classification-edit-button"
+                                            data-modal="classification-modal-<?= (int) $id ?>"
+                                            data-current-classification="<?= esc((string) ($item['id_klasifikasi'] ?? '')) ?>"
+                                            title="Edit Klasifikasi"
+                                            aria-label="Edit Klasifikasi Permohonan <?= esc((string) $id) ?>"
+                                        >
+                                            <i class="fa-solid fa-tag"></i>
+                                        </button>
+                                    <?php endif; ?>
+                                </div>
                             </td>
                             <td>
                                 <span class="status-badge <?= esc($statusMeta['class']) ?>" title="<?= esc($statusName) ?>" aria-label="<?= esc($statusName) ?>">
@@ -575,7 +610,7 @@ $initials = static function ($name): string {
             ? min($currentPage * $perPage, $totalFiltered)
             : 0;
 
-        $buildPageUrl = static function (int $page) use ($keywordValue, $statusValue): string {
+        $buildPageUrl = static function (int $page) use ($keywordValue, $statusValue, $klasifikasiValue): string {
             $params = ['page' => $page];
 
             if ($keywordValue !== '') {
@@ -584,6 +619,10 @@ $initials = static function ($name): string {
 
             if ($statusValue !== '') {
                 $params['status'] = $statusValue;
+            }
+
+            if ($klasifikasiValue !== '') {
+                $params['klasifikasi'] = $klasifikasiValue;
             }
 
             return site_url('admin/permohonan') . '?' . http_build_query($params);
@@ -655,5 +694,57 @@ $initials = static function ($name): string {
         </div>
     </section>
 </div>
+
+<?php foreach ($rows as $item): ?>
+    <?php $id = $item['id_permohonan'] ?? $item['id'] ?? null; ?>
+    <?php if (! $isReadOnly && $id !== null): ?>
+        <dialog class="classification-modal" id="classification-modal-<?= (int) $id ?>">
+            <form method="post" action="<?= site_url('admin/permohonan/' . (int) $id . '/klasifikasi') ?>">
+                <?= csrf_field() ?>
+                <div class="classification-modal-header">
+                    <h3>Edit Klasifikasi</h3>
+                    <button type="button" class="classification-modal-close" aria-label="Tutup modal" data-close-modal><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="classification-modal-body">
+                    <label for="classification-select-<?= (int) $id ?>">Klasifikasi Permohonan</label>
+                    <select class="classification-modal-select" id="classification-select-<?= (int) $id ?>" name="id_klasifikasi">
+                        <option value="" <?= ($item['id_klasifikasi'] ?? null) === null ? 'selected' : '' ?>>-- Belum diklasifikasi --</option>
+                        <?php foreach ($klasifikasiList as $kl): ?>
+                            <?php if (! isset($kl['is_active']) || (int) $kl['is_active'] === 1): ?>
+                                <option value="<?= (int) $kl['id_klasifikasi'] ?>" <?= (int) ($item['id_klasifikasi'] ?? 0) === (int) $kl['id_klasifikasi'] ? 'selected' : '' ?>><?= esc($kl['nama_klasifikasi']) ?></option>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </select>
+                    <div class="classification-modal-actions">
+                        <button type="button" class="classification-modal-cancel" data-close-modal>Batal</button>
+                        <button type="submit" class="classification-modal-save">Simpan</button>
+                    </div>
+                </div>
+            </form>
+        </dialog>
+    <?php endif; ?>
+<?php endforeach; ?>
+
+<script>
+(function () {
+    document.querySelectorAll('.classification-edit-button').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var modal = document.getElementById(button.dataset.modal);
+            if (modal) modal.showModal();
+        });
+    });
+    document.querySelectorAll('[data-close-modal]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var modal = button.closest('dialog');
+            if (modal) modal.close();
+        });
+    });
+    document.querySelectorAll('.classification-modal').forEach(function (modal) {
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal) modal.close();
+        });
+    });
+})();
+</script>
 
 <?= $this->endSection() ?>

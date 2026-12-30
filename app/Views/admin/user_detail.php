@@ -53,7 +53,7 @@ $initial = $nama !== ''
         align-items: center;
         gap: 7px;
         margin-bottom: 12px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 11px;
         text-decoration: none;
     }
@@ -64,7 +64,7 @@ $initial = $nama !== ''
 
     .detail-header h1 {
         margin: 0;
-        color: #f1f5f9;
+        color: var(--text);
         font-size: 28px;
         font-weight: 800;
         letter-spacing: -.025em;
@@ -72,7 +72,7 @@ $initial = $nama !== ''
 
     .detail-header p {
         margin: 6px 0 0;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 13px;
     }
 
@@ -87,7 +87,7 @@ $initial = $nama !== ''
     .info-card {
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 15px;
-        background: #0f172a;
+        background: var(--surface);
         box-shadow: 0 10px 28px rgba(20, 46, 82, .07);
     }
 
@@ -114,14 +114,14 @@ $initial = $nama !== ''
 
     .profile-name {
         margin: 0;
-        color: #f1f5f9;
+        color: var(--text);
         font-size: 19px;
         font-weight: 800;
     }
 
     .profile-id {
         margin-top: 6px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 11px;
     }
 
@@ -140,8 +140,8 @@ $initial = $nama !== ''
     }
 
     .detail-role-mahasiswa {
-        background: #16223b;
-        color: #94a3b8;
+        background: var(--surface-soft);
+        color: var(--muted);
     }
 
     .detail-role-admin {
@@ -157,7 +157,7 @@ $initial = $nama !== ''
     .profile-divider {
         height: 1px;
         margin: 22px 0;
-        background: #16223b;
+        background: var(--surface-soft);
     }
 
     .profile-note {
@@ -165,7 +165,7 @@ $initial = $nama !== ''
     }
 
     .profile-note-label {
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 10px;
         font-weight: 700;
         text-transform: uppercase;
@@ -174,7 +174,7 @@ $initial = $nama !== ''
 
     .profile-note-text {
         margin-top: 6px;
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 11px;
         line-height: 1.6;
     }
@@ -188,14 +188,14 @@ $initial = $nama !== ''
 
     .info-card-header h2 {
         margin: 0;
-        color: #f1f5f9;
+        color: var(--text);
         font-size: 16px;
         font-weight: 800;
     }
 
     .info-card-header p {
         margin: 5px 0 0;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 11px;
     }
 
@@ -216,20 +216,20 @@ $initial = $nama !== ''
     }
 
     .info-label {
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 11px;
         font-weight: 700;
     }
 
     .info-value {
-        color: #cbd5e1;
+        color: var(--text);
         font-size: 12px;
         font-weight: 600;
         word-break: break-word;
     }
 
     .info-value.muted {
-        color: #94a3b8;
+        color: var(--muted);
         font-weight: 500;
     }
 
@@ -247,8 +247,8 @@ $initial = $nama !== ''
         padding: 0 14px;
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 9px;
-        background: #0f172a;
-        color: #cbd5e1;
+        background: var(--surface);
+        color: var(--muted);
         font-size: 12px;
         font-weight: 700;
         text-decoration: none;
@@ -257,7 +257,7 @@ $initial = $nama !== ''
 
     .btn-back:hover {
         border-color: rgba(148, 163, 184, 0.14);
-        background: #16223b;
+        background: var(--surface-soft);
         color: #2563eb;
     }
 

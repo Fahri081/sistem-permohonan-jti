@@ -254,6 +254,13 @@ $routes->group(
             ['filter' => 'role:admin,super_admin']
         );
 
+        // Update Klasifikasi Permohonan (hanya admin & super_admin)
+        $routes->post(
+            'permohonan/(:num)/klasifikasi',
+            'Admin::updateKlasifikasiPermohonan/$1',
+            ['filter' => 'role:admin,super_admin']
+        );
+
         // Verifikasi bukti pengambilan mahasiswa (hanya admin & super_admin)
         $routes->post(
             'permohonan/(:num)/verifikasi-pengambilan',

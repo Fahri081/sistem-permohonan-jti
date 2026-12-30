@@ -224,7 +224,7 @@ function adminFormatDate(?string $date): string
         padding: 18px;
         border: 1px solid var(--border);
         border-radius: 16px;
-        background: #0f172a;
+        background: var(--surface);
         box-shadow: var(--shadow-sm);
 
         transition:
@@ -262,13 +262,18 @@ function adminFormatDate(?string $date): string
         border-color: #173f70;
     }
 
+    html[data-theme="light"] .stat-card.dark {
+        background: var(--surface);
+        border-color: var(--border);
+    }
+
     .stat-card.dark .stat-label,
     .stat-card.dark .stat-value {
-        color: #fff;
+        color: var(--text);
     }
 
     .stat-card.dark .stat-helper {
-        color: #aac3e4;
+        color: var(--muted);
     }
 
     .stat-top {
@@ -323,13 +328,13 @@ function adminFormatDate(?string $date): string
     }
 
     .stat-icon.yellow {
-        background: rgba(255,255,255,.12);
-        color: #ffdf8b;
+        background: rgba(245, 158, 11, .16);
+        color: var(--warning);
     }
 
     .stat-value {
         margin-top: 18px;
-        color: var(--navy);
+        color: var(--text);
         font-size: 29px;
         line-height: 1;
         font-weight: 800;
@@ -358,7 +363,7 @@ function adminFormatDate(?string $date): string
     .panel {
         border: 1px solid var(--border);
         border-radius: 17px;
-        background: #0f172a;
+        background: var(--surface);
         box-shadow: var(--shadow-sm);
         overflow: hidden;
     }
@@ -388,7 +393,7 @@ function adminFormatDate(?string $date): string
     }
 
     .panel-title {
-        color: var(--navy);
+        color: var(--text);
         font-size: 14px;
         font-weight: 800;
     }
@@ -433,8 +438,8 @@ function adminFormatDate(?string $date): string
         padding: 11px 14px;
         border-bottom: 1px solid var(--border-light);
 
-        color: #94a3b8;
-        background: #16223b;
+        color: var(--muted);
+        background: var(--surface-soft);
 
         font-size: 8.5px;
         line-height: 1.3;
@@ -462,11 +467,11 @@ function adminFormatDate(?string $date): string
     }
 
     .requests-table tbody tr:hover {
-        background: #16223b;
+        background: var(--surface-soft);
     }
 
     .request-id {
-        color: var(--navy);
+        color: var(--text);
         font-size: 10.5px;
         font-weight: 800;
         white-space: nowrap;
@@ -504,7 +509,7 @@ function adminFormatDate(?string $date): string
     .student-name strong {
         display: block;
 
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 10.5px;
         font-weight: 800;
 
@@ -523,14 +528,14 @@ function adminFormatDate(?string $date): string
     }
 
     .destination-cell {
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 10px;
         font-weight: 600;
         max-width: 170px;
     }
 
     .date-cell {
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 9.5px;
         white-space: nowrap;
     }
@@ -605,8 +610,8 @@ function adminFormatDate(?string $date): string
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 9px;
 
-        background: #0f172a;
-        color: var(--navy);
+        background: var(--surface);
+        color: var(--text);
 
         text-decoration: none;
 
@@ -619,7 +624,7 @@ function adminFormatDate(?string $date): string
     .detail-btn:hover {
         color: var(--royal);
         border-color: #c6d9fb;
-        background: #16223b;
+        background: var(--surface-soft);
     }
 
 
@@ -638,8 +643,8 @@ function adminFormatDate(?string $date): string
         margin: 0 auto 11px;
 
         border-radius: 14px;
-        background: #070d18;
-        color: #94a3b8;
+        background: var(--surface-soft);
+        color: var(--muted);
 
         display: flex;
         align-items: center;
@@ -650,14 +655,14 @@ function adminFormatDate(?string $date): string
 
     .empty-table strong {
         display: block;
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 11.5px;
         font-weight: 800;
     }
 
     .empty-table p {
         margin-top: 4px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 10px;
     }
 
@@ -706,7 +711,7 @@ function adminFormatDate(?string $date): string
     }
 
     .chart-center strong {
-        color: var(--navy);
+        color: var(--text);
         font-size: 20px;
         line-height: 1;
         font-weight: 800;
@@ -753,7 +758,7 @@ function adminFormatDate(?string $date): string
     }
 
     .attention-item:hover {
-        background: #16223b;
+        background: var(--surface-soft);
     }
 
     .attention-icon {
@@ -784,14 +789,14 @@ function adminFormatDate(?string $date): string
     }
 
     .attention-id {
-        color: var(--navy);
+        color: var(--text);
         font-size: 10px;
         font-weight: 800;
     }
 
     .attention-name {
         margin-top: 2px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 9.5px;
     }
 
@@ -822,12 +827,12 @@ function adminFormatDate(?string $date): string
         justify-content: center;
 
         border-radius: 12px;
-        background: #070d18;
-        color: #94a3b8;
+        background: var(--surface-soft);
+        color: var(--muted);
     }
 
     .attention-empty strong {
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 11px;
         font-weight: 800;
     }
@@ -862,7 +867,7 @@ function adminFormatDate(?string $date): string
         border: 1px solid var(--border-light);
         border-radius: 11px;
 
-        background: #16223b;
+        background: var(--surface-soft);
     }
 
     .summary-dot {
@@ -894,13 +899,13 @@ function adminFormatDate(?string $date): string
 
     .summary-label {
         flex: 1;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 9.5px;
         font-weight: 600;
     }
 
     .summary-value {
-        color: var(--navy);
+        color: var(--text);
         font-size: 14px;
         font-weight: 800;
     }
@@ -916,14 +921,9 @@ function adminFormatDate(?string $date): string
 
         border-radius: 13px;
 
-        background:
-            linear-gradient(
-                135deg,
-                #f5f8ff 0%,
-                #eef2ff 100%
-            );
-
-        border: 1px solid rgba(148, 163, 184, 0.14);
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        box-shadow: none;
     }
 
     .completion-top {
@@ -936,7 +936,7 @@ function adminFormatDate(?string $date): string
     }
 
     .completion-top strong {
-        color: var(--navy);
+        color: var(--text);
         font-size: 10px;
         font-weight: 800;
     }
@@ -988,7 +988,7 @@ function adminFormatDate(?string $date): string
 
     .quick-actions-title {
         margin-bottom: 11px;
-        color: var(--navy);
+        color: var(--text);
         font-size: 12px;
         font-weight: 800;
     }
@@ -1006,7 +1006,7 @@ function adminFormatDate(?string $date): string
         border: 1px solid var(--border);
         border-radius: 12px;
 
-        background: #0f172a;
+        background: var(--surface);
 
         text-decoration: none;
 
@@ -1015,7 +1015,7 @@ function adminFormatDate(?string $date): string
 
     .action-card:hover {
         border-color: #cdddf7;
-        background: #16223b;
+        background: var(--surface-soft);
         transform: translateY(-1px);
     }
 
@@ -1038,7 +1038,7 @@ function adminFormatDate(?string $date): string
 
     .action-card strong {
         display: block;
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 9.5px;
         font-weight: 800;
     }
@@ -1047,7 +1047,7 @@ function adminFormatDate(?string $date): string
         display: block;
         margin-top: 2px;
 
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 8.5px;
         line-height: 1.35;
     }

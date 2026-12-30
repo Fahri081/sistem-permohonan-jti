@@ -34,7 +34,7 @@
 
     .users-header h1 {
         margin: 0;
-        color: #f1f5f9;
+        color: var(--text);
         font-size: 29px;
         font-weight: 800;
         letter-spacing: -.025em;
@@ -42,7 +42,7 @@
 
     .users-header p {
         margin: 7px 0 0;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 13px;
         line-height: 1.6;
     }
@@ -90,7 +90,7 @@
         padding: 18px;
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
-        background: #0f172a;
+        background: var(--surface);
         box-shadow: 0 8px 24px rgba(20, 46, 82, .055);
     }
 
@@ -114,7 +114,7 @@
     }
 
     .user-stat-label {
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 12px;
         font-weight: 700;
     }
@@ -132,7 +132,7 @@
     }
 
     .user-stat-number {
-        color: #f1f5f9;
+        color: var(--text);
         font-size: 27px;
         font-weight: 800;
         line-height: 1;
@@ -140,7 +140,7 @@
 
     .user-stat-caption {
         margin-top: 8px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 11px;
     }
 
@@ -153,7 +153,7 @@
         overflow: hidden;
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 15px;
-        background: #0f172a;
+        background: var(--surface);
         box-shadow: 0 10px 28px rgba(20, 46, 82, .07);
     }
 
@@ -169,14 +169,14 @@
 
     .users-card-heading h2 {
         margin: 0;
-        color: #f1f5f9;
+        color: var(--text);
         font-size: 16px;
         font-weight: 800;
     }
 
     .users-card-heading p {
         margin: 5px 0 0;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 11px;
     }
 
@@ -195,7 +195,7 @@
         position: absolute;
         top: 50%;
         left: 12px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 12px;
         transform: translateY(-50%);
     }
@@ -207,15 +207,15 @@
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 9px;
         outline: none;
-        background: #16223b;
-        color: #cbd5e1;
+        background: var(--surface-soft);
+        color: var(--text);
         font-family: inherit;
         font-size: 12px;
     }
 
     .users-search input:focus {
         border-color: #b9c9f5;
-        background: #0f172a;
+        background: var(--surface);
         box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
     }
 
@@ -226,8 +226,8 @@
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 9px;
         outline: none;
-        background: #16223b;
-        color: #cbd5e1;
+        background: var(--surface-soft);
+        color: var(--text);
         font-family: inherit;
         font-size: 12px;
         cursor: pointer;
@@ -252,8 +252,8 @@
     .users-table th {
         padding: 12px 17px;
         border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-        background: #16223b;
-        color: #94a3b8;
+        background: var(--surface-soft);
+        color: var(--muted);
         font-size: 10px;
         font-weight: 800;
         letter-spacing: .06em;
@@ -265,7 +265,7 @@
     .users-table td {
         padding: 14px 17px;
         border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 12px;
         vertical-align: middle;
         white-space: nowrap;
@@ -276,7 +276,7 @@
     }
 
     .users-table tbody tr:hover {
-        background: #16223b;
+        background: var(--surface-soft);
     }
 
     .users-table tbody tr:last-child td {
@@ -285,7 +285,7 @@
 
     .number-cell {
         width: 50px;
-        color: #94a3b8 !important;
+        color: var(--muted) !important;
         font-weight: 700;
     }
 
@@ -320,14 +320,14 @@
     }
 
     .user-name {
-        color: #f1f5f9;
+        color: var(--text);
         font-size: 12px;
         font-weight: 700;
     }
 
     .user-id {
         margin-top: 3px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 10px;
     }
 
@@ -347,8 +347,8 @@
     }
 
     .role-mahasiswa {
-        background: #16223b;
-        color: #94a3b8;
+        background: var(--surface-soft);
+        color: var(--muted);
     }
 
     .role-admin {
@@ -380,15 +380,15 @@
         justify-content: center;
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 8px;
-        background: #0f172a;
-        color: #94a3b8;
+        background: var(--surface);
+        color: var(--muted);
         text-decoration: none;
         transition: .15s ease;
     }
 
     .user-action-btn:hover {
         border-color: rgba(148, 163, 184, 0.14);
-        background: #16223b;
+        background: var(--surface-soft);
         color: #2563eb;
     }
 
@@ -416,21 +416,21 @@
         align-items: center;
         justify-content: center;
         border-radius: 14px;
-        background: #16223b;
-        color: #94a3b8;
+        background: var(--surface-soft);
+        color: var(--muted);
         font-size: 19px;
     }
 
     .users-empty h3 {
         margin: 0;
-        color: #cbd5e1;
+        color: var(--text);
         font-size: 14px;
         font-weight: 800;
     }
 
     .users-empty p {
         margin: 6px 0 0;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 11px;
     }
 
@@ -1016,24 +1016,24 @@
 </script>
 
 <div id="addUserModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:2000;align-items:center;justify-content:center;padding:20px;">
-    <div style="width:min(520px,100%);background:#0f172a;border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(15,23,42,.22);">
+    <div style="width:min(520px,100%);background:var(--surface);border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(15,23,42,.22);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-            <h3 style="margin:0;font-size:17px;font-weight:800;color:#f1f5f9;">Tambah Akun Pengguna</h3>
-            <button type="button" onclick="document.getElementById('addUserModal').style.display='none'" style="border:0;background:transparent;font-size:20px;cursor:pointer;color:#94a3b8;">&times;</button>
+            <h3 style="margin:0;font-size:17px;font-weight:800;color:var(--text);">Tambah Akun Pengguna</h3>
+            <button type="button" onclick="document.getElementById('addUserModal').style.display='none'" style="border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--muted);">&times;</button>
         </div>
         <form method="post" action="<?= site_url('admin/users') ?>" style="display:grid;gap:12px;">
             <?= csrf_field() ?>
             <div>
-                <label style="display:block;font-size:11px;font-weight:800;color:#cbd5e1;margin-bottom:4px;">Nama Lengkap *</label>
+                <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">Nama Lengkap *</label>
                 <input type="text" name="nama_lengkap" required style="width:100%;height:40px;border:1px solid rgba(148, 163, 184, 0.14);border-radius:9px;padding:0 12px;">
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:800;color:#cbd5e1;margin-bottom:4px;">Email *</label>
+                    <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">Email *</label>
                     <input type="email" name="email" required style="width:100%;height:40px;border:1px solid rgba(148, 163, 184, 0.14);border-radius:9px;padding:0 12px;">
                 </div>
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:800;color:#cbd5e1;margin-bottom:4px;">Role *</label>
+                    <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">Role *</label>
                     <select name="role" required style="width:100%;height:40px;border:1px solid rgba(148, 163, 184, 0.14);border-radius:9px;padding:0 12px;">
                         <option value="sekjur">Sekjur</option>
                         <option value="kajur">Kajur</option>
@@ -1047,20 +1047,20 @@
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:800;color:#cbd5e1;margin-bottom:4px;">No. HP</label>
+                    <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">No. HP</label>
                     <input type="text" name="no_hp" style="width:100%;height:40px;border:1px solid rgba(148, 163, 184, 0.14);border-radius:9px;padding:0 12px;">
                 </div>
                 <div>
-                    <label style="display:block;font-size:11px;font-weight:800;color:#cbd5e1;margin-bottom:4px;">NIM (Khusus Mahasiswa)</label>
+                    <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">NIM (Khusus Mahasiswa)</label>
                     <input type="text" name="nim" style="width:100%;height:40px;border:1px solid rgba(148, 163, 184, 0.14);border-radius:9px;padding:0 12px;">
                 </div>
             </div>
             <div>
-                <label style="display:block;font-size:11px;font-weight:800;color:#cbd5e1;margin-bottom:4px;">Password *</label>
+                <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:4px;">Password *</label>
                 <input type="password" name="password" minlength="6" required style="width:100%;height:40px;border:1px solid rgba(148, 163, 184, 0.14);border-radius:9px;padding:0 12px;">
             </div>
             <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
-                <button type="button" onclick="document.getElementById('addUserModal').style.display='none'" style="padding:10px 14px;border:1px solid rgba(148, 163, 184, 0.14);border-radius:9px;background:#0f172a;cursor:pointer;font-weight:700;">Batal</button>
+                <button type="button" onclick="document.getElementById('addUserModal').style.display='none'" style="padding:10px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface-soft);color:var(--text);cursor:pointer;font-weight:700;">Batal</button>
                 <button type="submit" style="padding:10px 16px;border:0;border-radius:9px;background:#2563eb;color:#fff;cursor:pointer;font-weight:700;">Simpan User</button>
             </div>
         </form>

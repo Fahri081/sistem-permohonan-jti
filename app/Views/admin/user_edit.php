@@ -30,7 +30,7 @@ $roleLabel = match ($role) {
         align-items: center;
         gap: 7px;
         margin-bottom: 12px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 11px;
         text-decoration: none;
     }
@@ -41,7 +41,7 @@ $roleLabel = match ($role) {
 
     .edit-header h1 {
         margin: 0;
-        color: #f1f5f9;
+        color: var(--text);
         font-size: 28px;
         font-weight: 800;
         letter-spacing: -.025em;
@@ -49,7 +49,7 @@ $roleLabel = match ($role) {
 
     .edit-header p {
         margin: 6px 0 0;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 13px;
     }
 
@@ -57,7 +57,7 @@ $roleLabel = match ($role) {
         max-width: 850px;
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 15px;
-        background: #0f172a;
+        background: var(--surface);
         box-shadow: 0 10px 28px rgba(20, 46, 82, .07);
         overflow: hidden;
     }
@@ -69,14 +69,14 @@ $roleLabel = match ($role) {
 
     .edit-card-header h2 {
         margin: 0;
-        color: #f1f5f9;
+        color: var(--text);
         font-size: 16px;
         font-weight: 800;
     }
 
     .edit-card-header p {
         margin: 5px 0 0;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 11px;
     }
 
@@ -101,7 +101,7 @@ $roleLabel = match ($role) {
     }
 
     .form-label {
-        color: #cbd5e1;
+        color: var(--muted);
         font-size: 11px;
         font-weight: 800;
     }
@@ -117,8 +117,8 @@ $roleLabel = match ($role) {
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 9px;
         outline: none;
-        background: #16223b;
-        color: #cbd5e1;
+        background: var(--surface-soft);
+        color: var(--text);
         font-family: inherit;
         font-size: 12px;
         transition: .18s ease;
@@ -126,7 +126,7 @@ $roleLabel = match ($role) {
 
     .form-control:focus {
         border-color: rgba(148, 163, 184, 0.14);
-        background: #0f172a;
+        background: var(--surface);
         box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
     }
 
@@ -135,7 +135,7 @@ $roleLabel = match ($role) {
     }
 
     .form-help {
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 10px;
         line-height: 1.5;
     }
@@ -148,7 +148,7 @@ $roleLabel = match ($role) {
         margin-bottom: 22px;
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 11px;
-        background: #16223b;
+        background: var(--surface-soft);
     }
 
     .account-info-icon {
@@ -166,7 +166,7 @@ $roleLabel = match ($role) {
 
     .account-info-text strong {
         display: block;
-        color: #cbd5e1;
+        color: var(--text);
         font-size: 11px;
         font-weight: 800;
     }
@@ -174,7 +174,7 @@ $roleLabel = match ($role) {
     .account-info-text span {
         display: block;
         margin-top: 3px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 10px;
     }
 
@@ -206,13 +206,13 @@ $roleLabel = match ($role) {
         align-items: center;
         justify-content: center;
         border: 1px solid rgba(148, 163, 184, 0.14);
-        background: #0f172a;
-        color: #cbd5e1;
+        background: var(--surface);
+        color: var(--muted);
     }
 
     .btn-secondary:hover {
         border-color: rgba(148, 163, 184, 0.14);
-        background: #16223b;
+        background: var(--surface-soft);
         color: #2563eb;
     }
 

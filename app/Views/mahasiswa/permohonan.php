@@ -187,16 +187,17 @@
 
         border-radius: 10px;
 
-        background: #0f172a;
-        color: #f1f5f9;
+        background: #ffffff;
+        color: #1d4ed8;
+        opacity: 1;
+        border: 0;
 
         font-size: 10.5px;
         font-weight: 800;
 
         text-decoration: none;
 
-        box-shadow:
-            0 8px 18px rgba(0,0,0,.12);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
 
         transition:
             transform .18s ease,
@@ -205,12 +206,9 @@
     }
 
     .requests-hero-action:hover {
-        background: #16223b;
-        color: #f1f5f9;
+        background: #eff6ff;
+        color: #142e52;
         transform: translateY(-1px);
-
-        box-shadow:
-            0 11px 22px rgba(0,0,0,.16);
     }
 
     /* =========================================================
@@ -228,52 +226,54 @@
     .summary-card {
         position: relative;
         overflow: hidden;
-
-        min-height: 88px;
-
-        padding: 14px;
-
-        border: 1px solid rgba(148, 163, 184, 0.14);
-        border-radius: 13px;
-
-        background: #0f172a;
-
-        box-shadow:
-            0 3px 12px rgba(20,46,82,.04);
+        min-height: auto;
+        padding: 16px 18px;
+        border-radius: 14px;
+        backdrop-filter: none;
     }
 
     .summary-card-label {
-        color: #7a8799;
-        font-size: 9px;
-        font-weight: 700;
+        margin-bottom: 6px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
         line-height: 1.4;
     }
 
     .summary-card-value {
-        margin-top: 8px;
-
-        color: #f1f5f9;
-
-        font-size: 22px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+        color: var(--text);
+        font-size: 26px;
         font-weight: 800;
-        line-height: 1;
-
-        letter-spacing: -.5px;
+        line-height: 1.1;
+        text-align: left;
     }
 
     .summary-card-bar {
         position: absolute;
         left: 0;
+        right: 0;
         bottom: 0;
-
-        width: 100%;
         height: 3px;
-
-        background: #2563eb;
+        border: 0;
+        border-radius: 0;
+        background: #3b82f6;
+        box-shadow: none;
+        backdrop-filter: none;
     }
 
     .summary-card.diproses .summary-card-bar {
-        background: #4f46e5;
+        background: #d97706;
     }
 
     .summary-card.ditolak .summary-card-bar {
@@ -285,7 +285,7 @@
     }
 
     .summary-card.diambil .summary-card-bar {
-        background: #7c3aed;
+        background: #059669;
     }
 
     /* =========================================================
@@ -302,7 +302,7 @@
     }
 
     .requests-heading h2 {
-        color: #f1f5f9;
+        color: var(--text, #f1f5f9);
         font-size: 15px;
         font-weight: 800;
     }
@@ -324,9 +324,9 @@
         border: 1px solid #dce5f2;
         border-radius: 999px;
 
-        background: #0f172a;
+        background: rgba(59, 130, 246, 0.16);
 
-        color: #94a3b8;
+        color: #93c5fd;
 
         font-size: 9.5px;
         font-weight: 700;
@@ -419,7 +419,7 @@
     ========================================================== */
 
     .request-code {
-        color: #f1f5f9;
+        color: var(--text, #f1f5f9);
         font-size: 10.5px;
         font-weight: 800;
         white-space: nowrap;
@@ -433,7 +433,7 @@
     .request-destination {
         max-width: 190px;
 
-        color: #f1f5f9;
+        color: var(--text, #f1f5f9);
         font-weight: 700;
         line-height: 1.45;
     }
@@ -512,8 +512,8 @@
         border: 1px solid #dce5f2;
         border-radius: 8px;
 
-        background: #0f172a;
-        color: #cbd5e1;
+        background: #16223b;
+        color: #60a5fa;
 
         font-size: 9.5px;
         font-weight: 800;
@@ -638,6 +638,97 @@
             align-items: flex-start;
             flex-direction: column;
         }
+    }
+
+    html[data-theme="light"] .summary-card {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 14px;
+        padding: 16px 18px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    html[data-theme="light"] .summary-card-label {
+        color: #64748b;
+    }
+
+    html[data-theme="light"] .summary-card-value,
+    html[data-theme="light"] .requests-heading h2,
+    html[data-theme="light"] .request-code,
+    html[data-theme="light"] .request-destination {
+        color: #172033;
+    }
+
+    html[data-theme="light"] .requests-count {
+        background: #eaf1ff;
+        color: #1d4ed8;
+        border: 1px solid #dbeafe;
+    }
+
+    html[data-theme="light"] .requests-count strong {
+        color: #1d4ed8;
+    }
+
+    html[data-theme="light"] .requests-card,
+    html[data-theme="light"] .requests-table-wrap {
+        background: #ffffff;
+        border-color: #e2e8f0;
+    }
+
+    html[data-theme="light"] .requests-table th {
+        background: #f8fafc;
+        color: #667085;
+        border-color: #e2e8f0;
+    }
+
+    html[data-theme="light"] .requests-table td {
+        color: #334155;
+        border-color: #e2e8f0;
+    }
+
+    html[data-theme="light"] .requests-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    html[data-theme="light"] .detail-btn {
+        background: #eaf1ff;
+        color: #2563eb;
+        border: 1px solid #dbeafe;
+    }
+
+    html[data-theme="light"] .detail-btn:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+        border-color: #bfdbfe;
+    }
+
+    html[data-theme="dark"] .summary-card {
+        background: #0f172a !important;
+        border: 1px solid rgba(148, 163, 184, 0.14) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    html[data-theme="dark"] .summary-card-value,
+    html[data-theme="dark"] .requests-heading h2,
+    html[data-theme="dark"] .request-code,
+    html[data-theme="dark"] .request-destination {
+        color: #f1f5f9;
+    }
+
+    html[data-theme="dark"] .requests-count {
+        background: rgba(59, 130, 246, 0.16);
+        color: #93c5fd;
+        border: 1px solid rgba(59, 130, 246, 0.20);
+    }
+
+    html[data-theme="dark"] .detail-btn {
+        background: #16223b;
+        color: #60a5fa;
+        border: 1px solid rgba(148, 163, 184, 0.14);
     }
 
     @media (max-width: 480px) {

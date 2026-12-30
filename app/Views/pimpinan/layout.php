@@ -25,10 +25,11 @@ $documentsActive = $currentUri === 'pimpinan'
     || str_starts_with($currentUri, 'pimpinan/permohonan/');
 ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem('jti-theme');document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}}())</script>
     <title><?= $this->renderSection('title') ?: 'Panel Pimpinan - JTI Signature' ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,16 +85,16 @@ $documentsActive = $currentUri === 'pimpinan'
             height: 42px;
             place-items: center;
             border-radius: 13px;
-            background: #0f172a;
-            color: var(--navy);
+            background: var(--surface);
+            color: #e2e8f0;
             font-weight: 800;
         }
         .leader-brand strong, .leader-brand small { display: block; }
         .leader-brand strong { font-size: 14px; }
-        .leader-brand small { margin-top: 3px; color: #a9bfdf; font-size: 10px; }
+        .leader-brand small { margin-top: 3px; color: #e2e8f0; font-size: 10px; }
         .leader-nav-label {
             padding: 10px 11px;
-            color: #8ca5c8;
+            color: rgba(255, 255, 255, .85);
             font-size: 10px;
             font-weight: 800;
             letter-spacing: .12em;
@@ -105,7 +106,7 @@ $documentsActive = $currentUri === 'pimpinan'
             gap: 11px;
             padding: 12px 13px;
             border-radius: 10px;
-            color: #dbeafe;
+            color: rgba(255, 255, 255, .85);
             font-size: 12px;
             font-weight: 700;
             text-decoration: none;
@@ -139,7 +140,7 @@ $documentsActive = $currentUri === 'pimpinan'
             letter-spacing: .1em;
             text-transform: uppercase;
         }
-        .leader-title { color: var(--navy); font-size: 16px; font-weight: 800; }
+        .leader-title { color: var(--text); font-size: 16px; font-weight: 800; }
         .leader-actions { display: flex; align-items: center; gap: 15px; }
         .leader-role { color: var(--muted); font-size: 11px; font-weight: 700; text-align: right; }
         .leader-user { display: flex; align-items: center; gap: 9px; }
@@ -153,7 +154,7 @@ $documentsActive = $currentUri === 'pimpinan'
             color: var(--blue);
             font-weight: 800;
         }
-        .leader-user-name { color: var(--navy); font-size: 11px; font-weight: 800; }
+        .leader-user-name { color: var(--text); font-size: 11px; font-weight: 800; }
         .leader-content { max-width: 1440px; margin: auto; padding: 26px 30px 36px; }
         .leader-alert {
             margin-bottom: 16px;
@@ -180,8 +181,8 @@ $documentsActive = $currentUri === 'pimpinan'
             place-items: center;
             border: 1px solid var(--border);
             border-radius: 11px;
-            background: #0f172a;
-            color: var(--navy);
+            background: var(--surface);
+            color: var(--text);
             cursor: pointer;
         }
         .leader-notification-badge {
@@ -205,7 +206,7 @@ $documentsActive = $currentUri === 'pimpinan'
             overflow: hidden;
             border: 1px solid var(--border);
             border-radius: 14px;
-            background: #0f172a;
+            background: var(--surface);
             box-shadow: 0 18px 45px rgba(20,46,82,.16);
         }
         .leader-notification-popup.show { display: block; }
@@ -217,7 +218,7 @@ $documentsActive = $currentUri === 'pimpinan'
             padding: 13px 15px;
         }
         .leader-notification-head { align-items: center; border-bottom: 1px solid var(--border); }
-        .leader-notification-head strong { color: var(--navy); font-size: 12px; }
+        .leader-notification-head strong { color: var(--text); font-size: 12px; }
         .leader-notification-head form { margin: 0; }
         .leader-notification-head button {
             border: 0;
@@ -227,9 +228,9 @@ $documentsActive = $currentUri === 'pimpinan'
             font-weight: 700;
             cursor: pointer;
         }
-        .leader-notification-item { width: 100%; border: 0; border-bottom: 1px solid rgba(148, 163, 184, 0.14); background: #0f172a; text-align: left; cursor: pointer; }
-        .leader-notification-item.unread { background: #16223b; }
-        .leader-notification-item strong { display: block; margin-bottom: 4px; color: var(--navy); font-size: 11px; }
+        .leader-notification-item { width: 100%; border: 0; border-bottom: 1px solid rgba(148, 163, 184, 0.14); background: var(--surface); text-align: left; cursor: pointer; }
+        .leader-notification-item.unread { background: var(--surface-soft); }
+        .leader-notification-item strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 11px; }
         .leader-notification-item span { display: block; color: var(--muted); font-size: 10px; line-height: 1.5; }
         .leader-notification-empty { padding: 20px; color: var(--muted); font-size: 11px; text-align: center; }
         .leader-notification-footer { padding: 11px 15px; text-align: center; }
@@ -247,6 +248,45 @@ $documentsActive = $currentUri === 'pimpinan'
             .leader-actions { gap: 9px; }
             .leader-role { max-width: 150px; font-size: 9px; }
             .leader-user-name { display: none; }
+        }
+
+        html[data-theme="light"] {
+            color-scheme: light;
+            --bg: #f4f7fc;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        html[data-theme="light"] .leader-topbar {
+            background: rgba(255,255,255,.94);
+            border-color: #e2e8f0;
+        }
+
+        html[data-theme="light"] .leader-title,
+        html[data-theme="light"] .leader-user-name {
+            color: #172033;
+        }
+
+        html[data-theme="light"] .leader-notification-button,
+        html[data-theme="light"] .theme-toggle {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #334155;
+        }
+
+        html[data-theme="light"] .leader-sidebar .leader-brand,
+        html[data-theme="light"] .leader-sidebar .leader-brand strong,
+        html[data-theme="light"] .leader-sidebar .leader-brand small,
+        html[data-theme="light"] .leader-sidebar .leader-nav-label,
+        html[data-theme="light"] .leader-sidebar .leader-nav-link {
+            color: #e2e8f0;
         }
     </style>
     <?= $this->renderSection('head') ?>
@@ -281,6 +321,9 @@ $documentsActive = $currentUri === 'pimpinan'
                 <div class="leader-title">Sistem Tanda Tangan JTI</div>
             </div>
             <div class="leader-actions">
+                <button type="button" class="leader-notification-button theme-toggle" id="themeToggle" title="Ganti tema" aria-label="Ganti antara dark mode dan light mode">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
                 <div class="leader-notification">
                     <button class="leader-notification-button" id="notificationButton" type="button" aria-label="Notifikasi" aria-expanded="false">
                         <i class="fa-regular fa-bell"></i>
@@ -355,5 +398,25 @@ $documentsActive = $currentUri === 'pimpinan'
 </script>
 <?= $this->include('partials/push_notifications_script') ?>
 <?= $this->renderSection('scripts') ?>
+<script>
+(function () {
+    var button = document.getElementById('themeToggle');
+    if (! button) return;
+    function syncThemeIcon() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var icon = button.querySelector('i');
+        if (icon) icon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        button.setAttribute('title', dark ? 'Beralih ke Light Mode' : 'Beralih ke Dark Mode');
+        button.setAttribute('aria-label', dark ? 'Beralih ke Light Mode' : 'Beralih ke Dark Mode');
+    }
+    syncThemeIcon();
+    button.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('jti-theme', next); } catch (e) {}
+        syncThemeIcon();
+    });
+})();
+</script>
 </body>
 </html>

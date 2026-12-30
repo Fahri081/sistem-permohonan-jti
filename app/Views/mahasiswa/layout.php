@@ -2,7 +2,7 @@
 
 
 
-<html lang="id">
+<html lang="id" data-theme="dark">
 
 
 
@@ -11,6 +11,7 @@
 
 
     <meta charset="UTF-8">
+    <script>(function(){try{var t=localStorage.getItem('jti-theme');document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}}())</script>
 
 
 
@@ -191,6 +192,57 @@
 
 
 
+
+        html[data-theme="light"] {
+            --bg: #f4f7fc;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --text: #172033;
+            --muted: #64748b;
+            --faint: #94a3b8;
+            --border: #e2e8f0;
+            --border-soft: #edf2f7;
+        }
+
+        html[data-theme="light"] .topbar {
+            background: rgba(255, 255, 255, 0.94);
+            border-bottom-color: #e2e8f0;
+        }
+
+        html[data-theme="light"] .context-title,
+        html[data-theme="light"] .notification-head h3,
+        html[data-theme="light"] .notification-title {
+            color: #172033;
+        }
+
+        html[data-theme="light"] .context-label,
+        html[data-theme="light"] .notification-message,
+        html[data-theme="light"] .notification-time,
+        html[data-theme="light"] .notification-empty p {
+            color: #64748b;
+        }
+
+        html[data-theme="light"] .icon-btn,
+        html[data-theme="light"] .topbar-icon-button {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #334155;
+        }
+
+        html[data-theme="dark"] .icon-btn,
+        html[data-theme="dark"] .topbar-icon-button {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface-soft);
+            color: var(--text);
+        }
 
         * {
 
@@ -4335,11 +4387,9 @@
 
                 <div class="topbar-right">
 
-
-
-
-
-
+                    <button type="button" class="topbar-icon-button theme-toggle" id="themeToggle" title="Ganti tema" aria-label="Ganti antara dark mode dan light mode">
+                        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                    </button>
 
                     <!-- NOTIFICATION -->
 
@@ -5699,6 +5749,26 @@
 
     <?= $this->include('partials/push_notifications_script') ?>
 
+<script>
+(function () {
+    var button = document.getElementById('themeToggle');
+    if (! button) return;
+    function syncThemeIcon() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var icon = button.querySelector('i');
+        if (icon) icon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        button.setAttribute('title', dark ? 'Beralih ke Light Mode' : 'Beralih ke Dark Mode');
+        button.setAttribute('aria-label', dark ? 'Beralih ke Light Mode' : 'Beralih ke Dark Mode');
+    }
+    syncThemeIcon();
+    button.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('jti-theme', next); } catch (e) {}
+        syncThemeIcon();
+    });
+})();
+</script>
 </body>
 
 

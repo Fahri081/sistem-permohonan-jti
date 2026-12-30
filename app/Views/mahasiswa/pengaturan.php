@@ -13,12 +13,12 @@
 
     .page-heading h2 {
         font-size: 24px;
-        color: #f1f5f9;
+        color: var(--text);
         margin-bottom: 6px;
     }
 
     .page-heading p {
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 13.5px;
     }
 
@@ -51,12 +51,12 @@
 
     .setting-title h3 {
         font-size: 16px;
-        color: #f1f5f9;
+        color: var(--text);
     }
 
     .setting-desc {
         font-size: 12.5px;
-        color: #94a3b8;
+        color: var(--muted);
         margin-bottom: 22px;
         line-height: 1.6;
     }
@@ -80,7 +80,7 @@
     .form-group label {
         font-size: 13px;
         font-weight: 600;
-        color: #cbd5e1;
+        color: var(--text);
     }
 
     .form-group input {
@@ -100,7 +100,7 @@
 
     .password-hint {
         font-size: 11.5px;
-        color: #94a3b8;
+        color: var(--muted);
     }
 
     .form-actions {
@@ -128,9 +128,33 @@
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 10px;
         padding: 14px 16px;
-        color: #94a3b8;
+        color: var(--muted);
         font-size: 12.5px;
         line-height: 1.6;
+    }
+
+    html[data-theme="light"] .setting-card,
+    html[data-theme="light"] .info-box {
+        background:#ffffff;
+        border-color:#e2e8f0;
+        color:#334155;
+    }
+
+    html[data-theme="light"] .form-group input {
+        background:#ffffff;
+        color:#172033;
+        border-color:#e2e8f0;
+    }
+
+    html[data-theme="light"] .form-group input::placeholder {
+        color:#94a3b8;
+    }
+
+    html[data-theme="dark"] .setting-card,
+    html[data-theme="dark"] .info-box {
+        background:#0f172a;
+        border-color:rgba(148, 163, 184, 0.14);
+        color:#94a3b8;
     }
 
     @media(max-width:700px) {

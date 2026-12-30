@@ -217,19 +217,19 @@
         min-height: 42px;
         padding: 0 16px;
 
-        border: none;
+        border: 0;
         border-radius: 11px;
 
-        background: #0f172a;
-        color: #f1f5f9;
+        background: #ffffff;
+        color: #1d4ed8;
+        opacity: 1;
 
         font-size: 11.5px;
         font-weight: 800;
 
         text-decoration: none;
 
-        box-shadow:
-            0 8px 18px rgba(4,26,54,.15);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
 
         transition:
             transform .18s ease,
@@ -238,13 +238,10 @@
     }
 
     .dash-primary-btn:hover {
-        background: #16223b;
-        color: #f1f5f9;
+        background: #eff6ff;
+        color: #142e52;
 
         transform: translateY(-1px);
-
-        box-shadow:
-            0 11px 22px rgba(4,26,54,.20);
     }
 
     /* =========================================================
@@ -325,7 +322,7 @@
     }
 
     .dash-stat-label {
-        color: #94a3b8;
+        color: var(--muted, #94a3b8);
         font-size: 10.5px;
         font-weight: 700;
         line-height: 1.4;
@@ -364,7 +361,7 @@
     .dash-stat-value {
         margin-top: 18px;
 
-        color: #f1f5f9;
+        color: var(--text, #f1f5f9);
 
         font-size: 29px;
         font-weight: 800;
@@ -376,7 +373,7 @@
     .dash-stat-caption {
         margin-top: 7px;
 
-        color: #94a3b8;
+        color: var(--muted, #94a3b8);
 
         font-size: 9.5px;
         font-weight: 500;
@@ -445,7 +442,7 @@
     }
 
     .dash-section-title {
-        color: #f1f5f9;
+        color: var(--text, #f1f5f9);
         font-size: 14px;
         font-weight: 800;
     }
@@ -453,7 +450,7 @@
     .dash-section-subtitle {
         margin-top: 3px;
 
-        color: #94a3b8;
+        color: var(--muted, #94a3b8);
 
         font-size: 9.5px;
         line-height: 1.4;
@@ -497,11 +494,11 @@
     .dash-table th {
         padding: 11px 17px;
 
-        background: #16223b;
+        background: var(--surface-soft, #16223b);
 
-        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        border-bottom: 1px solid var(--border, rgba(148, 163, 184, 0.14));
 
-        color: #94a3b8;
+        color: var(--muted, #94a3b8);
 
         font-size: 9px;
         font-weight: 800;
@@ -518,7 +515,7 @@
 
         border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 
-        color: #cbd5e1;
+        color: var(--text-secondary, #cbd5e1);
 
         font-size: 10.5px;
         line-height: 1.45;
@@ -539,21 +536,21 @@
     }
 
     .request-id {
-        color: #f1f5f9;
+        color: var(--text, #f1f5f9);
         font-size: 10.5px;
         font-weight: 800;
         white-space: nowrap;
     }
 
     .request-date {
-        color: #94a3b8;
+        color: var(--muted, #94a3b8);
         white-space: nowrap;
     }
 
     .request-purpose {
         max-width: 170px;
 
-        color: #f1f5f9;
+        color: var(--text, #f1f5f9);
         font-weight: 700;
 
         white-space: normal;
@@ -562,7 +559,7 @@
     .request-need {
         max-width: 270px;
 
-        color: #94a3b8;
+        color: var(--muted, #94a3b8);
         line-height: 1.5;
 
         white-space: normal;
@@ -631,8 +628,8 @@
         border: 1px solid #dce5f1;
         border-radius: 8px;
 
-        background: #0f172a;
-        color: #cbd5e1;
+        background: var(--surface, #0f172a);
+        color: var(--text-secondary, #cbd5e1);
 
         font-size: 9.5px;
         font-weight: 800;
@@ -678,7 +675,7 @@
     }
 
     .dash-empty h3 {
-        color: #cbd5e1;
+        color: var(--text-secondary, #cbd5e1);
         font-size: 13px;
         font-weight: 800;
     }
@@ -687,7 +684,7 @@
         max-width: 390px;
         margin: 6px auto 0;
 
-        color: #94a3b8;
+        color: var(--muted, #94a3b8);
 
         font-size: 10.5px;
         line-height: 1.6;
@@ -735,7 +732,7 @@
     }
 
     .dash-side-title {
-        color: #f1f5f9;
+        color: var(--text, #f1f5f9);
         font-size: 13px;
         font-weight: 800;
     }
@@ -743,7 +740,7 @@
     .dash-side-description {
         margin-top: 4px;
 
-        color: #94a3b8;
+        color: var(--muted, #94a3b8);
 
         font-size: 9.5px;
         line-height: 1.5;
@@ -794,13 +791,13 @@
     }
 
     .summary-label {
-        color: #94a3b8;
+        color: var(--muted, #94a3b8);
         font-size: 10px;
         font-weight: 600;
     }
 
     .summary-value {
-        color: #f1f5f9;
+        color: var(--text, #f1f5f9);
         font-size: 12px;
         font-weight: 800;
     }
@@ -866,14 +863,14 @@
     }
 
     .quick-action-title {
-        color: #f1f5f9;
+        color: var(--text, #f1f5f9);
         font-size: 10.5px;
         font-weight: 800;
     }
 
     .quick-action-text {
         margin-top: 2px;
-        color: #94a3b8;
+        color: var(--muted, #94a3b8);
         font-size: 9px;
         line-height: 1.4;
     }
@@ -1304,7 +1301,7 @@
                                     <?php else: ?>
 
                                         <span
-                                            style="color:#94a3b8;font-size:10px;"
+                                            style="color:var(--muted);font-size:10px;"
                                         >
                                             -
                                         </span>
@@ -1472,7 +1469,7 @@
 
                     </div>
 
-                    <span style="margin-left:auto;color:#94a3b8;font-size:12px;">
+                    <span class="quick-action-arrow" style="margin-left:auto;font-size:12px;">
                         →
                     </span>
 
@@ -1485,7 +1482,6 @@
 
                     <div
                         class="quick-action-icon"
-                        style="background:rgba(99, 102, 241, 0.16);color:#818cf8;"
                     >
 
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1507,7 +1503,7 @@
 
                     </div>
 
-                    <span style="margin-left:auto;color:#94a3b8;font-size:12px;">
+                    <span class="quick-action-arrow" style="margin-left:auto;font-size:12px;">
                         →
                     </span>
 

@@ -46,10 +46,11 @@ $laporanActive = $currentUri === 'admin/laporan' || str_starts_with($currentUri,
 $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'admin/users/');
 ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){try{var t=localStorage.getItem('jti-theme');document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}}())</script>
 
     <title><?= $this->renderSection('title') ?: 'JTI Signature - Admin' ?></title>
 
@@ -184,7 +185,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
         .admin-brand-copy span {
             display: block;
             margin-top: 3px;
-            color: #aec7e7;
+            color: #e2e8f0;
             font-size: 10.5px;
             font-weight: 500;
             letter-spacing: .01em;
@@ -192,7 +193,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
 
         .sidebar-section-label {
             padding: 10px 20px 9px;
-            color: #87a5ca;
+            color: rgba(255, 255, 255, .85);
             font-size: 9.5px;
             font-weight: 800;
             letter-spacing: .12em;
@@ -214,7 +215,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             padding: 11px 13px;
             border-radius: 12px;
             text-decoration: none;
-            color: #b9cde7;
+            color: rgba(255, 255, 255, .85);
             font-size: 12.5px;
             font-weight: 600;
             transition: background .18s ease, color .18s ease, transform .18s ease;
@@ -342,7 +343,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
         }
 
         .topbar-eyebrow {
-            color: var(--muted-light);
+            color: var(--muted);
             font-size: 9.5px;
             font-weight: 800;
             letter-spacing: .11em;
@@ -351,7 +352,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
         }
 
         .topbar-title {
-            color: var(--navy);
+            color: var(--text);
             font-size: 15px;
             font-weight: 800;
             letter-spacing: -.02em;
@@ -373,8 +374,8 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             width: 40px;
             height: 40px;
             border: 1px solid var(--border);
-            background: #0f172a;
-            color: #cbd5e1;
+            background: var(--surface);
+            color: var(--text);
             border-radius: 11px;
             display: inline-flex;
             align-items: center;
@@ -387,7 +388,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
         .topbar-icon-button[aria-expanded="true"] {
             border-color: rgba(148, 163, 184, 0.14);
             color: var(--royal);
-            background: #16223b;
+            background: var(--surface-soft);
             box-shadow: 0 4px 12px rgba(37,99,235,.08);
         }
 
@@ -416,7 +417,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             right: 0;
             width: 372px;
             max-width: calc(100vw - 24px);
-            background: #0f172a;
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 16px;
             box-shadow: 0 24px 60px rgba(15,23,42,.16);
@@ -449,7 +450,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
         }
 
         .notification-head h3 {
-            color: var(--navy);
+            color: var(--text);
             font-size: 13.5px;
             font-weight: 800;
         }
@@ -510,11 +511,11 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
         }
 
         .notification-item:hover {
-            background: #16223b;
+            background: var(--surface-soft);
         }
 
         .notification-item.unread {
-            background: #16223b;
+            background: var(--surface-soft);
         }
 
         .notification-item-icon {
@@ -586,8 +587,8 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             height: 52px;
             margin: 0 auto 11px;
             border-radius: 50%;
-            background: #070d18;
-            color: #94a3b8;
+            background: var(--surface-soft);
+            color: var(--muted);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -595,7 +596,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
         }
 
         .notification-empty h4 {
-            color: #cbd5e1;
+            color: var(--text);
             font-size: 12px;
             font-weight: 800;
         }
@@ -618,7 +619,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             gap: 6px;
             padding: 9px 12px;
             border-radius: 10px;
-            background: #16223b;
+            background: var(--surface-soft);
             color: var(--royal);
             text-decoration: none;
             font-size: 10.5px;
@@ -663,7 +664,7 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
 
         .admin-identity-text strong {
             display: block;
-            color: var(--navy);
+            color: var(--text);
             font-size: 11.5px;
             font-weight: 800;
             white-space: nowrap;
@@ -730,8 +731,8 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             width: 40px;
             height: 40px;
             border: 1px solid var(--border);
-            background: #0f172a;
-            color: var(--navy);
+            background: var(--surface);
+            color: var(--text);
             border-radius: 11px;
             align-items: center;
             justify-content: center;
@@ -845,6 +846,46 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
                 width: auto;
                 max-width: none;
             }
+        }
+
+        html[data-theme="light"] {
+            color-scheme: light;
+            --bg: #f4f7fc;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        html[data-theme="light"] .admin-topbar,
+        html[data-theme="light"] .topbar {
+            background: rgba(255,255,255,.94);
+            border-color: #e2e8f0;
+        }
+
+        html[data-theme="light"] .topbar-title,
+        html[data-theme="light"] .topbar-eyebrow,
+        html[data-theme="light"] .context-title {
+            color: #172033;
+        }
+
+        html[data-theme="light"] .topbar-icon-button,
+        html[data-theme="light"] .icon-btn {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #334155;
+        }
+
+        html[data-theme="light"] .admin-sidebar .admin-brand,
+        html[data-theme="light"] .admin-sidebar .admin-brand-copy h1,
+        html[data-theme="light"] .admin-sidebar .sidebar-section-label,
+        html[data-theme="light"] .admin-sidebar .admin-nav-item:not(.active) {
+            color: #e2e8f0;
         }
     </style>
 
@@ -991,6 +1032,10 @@ $usersActive = $currentUri === 'admin/users' || str_starts_with($currentUri, 'ad
             </div>
 
             <div class="topbar-actions">
+
+                <button type="button" class="topbar-icon-button theme-toggle" id="themeToggle" title="Ganti tema" aria-label="Ganti antara dark mode dan light mode">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
 
                 <!-- NOTIFICATION -->
                 <div class="notification-wrapper">
@@ -1227,5 +1272,25 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <?= $this->renderSection('scripts') ?>
 
+<script>
+(function () {
+    var button = document.getElementById('themeToggle');
+    if (! button) return;
+    function syncThemeIcon() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var icon = button.querySelector('i');
+        if (icon) icon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        button.setAttribute('title', dark ? 'Beralih ke Light Mode' : 'Beralih ke Dark Mode');
+        button.setAttribute('aria-label', dark ? 'Beralih ke Light Mode' : 'Beralih ke Dark Mode');
+    }
+    syncThemeIcon();
+    button.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('jti-theme', next); } catch (e) {}
+        syncThemeIcon();
+    });
+})();
+</script>
 </body>
 </html>

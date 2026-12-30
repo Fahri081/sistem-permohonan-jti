@@ -710,3 +710,158 @@ body {
     background: rgba(16, 185, 129, .12);
     border-color: rgba(16, 185, 129, .25);
 }
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .input-wrapper input,
+html[data-theme="dark"] .input-wrapper select,
+html[data-theme="dark"] .input-wrapper textarea {
+    color: #f1f5f9;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+}
+
+html[data-theme="dark"] .input-wrapper input::placeholder,
+html[data-theme="dark"] .input-wrapper select::placeholder,
+html[data-theme="dark"] .input-wrapper textarea::placeholder {
+    color: #64748b;
+}
+
+html[data-theme="dark"] .input-wrapper input:focus,
+html[data-theme="dark"] .input-wrapper select:focus,
+html[data-theme="dark"] .input-wrapper textarea:focus {
+    background: rgba(15, 23, 42, 0.65);
+    border-color: #3b82f6;
+}
+
+html[data-theme="dark"] .input-wrapper input:-webkit-autofill,
+html[data-theme="dark"] .input-wrapper input:-webkit-autofill:hover,
+html[data-theme="dark"] .input-wrapper input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f1f5f9;
+    caret-color: #f1f5f9;
+    -webkit-box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.65) inset;
+    box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.65) inset;
+}
+
+html[data-theme="dark"] .alert-error {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(248, 113, 113, 0.35);
+}
+
+html[data-theme="light"],
+html[data-theme="light"] body {
+    color-scheme: light;
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] .login-panel {
+    color: #172033;
+    background: #f4f7fc;
+}
+
+html[data-theme="light"] .brand-name,
+html[data-theme="light"] .welcome h2,
+html[data-theme="light"] .form-group label {
+    color: #1e293b;
+}
+
+html[data-theme="light"] .welcome p,
+html[data-theme="light"] .help-text,
+html[data-theme="light"] .login-footer {
+    color: #475569;
+}
+
+html[data-theme="light"] .input-wrapper input,
+html[data-theme="light"] .input-wrapper select,
+html[data-theme="light"] .input-wrapper textarea {
+    color: #0f172a;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+}
+
+html[data-theme="light"] .input-wrapper input::placeholder,
+html[data-theme="light"] .input-wrapper select::placeholder,
+html[data-theme="light"] .input-wrapper textarea::placeholder {
+    color: #94a3b8;
+}
+
+html[data-theme="light"] .input-wrapper input:focus,
+html[data-theme="light"] .input-wrapper select:focus,
+html[data-theme="light"] .input-wrapper textarea:focus {
+    background: #f8fafc;
+    border-color: #174675;
+}
+
+html[data-theme="light"] .input-wrapper input:-webkit-autofill,
+html[data-theme="light"] .input-wrapper input:-webkit-autofill:hover,
+html[data-theme="light"] .input-wrapper input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #0f172a;
+    caret-color: #0f172a;
+    -webkit-box-shadow: 0 0 0 1000px #f8fafc inset;
+    box-shadow: 0 0 0 1000px #f8fafc inset;
+}
+
+html[data-theme="light"] .input-icon,
+html[data-theme="light"] .show-password {
+    color: #475569;
+}
+
+html[data-theme="light"] .alert-error {
+    color: #b91c1c;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+html[data-theme="light"] .alert-success {
+    color: #047857;
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+}
+
+.btn-google {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-google:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+html[data-theme="dark"] .btn-google {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(148, 163, 184, 0.28);
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .btn-google:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(148, 163, 184, 0.4);
+}
+
+html[data-theme="light"] .btn-google {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+
+html[data-theme="light"] .btn-google:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}

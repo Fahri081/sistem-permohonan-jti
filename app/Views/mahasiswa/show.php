@@ -78,7 +78,7 @@
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
         padding: 24px 28px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
         margin-bottom: 24px;
     }
 
@@ -283,7 +283,7 @@
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
         padding: 24px 28px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
         margin-bottom: 24px;
     }
 
@@ -400,7 +400,7 @@
         border: 1px solid rgba(148, 163, 184, 0.14);
         border-radius: 14px;
         padding: 24px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
     }
 
     .bukti-fisik-title {
@@ -621,6 +621,54 @@
         font-size: 12px;
         color: #94a3b8;
         margin-top: 10px;
+    }
+
+    html[data-theme="light"] .detail-card,
+    html[data-theme="light"] .berkas-row-item,
+    html[data-theme="light"] .modal-content,
+    html[data-theme="light"] .pickup-modal-card {
+        background:#ffffff;
+        border-color:#e2e8f0;
+    }
+
+    html[data-theme="light"] .detail-header-left h1,
+    html[data-theme="light"] .detail-card-title,
+    html[data-theme="light"] .info-item-value,
+    html[data-theme="light"] .progress-label,
+    html[data-theme="light"] .berkas-file-name,
+    html[data-theme="light"] .pickup-modal-header strong {
+        color:#172033;
+    }
+
+    html[data-theme="light"] .detail-header-left p,
+    html[data-theme="light"] .info-item-label,
+    html[data-theme="light"] .berkas-file-subtext,
+    html[data-theme="light"] .pickup-modal-footer span {
+        color:#64748b;
+    }
+
+    html[data-theme="dark"] .detail-card,
+    html[data-theme="dark"] .berkas-row-item,
+    html[data-theme="dark"] .modal-content,
+    html[data-theme="dark"] .pickup-modal-card {
+        background:#0f172a;
+        border-color:rgba(148, 163, 184, 0.14);
+    }
+
+    html[data-theme="dark"] .detail-header-left h1,
+    html[data-theme="dark"] .detail-card-title,
+    html[data-theme="dark"] .info-item-value,
+    html[data-theme="dark"] .progress-label,
+    html[data-theme="dark"] .berkas-file-name,
+    html[data-theme="dark"] .pickup-modal-header strong {
+        color:#f1f5f9;
+    }
+
+    html[data-theme="dark"] .detail-header-left p,
+    html[data-theme="dark"] .info-item-label,
+    html[data-theme="dark"] .berkas-file-subtext,
+    html[data-theme="dark"] .pickup-modal-footer span {
+        color:#94a3b8;
     }
 
     @media (max-width: 960px) {
@@ -1176,7 +1224,7 @@
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;">
                     <div>
                         <h2 class="detail-card-title" style="margin-bottom:6px;">Pengambilan Dokumen</h2>
-                        <p style="margin:0;color:#94a3b8;font-size:12.5px;line-height:1.55;">
+                        <p style="margin:0;color:var(--muted);font-size:12.5px;line-height:1.55;">
                             Konfirmasi pengambilan dokumen dengan mengunggah foto sebagai bukti.
                         </p>
                     </div>
@@ -1354,8 +1402,8 @@
             <?php else: ?>
                 <div style="padding:28px 12px;text-align:center;border:1px dashed rgba(148, 163, 184, 0.14);border-radius:10px;background:#16223b;">
                     <div style="font-size:26px;margin-bottom:8px;">📷</div>
-                    <strong style="display:block;color:#cbd5e1;font-size:13px;margin-bottom:4px;">Foto belum tersedia</strong>
-                    <span style="font-size:12px;color:#94a3b8;">Mahasiswa belum mengunggah bukti fisik.</span>
+                    <strong style="display:block;color:var(--text);font-size:13px;margin-bottom:4px;">Foto belum tersedia</strong>
+                    <span style="font-size:12px;color:var(--muted);">Mahasiswa belum mengunggah bukti fisik.</span>
                 </div>
             <?php endif; ?>
 
@@ -1375,7 +1423,7 @@
 <div class="modal-overlay" id="imageModal">
     <div class="modal-content" style="max-width: 900px; text-align: center; padding: 18px;">
         <button type="button" class="modal-close-btn" id="closeImageModal">&times;</button>
-        <h3 id="imageModalTitle" style="font-size: 15px; font-weight:700; color:#f1f5f9; margin-bottom: 12px; text-align: left;">
+        <h3 id="imageModalTitle" style="font-size: 15px; font-weight:700; color:var(--text); margin-bottom: 12px; text-align: left;">
             Foto Bukti Penyerahan Berkas Fisik
         </h3>
         <img id="imageModalPreview" src="" alt="Bukti Fisik" style="width: 100%; max-height: 70vh; object-fit: contain; border-radius: 8px;">
@@ -1389,11 +1437,11 @@
     <div class="modal-content" style="max-width:760px;">
         <button type="button" class="modal-close-btn" id="closeEditBuktiModal" onclick="document.getElementById('editBuktiModal').classList.remove('active');">&times;</button>
 
-        <h3 style="font-size:16px;font-weight:700;color:#f1f5f9;margin-bottom:8px;">
+        <h3 style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px;">
             Ubah Bukti Fisik
         </h3>
 
-        <p style="font-size:13px;color:#94a3b8;line-height:1.45;margin-bottom:16px;">
+        <p style="font-size:13px;color:var(--muted);line-height:1.45;margin-bottom:16px;">
             Hapus foto yang salah, pertahankan foto yang benar, atau tambahkan foto yang kurang.
         </p>
 
@@ -1446,13 +1494,13 @@
             <?php endif; ?>
 
             <label for="fotoBuktiTambahan" class="edit-upload-box">
-                <strong style="display:block;color:#cbd5e1;font-size:13px;margin-bottom:4px;">
+                <strong style="display:block;color:var(--text);font-size:13px;margin-bottom:4px;">
                     Tambahkan foto
                 </strong>
-                <span style="display:block;color:#94a3b8;font-size:11.5px;">
+                <span style="display:block;color:var(--muted);font-size:11.5px;">
                     JPG, JPEG, PNG atau WEBP • maksimal 5 MB per foto
                 </span>
-                <span style="display:block;color:#94a3b8;font-size:11.5px;margin-top:8px;">
+                <span style="display:block;color:var(--muted);font-size:11.5px;margin-top:8px;">
                     Klik area ini untuk memilih foto
                 </span>
             </label>
@@ -1472,7 +1520,7 @@
                     type="button"
                     id="cancelEditBuktiBtn"
                     onclick="document.getElementById('editBuktiModal').classList.remove('active');"
-                    style="padding:9px 15px;border:0;background:#16223b;color:#94a3b8;border-radius:7px;cursor:pointer;font-weight:600;"
+                    style="padding:9px 15px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text);border-radius:7px;cursor:pointer;font-weight:600;"
                 >
                     Batal
                 </button>

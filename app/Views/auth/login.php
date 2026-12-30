@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
+    <script>(function(){try{var t=localStorage.getItem('jti-theme');document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}}())</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masuk - JTI Signature</title>
@@ -11,6 +12,7 @@
     <link rel="stylesheet" href="<?= base_url('assets/css/jti-auth.css') ?>">
 </head>
 <body>
+    <button type="button" class="auth-theme-toggle theme-toggle" id="themeToggle" title="Ganti tema" aria-label="Ganti antara dark mode dan light mode"><i class="fa-solid fa-moon"></i></button>
     <main class="auth-card">
         <div class="auth-brand">
             <div class="auth-mark">JTI</div>
@@ -67,7 +69,12 @@
         <div class="auth-divider">atau</div>
 
         <a href="<?= site_url('login/google') ?>" class="btn-google">
-            <i class="fa-brands fa-google"></i>
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink:0;">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
             <span>Masuk dengan Akun Polinema</span>
         </a>
 
@@ -92,5 +99,8 @@
             }
         }
     </script>
+<script>
+(function(){var b=document.getElementById('themeToggle');if(!b)return;function s(){var d=document.documentElement.getAttribute('data-theme')==='dark';var i=b.querySelector('i');if(i)i.className=d?'fa-solid fa-sun':'fa-solid fa-moon';b.title=d?'Beralih ke Light Mode':'Beralih ke Dark Mode';b.setAttribute('aria-label',b.title);}s();b.addEventListener('click',function(){var n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('jti-theme',n);}catch(e){}s();});})();
+</script>
 </body>
 </html>

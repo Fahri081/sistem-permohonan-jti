@@ -418,15 +418,21 @@ class Admin extends Controller
 
         /*
          * =====================================================
-         * AMBIL DATA HASIL FILTER
+         * PAGINATION HASIL FILTER
          * =====================================================
          */
+        $page = max(1, (int) $this->request->getGet('page'));
+        $perPage = 10;
+        $totalFiltered = (clone $builder)->countAllResults(false);
+        $totalPages = max(1, (int) ceil($totalFiltered / $perPage));
+        $currentPage = min($page, $totalPages);
+
         $data['permohonan'] = $builder
             ->orderBy(
                 'permohonan.id_permohonan',
                 'DESC'
             )
-            ->findAll();
+            ->findAll($perPage, ($currentPage - 1) * $perPage);
 
         /*
          * =====================================================
@@ -440,6 +446,10 @@ class Admin extends Controller
         $data['statistik'] = $statistik;
         $data['pendingPickupStatusId'] = $pendingPickupStatusId;
         $data['isReadOnly'] = $this->isReadOnlyViewer();
+        $data['totalFiltered'] = $totalFiltered;
+        $data['currentPage'] = $currentPage;
+        $data['totalPages'] = $totalPages;
+        $data['perPage'] = $perPage;
 
         return view(
             'admin/permohonan',
@@ -832,6 +842,97 @@ class Admin extends Controller
                 'success',
                 'Status permohonan berhasil diperbarui.'
             );
+    }
+
+    /**
+     * =====================================================
+     * UPDATE KLASIFIKASI PERMOHONAN
+     * =====================================================
+     */
+    public function updateKlasifikasiPermohonan(int $id)
+    {
+        if ($this->isReadOnlyViewer()) {
+            return redirect()
+                ->back()
+                ->with('error', 'Akun pimpinan hanya memiliki akses melihat dan berkomentar.');
+        }
+
+        $permohonanModel = new PermohonanModel();
+        $permohonan = $permohonanModel
+            ->select('permohonan.*, klasifikasi.nama_klasifikasi')
+            ->join('klasifikasi', 'klasifikasi.id_klasifikasi = permohonan.id_klasifikasi', 'left')
+            ->find($id);
+
+        if (! $permohonan) {
+            return redirect()
+                ->back()
+                ->with('error', 'Permohonan tidak ditemukan.');
+        }
+
+        $postedClassification = $this->request->getPost('id_klasifikasi');
+        $classificationId = null;
+
+        if ($postedClassification !== null && trim((string) $postedClassification) !== '') {
+            if (! ctype_digit(trim((string) $postedClassification))) {
+                return redirect()
+                    ->back()
+                    ->with('error', 'Klasifikasi tidak valid.');
+            }
+
+            $classificationId = (int) trim((string) $postedClassification);
+            $classification = (new KlasifikasiModel())->find($classificationId);
+
+            if (! $classification) {
+                return redirect()
+                    ->back()
+                    ->with('error', 'Klasifikasi tidak ditemukan.');
+            }
+
+            if (isset($classification['is_active']) && (int) $classification['is_active'] !== 1) {
+                return redirect()
+                    ->back()
+                    ->with('error', 'Klasifikasi yang dipilih tidak aktif.');
+            }
+        }
+
+        $oldClassificationId = isset($permohonan['id_klasifikasi']) && $permohonan['id_klasifikasi'] !== null
+            ? (int) $permohonan['id_klasifikasi']
+            : null;
+
+        if ($oldClassificationId === $classificationId) {
+            return redirect()
+                ->back()
+                ->with('success', 'Klasifikasi permohonan tidak berubah.');
+        }
+
+        if (! $permohonanModel->update($id, ['id_klasifikasi' => $classificationId])) {
+            return redirect()
+                ->back()
+                ->with('error', 'Gagal memperbarui klasifikasi permohonan.');
+        }
+
+        $oldName = trim((string) ($permohonan['nama_klasifikasi'] ?? '')) ?: 'Belum diklasifikasi';
+        $newName = 'Belum diklasifikasi';
+
+        if ($classificationId !== null) {
+            $newClassification = (new KlasifikasiModel())->find($classificationId);
+            $newName = trim((string) ($newClassification['nama_klasifikasi'] ?? '')) ?: 'Belum diklasifikasi';
+        }
+
+        (new TransaksiService())->record([
+            'id_permohonan' => $id,
+            'id_user' => (int) session('id_user'),
+            'peran_aktor' => (string) session('role'),
+            'nama_aktor' => (string) (session('nama_lengkap') ?? 'Admin'),
+            'loop_ke' => max(1, (int) ($permohonan['loop_ke'] ?? 1)),
+            'tahap' => 'Klasifikasi Permohonan',
+            'aksi' => 'UPDATE_KLASIFIKASI',
+            'catatan' => 'Perubahan klasifikasi: ' . $oldName . ' -> ' . $newName,
+        ]);
+
+        return redirect()
+            ->back()
+            ->with('success', 'Klasifikasi permohonan berhasil diperbarui.');
     }
 
     /**
